@@ -61,6 +61,6 @@ export const siteMetadata = {
   domain: 'https://tizir.blog',
   brandName: 'tizir.blog',
   cnName: '2026—2027梯子推荐排行榜',
-  designSystem: 'MONOLITH PRESS｜暖纸朱砂现代刊物系统（V3.0）',
+  designSystem: 'tizir.blog 极简独立博客（V4.0）',
   updatedAt: '2026-12-20'
 }

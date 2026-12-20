@@ -1,71 +1,34 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'
-import EditorialHero from './EditorialHero.vue'
 import RankingBoard from './RankingBoard.vue'
-import BrandExplorer from './BrandExplorer.vue'
-import RouteDiagram from './RouteDiagram.vue'
 import { visibleBrands, allPackages, getClientsByPlatform } from '@data/index'
 
+const activeFeed = ref<'全部' | '深度测评' | '线路与IP' | '协议科普' | '客户端' | '选购排障'>('全部')
 const activeOs = ref<'Windows' | 'macOS' | 'Android' | 'iOS' | 'Linux'>('Windows')
 const openFaq = ref<number | null>(0)
 
-const osList: Array<{ os: 'Windows' | 'macOS' | 'Android' | 'iOS' | 'Linux'; url: string; note: string }> = [
-  { os: 'Windows', url: '/clients/windows/', note: '主力推荐 Clash Verge Rev 与 v2rayN，含 TUN 模式与 WSL2 代理排障。' },
-  { os: 'macOS', url: '/clients/macos/', note: '适配 Apple Silicon 与 Intel Mac，涵盖 Clash Verge Rev Mac、Stash 与 sing-box。' },
-  { os: 'Android', url: '/clients/android/', note: '推荐 v2rayNG 与 FlClash，覆盖国产手机杀后台保活与分应用代理。' },
-  { os: 'iOS', url: '/clients/ios/', note: '详解 Shadowrocket 小火箭、Quantumult X 与 Stash 订阅导入及分流规则。' },
-  { os: 'Linux', url: '/clients/linux/', note: '覆盖 Ubuntu 桌面、Mihomo 命令行、sing-box 与 systemd 守护配置。' }
+const feedTabs = ['全部', '深度测评', '线路与IP', '协议科普', '客户端', '选购排障'] as const
+const osTabs = ['Windows', 'macOS', 'Android', 'iOS', 'Linux'] as const
+
+const articles = [
+  { cat: '深度测评', date: '2026-12-20', title: '2026—2027 梯子深度测评总览：为什么光年梯第一、极连云第二', desc: '不拿单价和虚标流量排座次，从晚高峰稳不稳、三网线路、速度手感和工单回复四个维度复盘六家。', url: '/reviews/' },
+  { cat: '深度测评', date: '2026-12-20', title: '单品牌逐家拆解：买前六步验货法与真实优缺点', desc: '逐一拆开光年梯、极连云、快狸、速界、边缘节点、可信云的套餐账本与适用场景。', url: '/reviews/single-brand' },
+  { cat: '深度测评', date: '2026-12-20', title: '月付和年付到底怎么选？现金流与防跑路权衡', desc: '什么情况直接买 89 元/96 元小年付，什么情况必须按月付费留后路。', url: '/comparison/monthly-vs-yearly' },
+  { cat: '线路与IP', date: '2026-12-20', title: '中转梯子和直连梯子区别：普通宽带晚高峰差多少', desc: '解释国内三网晚高峰拥塞的根源，以及中转入口到底省了哪段绕路。', url: '/routes/transit-vs-direct' },
+  { cat: '线路与IP', date: '2026-12-20', title: 'IEPL 和 IPLC 专线区别：普通人有必要多花钱吗', desc: '从二层以太网与硬管道的成本账讲清专线真相，顺便拆穿市场上的伪专线套路。', url: '/routes/iepl-vs-iplc' },
+  { cat: '线路与IP', date: '2026-12-20', title: '原生 IP、家宽住宅 IP 与机房 IP 怎么自己查验', desc: '不听商家口头宣传，用 ASN 和路由工具五分钟自检节点真实 IP 属性。', url: '/routes/ip-types' },
+  { cat: '协议科普', date: '2026-12-20', title: 'VLESS 和 VMess 区别：为什么现在优先选 VLESS', desc: '砍掉双重加密、解决系统时钟差 90 秒断网，以及 Reality 的实际意义。', url: '/protocols/vless-vs-vmess' },
+  { cat: '协议科普', date: '2026-12-20', title: 'Hysteria2 协议指南：弱网提速与运营商 UDP 限速坑', desc: '什么时候 Hysteria2 救命，什么时候开它反而被省网限速和手机发烫。', url: '/protocols/hysteria2' },
+  { cat: '客户端', date: '2026-12-20', title: 'Clash Verge Rev 教程：Windows / Mac 安装与订阅导入', desc: 'Clash for Windows 已停更，桌面端直接迁移到 Verge Rev 的完整设置步骤。', url: '/clients/clash-verge-rev' },
+  { cat: '客户端', date: '2026-12-20', title: 'Shadowrocket 小火箭 iOS 订阅与分流设置', desc: '外区 Apple ID 防锁机提醒、真连接测速与避免国内 App 绕路的配置方法。', url: '/clients/shadowrocket' },
+  { cat: '客户端', date: '2026-12-20', title: 'v2rayNG 与 FlClash 安卓客户端对比与防杀后台', desc: '轻度省电选 v2rayNG 还是规则统一选 FlClash，附国产手机保活设置。', url: '/comparison/v2rayng-vs-flclash' },
+  { cat: '选购排障', date: '2026-12-20', title: '梯子晚高峰为什么会卡？先查本地还是先换线', desc: '三步分清是自家 Wi-Fi / DNS / 端口冲突，还是运营商国际出口拥塞。', url: '/knowledge/peak-hour-lag' },
+  { cat: '选购排障', date: '2026-12-20', title: '梯子订阅失效、更新失败怎么办', desc: '系统时间偏差、订阅域名被墙、UA 拦截与旧版客户端格式不兼容排查。', url: '/knowledge/subscription-expired' }
 ]
 
-const reviewItems = [
-  { tag: '总览报告', title: '2026—2027 梯子深度测评总览：六大核实品牌实测复盘', desc: '讲透为什么把光年梯排第一、极连云排第二：不只看价格和流量，更看重晚高峰稳定、三网线路、速度与客服处理效率。', url: '/reviews/' },
-  { tag: '单品牌拆解', title: '单品牌逐家深度拆解：六步验货法与真实底细', desc: '从高峰抗压、节点可用率到工单响应，逐一拆解六家核心优势与短板。', url: '/reviews/single-brand' },
-  { tag: '横向横评', title: '六大梯子同台横向对比：三网适配与主备搭配', desc: '提供四套“主力 + 备用”组合方案，降低单点故障风险。', url: '/reviews/horizontal' },
-  { tag: '长周期复盘', title: '长期使用稳定性深度复盘：用满半年到一年谁扛得住', desc: '识别链路衰减信号、止损红线与跨年续费策略。', url: '/reviews/long-term' },
-  { tag: '账单核算', title: '六家梯子套餐结构与真实账单拆解', desc: '核对 28 档折前原价、优惠码折扣与流量倍率隐性成本。', url: '/reviews/package-analysis' }
-]
-
-const protocolList = [
-  { name: 'Shadowsocks / SS2022', layer: 'TCP / UDP', state: '现役主力', note: '专线与中转场景下效率最高、手机最省电', url: '/protocols/ss' },
-  { name: 'VLESS + XTLS Reality', layer: 'TCP / TLS 1.3', state: '现役推荐', note: '砍掉冗余加密、借用大站指纹，抗识别强', url: '/protocols/vless-vs-vmess' },
-  { name: 'Trojan', layer: 'TCP / TLS', state: '现役成熟', note: '443 端口 HTTPS 伪装，跨平台兼容最广', url: '/protocols/trojan' },
-  { name: 'Hysteria2', layer: 'UDP / QUIC', state: '弱网加速', note: '高丢包直连下吞吐强，需留意省网 UDP QOS', url: '/protocols/hysteria2' },
-  { name: 'TUIC v5', layer: 'UDP / QUIC', state: '低延迟复用', note: '0-RTT 握手与原生 UDP 转发', url: '/protocols/tuic' },
-  { name: 'ShadowsocksR (SSR)', layer: 'TCP', state: '已停更', note: '2017 年起停止维护，仅作历史迁移说明', url: '/protocols/ssr' }
-]
-
-const ipNotes = [
-  { title: '原生 IP、家宽 IP、住宅 IP 区别全面解析', desc: '厘清地理归属、WHOIS 广播段与 ASN 类型的真实差别，拆穿伪原生宣传。', url: '/routes/ip-types' },
-  { title: '机房 IP、原生 IP 与静态住宅 ISP IP 对比', desc: '说明 IDC 机房段、双 ISP 节点与家庭宽带在实际业务风控中的差异。', url: '/routes/native-vs-residential-ip' },
-  { title: '如何自行查验节点 IP 类型与欺诈分', desc: '给出可独立复核的 ASN、RIR 与路由追踪检测方法。', url: '/knowledge/ip-check' }
-]
-
-const onboardingSteps = [
-  { num: '01', title: '估算月度真实用量', desc: '区分 50G 轻度查资料、100–250G 日常影音与 500G+ 重度需求。', url: '/guides/how-to-choose' },
-  { num: '02', title: '月付试水或百元年付', desc: '轻度直选光年梯 89元/年（月50G）或极连云 96元/年（月60G）。', url: '/guides/how-to-buy' },
-  { num: '03', title: '核对优惠码与倍率', desc: '下单前填优惠码并确认节点倍率与设备在线规则。', url: '/guides/traffic-multiplier' },
-  { num: '04', title: '安装正版活跃客户端', desc: '避开已停更的 Clash for Windows，选用 Verge Rev / 小火箭 / v2rayNG。', url: '/guides/beginner-tutorial' },
-  { num: '05', title: '导入订阅开启分流', desc: '复制订阅地址导入客户端，切换规则分流并实测晚高峰节点。', url: '/guides/subscription-import' }
-]
-
-const homeFaqs = [
-  {
-    q: '为什么把光年梯排第一、极连云排第二？',
-    a: '排序没有只盯着单价或流量数字。站在普通消费者日常使用的角度，晚高峰稳不稳、三网线路绕不绕、打开网页视频快不快、出问题时客服处理够不够快，才是决定长期省心度的核心。光年梯与极连云在这四项体验上整体领先，加上光年梯主推 89 元/年（每月 50G）与 89 元 200G 不限时、极连云首推 96 元/年（每月 60G），综合推荐度最高。'
-  },
-  {
-    q: '六家品牌的优惠码分别是什么？价格是折前还是折后？',
-    a: '站内标注的全部套餐价格均为打折前原价。核实优惠码分别为：光年梯 GNT80、极连云 JLY888、快狸 kl888、速界 sujie888、边缘节点 xk808、可信云 kxy80，结算页填入即可查看实时折后金额。'
-  },
-  {
-    q: 'Clash for Windows 和 ClashX 还能继续用吗？',
-    a: '不推荐。两者均已停止维护并归档，继续使用存在安全隐患且无法完整支持新协议。桌面端请直接选用 Clash Verge Rev、v2rayN 或 sing-box。'
-  },
-  {
-    q: '预算百元以内、平时查资料或做备用线选哪个？',
-    a: '优先看光年梯 89 元/年（每月 50G）限时年付小包、光年梯 89 元 200G 不限时（用完为止），以及极连云首推的 96 元/年（每月 60G）限时年付套餐。'
-  }
-]
+const filteredArticles = computed(() =>
+  activeFeed.value === '全部' ? articles : articles.filter((a) => a.cat === activeFeed.value)
+)
 
 const pkgMatrix = computed(() => {
   return visibleBrands.map((brand) => {
@@ -90,340 +53,234 @@ const pkgMatrix = computed(() => {
     }
   })
 })
+
+const homeFaqs = [
+  {
+    q: '光年梯和极连云凭什么排前两名？',
+    a: '排序没只看起步价或流量数字。日常用得久了就知道，晚高峰稳不稳、三网线路绕不绕、打开网页视频快不快、出问题发工单客服回得快不快，这四点最实在。光年梯和极连云在这几块最省心，加上 89 元/年（月 50G）、89 元 200G 不限时和 96 元/年（月 60G）几个方案很贴合普通人用量。'
+  },
+  {
+    q: '表里写的价格是折前还是折后？',
+    a: '全部是打折前官方原价。结账时填对应优惠码就能看到实时折扣：光年梯 GNT80、极连云 JLY888、快狸 kl888、速界 sujie888、边缘节点 xk808、可信云 kxy80。'
+  },
+  {
+    q: 'Clash for Windows 还能下载用吗？',
+    a: '别用了。原作者早在 2023 年底就停止维护并删库了，网上很多所谓下载站夹带私货。电脑端直接用开源活跃的 Clash Verge Rev 或 v2rayN。'
+  }
+]
 </script>
 
 <template>
-  <div class="mp-home">
-    <!-- 01. 报刊三栏头版首屏 -->
-    <EditorialHero />
-
-    <!-- 02. 2026—2027 梯子推荐总榜 -->
-    <section id="ranking-ledger" class="mp-section mp-section-paper">
-      <div class="mp-wrap">
-        <div class="mp-head">
-          <div>
-            <span class="mp-eyebrow">年度评鉴总榜</span>
-            <h2 class="mp-title">2026—2027 梯子推荐完整排行榜</h2>
-            <p class="mp-desc">
-              按晚高峰稳定性、三网线路质量、速度表现与客服工单处理速度综合排序，支持按年付、不限时、大流量与设备筛选。
-            </p>
+  <div class="blog-home">
+    <div class="blog-shell blog-layout">
+      <!-- 左侧主栏：真实博客内容流 -->
+      <main class="blog-main">
+        <!-- 紧凑直接的博客页头，无花哨 Hero -->
+        <header class="blog-intro">
+          <h1>2026—2027 梯子推荐排行榜</h1>
+          <p>
+            这里长期记录 2026—2027 年几家常见梯子服务的真实套餐原价、线路特点和全平台客户端教程。排座次不唯低价论，更看重晚高峰稳不稳、速度快不快以及客服工单处理效率。
+          </p>
+          <div class="intro-links">
+            <a href="/ranking/">完整榜单说明</a>
+            <a href="/brands/packages">28 档折前套餐表</a>
+            <a href="/brands/filter">按条件筛品牌</a>
+            <a href="/guides/beginner-tutorial">新手上手教程</a>
           </div>
-          <a href="/ranking/" class="mp-btn mp-btn-outline">查看榜单详解与评分标准 →</a>
-        </div>
-        <RankingBoard />
-      </div>
-    </section>
+        </header>
 
-    <!-- 03. 动态品牌研究档案与筛选 -->
-    <section id="brand-directory" class="mp-section">
-      <div class="mp-wrap">
-        <div class="mp-head">
-          <div>
-            <span class="mp-eyebrow">品牌数据库</span>
-            <h2 class="mp-title">已核实品牌档案与多维检索</h2>
-            <p class="mp-desc">
-              每家品牌独立维护 JSON 档案，随时支持新增、调整顺位或下架归档，不写死数量。
-            </p>
+        <!-- 1. 综合排行榜 -->
+        <section class="blog-block">
+          <div class="block-head">
+            <h2>六大核实品牌综合排行</h2>
+            <a href="/ranking/">查看评选标准 →</a>
           </div>
-          <a href="/brands/" class="mp-btn mp-btn-outline">浏览全部品牌档案 →</a>
-        </div>
-        <BrandExplorer :compact="false" />
-      </div>
-    </section>
+          <RankingBoard />
+        </section>
 
-    <!-- 04. 深度测评双栏专栏 -->
-    <section class="mp-section mp-section-warm">
-      <div class="mp-wrap">
-        <div class="mp-head">
-          <div>
-            <span class="mp-eyebrow">深度测评</span>
-            <h2 class="mp-title">编辑部实地复盘与横向拆解</h2>
+        <!-- 2. 最新评测与技术文章流（核心博客形态） -->
+        <section class="blog-block">
+          <div class="block-head">
+            <h2>评测、线路与客户端文章</h2>
+            <a href="/knowledge/">全部技术文章 →</a>
           </div>
-          <a href="/reviews/" class="mp-btn mp-btn-outline">进入深度测评专栏 →</a>
-        </div>
 
-        <div class="rev-broadsheet">
-          <a :href="reviewItems[0].url" class="rev-feature">
-            <span class="mp-badge mp-badge-vermilion">{{ reviewItems[0].tag }}</span>
-            <h3>{{ reviewItems[0].title }}</h3>
-            <p>{{ reviewItems[0].desc }}</p>
-            <span class="rev-more">阅读完整复盘报告 →</span>
-          </a>
+          <div class="feed-tabs" role="tablist" aria-label="文章分类筛选">
+            <button
+              v-for="tab in feedTabs"
+              :key="tab"
+              type="button"
+              role="tab"
+              class="ft-btn"
+              :class="{ active: activeFeed === tab }"
+              @click="activeFeed = tab"
+            >
+              {{ tab }}
+            </button>
+          </div>
 
-          <ul class="rev-side">
-            <li v-for="item in reviewItems.slice(1)" :key="item.url">
-              <a :href="item.url" class="rev-row">
-                <span class="rr-tag">{{ item.tag }}</span>
-                <strong>{{ item.title }}</strong>
-                <p>{{ item.desc }}</p>
-              </a>
+          <ul class="post-feed">
+            <li v-for="art in filteredArticles" :key="art.url" class="post-item">
+              <div class="post-meta">
+                <span class="post-cat">{{ art.cat }}</span>
+                <span>{{ art.date }}</span>
+              </div>
+              <h3><a :href="art.url">{{ art.title }}</a></h3>
+              <p>{{ art.desc }}</p>
             </li>
           </ul>
-        </div>
-      </div>
-    </section>
+        </section>
 
-    <!-- 05. 线路架构蓝图 -->
-    <section class="mp-section mp-section-paper">
-      <div class="mp-wrap">
-        <div class="mp-head">
-          <div>
-            <span class="mp-eyebrow">线路架构研究</span>
-            <h2 class="mp-title">中转、BGP、直连、IEPL 与 IPLC 结构图解</h2>
-            <p class="mp-desc">
-              一图看懂五种常见线路的真实跳数、抗拥塞能力与成本差异。
-            </p>
+        <!-- 3. 折前原价套餐速查表 -->
+        <section class="blog-block">
+          <div class="block-head">
+            <h2>六家折前原价速查</h2>
+            <a href="/brands/packages">看完整 28 档明细 →</a>
           </div>
-          <a href="/routes/" class="mp-btn mp-btn-outline">进入线路研究专题 →</a>
-        </div>
-        <RouteDiagram initialTab="transit" />
-      </div>
-    </section>
-
-    <!-- 06. 全平台客户端目录 -->
-    <section class="mp-section">
-      <div class="mp-wrap">
-        <div class="mp-head">
-          <div>
-            <span class="mp-eyebrow">全平台客户端</span>
-            <h2 class="mp-title">Windows · macOS · Android · iOS · Linux 客户端指南</h2>
-            <p class="mp-desc">
-              按操作系统切换查看现役活跃客户端，明确标注已停止维护的历史软件（如 Clash for Windows）。
-            </p>
-          </div>
-          <a href="/clients/" class="mp-btn mp-btn-outline">全部客户端教程 →</a>
-        </div>
-
-        <div class="os-switcher" role="tablist" aria-label="操作系统客户端切换">
-          <button
-            v-for="item in osList"
-            :key="item.os"
-            type="button"
-            role="tab"
-            class="os-btn"
-            :aria-selected="activeOs === item.os"
-            :class="{ active: activeOs === item.os }"
-            @click="activeOs = item.os"
-          >
-            {{ item.os }}
-          </button>
-        </div>
-
-        <div class="os-note-bar">
-          <span>{{ osList.find((x) => x.os === activeOs)?.note }}</span>
-          <a :href="osList.find((x) => x.os === activeOs)?.url">进入 {{ activeOs }} 专区 →</a>
-        </div>
-
-        <div class="tbl-shell">
-          <table class="mp-table">
-            <thead>
-              <tr>
-                <th>软件名称</th>
-                <th>底层内核</th>
-                <th>支持协议</th>
-                <th>费用</th>
-                <th>维护状态</th>
-                <th>教程</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr v-for="c in getClientsByPlatform(activeOs)" :key="c.id">
-                <td><strong>{{ c.name }}</strong></td>
-                <td>{{ c.core }}</td>
-                <td>{{ c.protocols.slice(0, 4).join(' / ') }}</td>
-                <td>{{ c.pricing }}</td>
-                <td>
-                  <span class="mp-badge" :class="c.maintenanceStatus === 'archived' ? 'mp-badge-vermilion' : 'mp-badge-teal'">
-                    {{ c.maintenanceStatus === 'archived' ? '已停更 · 勿下' : '活跃维护' }}
-                  </span>
-                </td>
-                <td><a :href="c.docUrl" class="t-link">查看教程 →</a></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- 07. 协议与 IP 知识双栏报刊版面 -->
-    <section class="mp-section mp-section-warm">
-      <div class="mp-wrap two-broadsheet">
-        <div>
-          <span class="mp-eyebrow">协议档案</span>
-          <h2 class="mp-title sub-title">主流代理协议对照表</h2>
-          <div class="tbl-shell mt-16">
-            <table class="mp-table compact-table">
+          <div class="simple-table-wrap">
+            <table class="simple-table">
               <thead>
                 <tr>
-                  <th>协议</th>
-                  <th>现状</th>
-                  <th>特点</th>
+                  <th>排名</th>
+                  <th>品牌</th>
+                  <th>优惠码</th>
+                  <th>起步月付</th>
+                  <th>主打年付</th>
+                  <th>不限时包</th>
+                  <th>高阶档</th>
                 </tr>
               </thead>
               <tbody>
-                <tr v-for="p in protocolList" :key="p.name">
-                  <td><a :href="p.url" class="t-link">{{ p.name }}</a></td>
-                  <td>
-                    <span class="mp-badge" :class="p.state === '已停更' ? 'mp-badge-vermilion' : 'mp-badge-teal'">
-                      {{ p.state }}
-                    </span>
-                  </td>
-                  <td>{{ p.note }}</td>
+                <tr v-for="row in pkgMatrix" :key="row.brand.id">
+                  <td>{{ row.brand.ranking }}</td>
+                  <td><a :href="`/brands/${row.brand.slug}`">{{ row.brand.name }}</a></td>
+                  <td><code>{{ row.brand.promotionCode }}</code></td>
+                  <td>{{ row.entry }}</td>
+                  <td>{{ row.annual }}</td>
+                  <td>{{ row.onetime }}</td>
+                  <td>{{ row.top }}</td>
                 </tr>
               </tbody>
             </table>
           </div>
-        </div>
+        </section>
 
-        <div>
-          <span class="mp-eyebrow">IP 类型知识</span>
-          <h2 class="mp-title sub-title">原生 IP、住宅 IP 与自检指南</h2>
-          <div class="ip-stack mt-16">
-            <a v-for="ip in ipNotes" :key="ip.url" :href="ip.url" class="ip-note-item">
-              <h3>{{ ip.title }}</h3>
-              <p>{{ ip.desc }}</p>
-              <span>阅读专题 →</span>
-            </a>
+        <!-- 4. 常用客户端速查 -->
+        <section class="blog-block">
+          <div class="block-head">
+            <h2>常用客户端速查</h2>
+            <a href="/clients/">全部客户端教程 →</a>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 08. 全品牌折前套餐比价矩阵 -->
-    <section class="mp-section mp-section-paper">
-      <div class="mp-wrap">
-        <div class="mp-head">
-          <div>
-            <span class="mp-eyebrow">价格比对</span>
-            <h2 class="mp-title">六大品牌折前原价套餐横向矩阵</h2>
-            <p class="mp-desc">所有价格均为核实后的打折前原价，结算页输入优惠码即可核验折后实付价。</p>
-          </div>
-          <a href="/brands/packages" class="mp-btn mp-btn-outline">查看 28 档完整明细 →</a>
-        </div>
-
-        <div class="tbl-shell">
-          <table class="mp-table">
-            <thead>
-              <tr>
-                <th>排名</th>
-                <th>品牌</th>
-                <th>专属优惠码</th>
-                <th>起步月付（折前）</th>
-                <th>主打年付</th>
-                <th>不限时流量包</th>
-                <th>高阶大流量档</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr v-for="row in pkgMatrix" :key="row.brand.id">
-                <td><strong>#{{ row.brand.ranking }}</strong></td>
-                <td><a :href="`/brands/${row.brand.slug}`" class="t-link">{{ row.brand.name }}</a></td>
-                <td><code class="code-red">{{ row.brand.promotionCode }}</code></td>
-                <td>{{ row.entry }}</td>
-                <td>{{ row.annual }}</td>
-                <td>{{ row.onetime }}</td>
-                <td>{{ row.top }}</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- 09. 新手 5 步上手横向条 -->
-    <section class="mp-section">
-      <div class="mp-wrap">
-        <div class="mp-head">
-          <div>
-            <span class="mp-eyebrow">新手指南</span>
-            <h2 class="mp-title">从选型到连通的 5 个清晰步骤</h2>
-          </div>
-          <a href="/guides/" class="mp-btn mp-btn-outline">进入使用指南 →</a>
-        </div>
-
-        <ol class="steps-strip">
-          <li v-for="s in onboardingSteps" :key="s.num">
-            <a :href="s.url" class="st-box">
-              <span class="st-num">{{ s.num }}</span>
-              <h3>{{ s.title }}</h3>
-              <p>{{ s.desc }}</p>
-            </a>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- 10. 读者高频问题 -->
-    <section class="mp-section mp-section-warm">
-      <div class="mp-wrap">
-        <div class="mp-head">
-          <div>
-            <span class="mp-eyebrow">读者答疑</span>
-            <h2 class="mp-title">选购与使用高频问题</h2>
-          </div>
-          <a href="/faq/" class="mp-btn mp-btn-outline">查看全部 FAQ →</a>
-        </div>
-
-        <div class="home-faq">
-          <div v-for="(item, idx) in homeFaqs" :key="idx" class="hf-row">
+          <div class="feed-tabs">
             <button
+              v-for="os in osTabs"
+              :key="os"
               type="button"
-              class="hf-q"
-              :aria-expanded="openFaq === idx"
-              @click="openFaq = openFaq === idx ? null : idx"
+              class="ft-btn"
+              :class="{ active: activeOs === os }"
+              @click="activeOs = os"
             >
-              <span class="hf-n">0{{ idx + 1 }}</span>
-              <span>{{ item.q }}</span>
-              <span class="hf-s">{{ openFaq === idx ? '−' : '+' }}</span>
+              {{ os }}
             </button>
-            <div v-show="openFaq === idx" class="hf-a">
-              <p>{{ item.a }}</p>
+          </div>
+          <ul class="client-list">
+            <li v-for="c in getClientsByPlatform(activeOs)" :key="c.id" class="client-row">
+              <div>
+                <a :href="c.docUrl" class="cl-name">{{ c.name }}</a>
+                <span v-if="c.maintenanceStatus === 'archived'" class="cl-warn">已停更，别下载</span>
+                <p class="cl-desc">{{ c.summary }}</p>
+              </div>
+              <a :href="c.docUrl" class="cl-go">教程 →</a>
+            </li>
+          </ul>
+        </section>
+
+        <!-- 5. 常见问题 -->
+        <section class="blog-block">
+          <div class="block-head">
+            <h2>常见问题</h2>
+            <a href="/faq/">更多问题 →</a>
+          </div>
+          <div class="simple-faq">
+            <div v-for="(item, idx) in homeFaqs" :key="idx" class="sf-row">
+              <button
+                type="button"
+                class="sf-q"
+                :aria-expanded="openFaq === idx"
+                @click="openFaq = openFaq === idx ? null : idx"
+              >
+                <span>{{ item.q }}</span>
+                <span>{{ openFaq === idx ? '−' : '+' }}</span>
+              </button>
+              <div v-show="openFaq === idx" class="sf-a">
+                <p>{{ item.a }}</p>
+              </div>
             </div>
           </div>
-        </div>
-      </div>
-    </section>
+        </section>
+      </main>
 
-    <!-- 11. 深墨黑刊物页脚（与暖纸正文形成高级收束对比） -->
-    <footer class="mp-footer">
-      <div class="mp-wrap ft-grid">
-        <div class="ft-brand">
-          <div class="ft-name">TIZIR.BLOG · 梯子评鉴专刊</div>
-          <p>专注 2026—2027 梯子推荐排行榜、动态品牌档案、线路协议研究与五大平台客户端实操教程。</p>
-          <p class="ft-copy">© 2026 tizir.blog · 编辑部核实更新 2026-12-20</p>
-        </div>
-
-        <div class="ft-col">
-          <h4>核心榜单</h4>
-          <ul>
-            <li><a href="/ranking/">2026—2027 综合榜</a></li>
-            <li><a href="/ranking/2026">2026 梯子推荐</a></li>
-            <li><a href="/ranking/2027">2027 梯子推荐</a></li>
-            <li><a href="/ranking/stable">稳定梯子推荐</a></li>
-            <li><a href="/ranking/value">性价比梯子推荐</a></li>
+      <!-- 右侧经典博客边栏 -->
+      <aside class="blog-sidebar" aria-label="侧边快捷导航">
+        <div class="side-box">
+          <h3>前三名快捷直达</h3>
+          <ul class="side-brands">
+            <li v-for="b in visibleBrands.slice(0, 3)" :key="b.id">
+              <div class="sb-top">
+                <a :href="`/brands/${b.slug}`"><strong>{{ b.ranking }}. {{ b.name }}</strong></a>
+                <code>{{ b.promotionCode }}</code>
+              </div>
+              <div class="sb-links">
+                <a :href="`/brands/${b.slug}`">评测档案</a>
+                <a
+                  v-if="b.registerUrl"
+                  :href="b.registerUrl"
+                  target="_blank"
+                  rel="noopener noreferrer nofollow"
+                >
+                  官方入口 ↗
+                </a>
+              </div>
+            </li>
           </ul>
         </div>
 
-        <div class="ft-col">
-          <h4>线路与协议</h4>
-          <ul>
-            <li><a href="/routes/transit">中转线路详解</a></li>
-            <li><a href="/routes/bgp">BGP 多线指南</a></li>
-            <li><a href="/routes/iepl-vs-iplc">IEPL 与 IPLC 区别</a></li>
-            <li><a href="/routes/ip-types">原生与住宅 IP</a></li>
-            <li><a href="/protocols/">代理协议专题</a></li>
+        <div class="side-box">
+          <h3>热门专题</h3>
+          <ul class="side-links">
+            <li><a href="/ranking/2026">2026 梯子推荐指南</a></li>
+            <li><a href="/ranking/2027">2027 长期稳妥参考</a></li>
+            <li><a href="/comparison/monthly-vs-yearly">月付和年付哪个更划算</a></li>
+            <li><a href="/routes/transit-vs-direct">中转线路和直连区别</a></li>
+            <li><a href="/routes/iepl-vs-iplc">IEPL 和 IPLC 专线区别</a></li>
+            <li><a href="/routes/ip-types">原生 IP 与住宅 IP 辨别</a></li>
+            <li><a href="/clients/clash-verge-rev">Clash Verge Rev 使用教程</a></li>
+            <li><a href="/clients/shadowrocket">Shadowrocket 小火箭教程</a></li>
+            <li><a href="/clients/linux/ubuntu-guide">Ubuntu / Linux 订阅导入</a></li>
           </ul>
         </div>
 
-        <div class="ft-col">
-          <h4>客户端与指南</h4>
-          <ul>
-            <li><a href="/clients/windows/">Windows 客户端</a></li>
-            <li><a href="/clients/macos/">macOS 客户端</a></li>
-            <li><a href="/clients/android/">Android 客户端</a></li>
-            <li><a href="/clients/ios/">iOS 客户端</a></li>
-            <li><a href="/clients/linux/">Linux 客户端</a></li>
-          </ul>
+        <div class="side-box">
+          <h3>关于本站</h3>
+          <p class="side-about">
+            tizir.blog 是一个长期维护的中文网络技术与梯子选型博客。所有套餐标注折前原价，已停更客户端（如 Clash for Windows、ClashX、SSR）均明确提醒，不编造虚高测速。
+          </p>
+          <a href="/faq/editorial-policy" class="side-more">阅读编辑原则 →</a>
+        </div>
+      </aside>
+    </div>
+
+    <!-- 干净克制的浅灰页脚 -->
+    <footer class="clean-footer">
+      <div class="blog-shell cf-inner">
+        <span>© 2026 tizir.blog · 2026—2027 梯子推荐与网络技术指南</span>
+        <div class="cf-links">
+          <a href="/ranking/">排行榜</a>
+          <a href="/brands/">品牌库</a>
+          <a href="/routes/">线路</a>
+          <a href="/protocols/">协议</a>
+          <a href="/clients/">客户端</a>
+          <a href="/faq/editorial-policy">关于本站</a>
         </div>
       </div>
     </footer>
@@ -431,381 +288,360 @@ const pkgMatrix = computed(() => {
 </template>
 
 <style scoped>
-.mt-16 {
-  margin-top: 16px;
+.blog-home {
+  background-color: #ffffff;
 }
 
-.sub-title {
-  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
-}
-
-/* 04. 深度测评双栏 */
-.rev-broadsheet {
+.blog-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
-  gap: 28px;
-}
-
-.rev-feature {
-  background-color: var(--bg-ink);
-  color: var(--text-on-ink);
-  padding: 32px;
-  text-decoration: none;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-
-.rev-feature h3 {
-  font-family: var(--font-serif);
-  margin: 18px 0 12px;
-  font-size: 1.55rem;
-  font-weight: 900;
-  line-height: 1.3;
-  color: #fffdf9;
-}
-
-.rev-feature p {
-  margin: 0 0 24px;
-  font-size: 14.5px;
-  line-height: 1.75;
-  color: #cfc9bd;
-}
-
-.rev-more {
-  font-size: 13.5px;
-  font-weight: 700;
-  color: #f48c77;
-}
-
-.rev-side {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  border-top: 2px solid var(--border-ink);
-}
-
-.rev-side li {
-  border-bottom: 1px solid var(--border-strong);
-}
-
-.rev-row {
-  display: block;
-  padding: 16px 4px;
-  text-decoration: none;
-}
-
-.rr-tag {
-  font-size: 11.5px;
-  font-weight: 800;
-  color: var(--accent-teal);
-}
-
-.rev-row strong {
-  display: block;
-  margin: 4px 0;
-  font-size: 15.5px;
-  color: var(--text-main);
-}
-
-.rev-row:hover strong {
-  color: var(--accent-vermilion);
-}
-
-.rev-row p {
-  margin: 0;
-  font-size: 13px;
-  line-height: 1.6;
-  color: var(--text-secondary);
-}
-
-/* 06 & 07 & 08. 暖纸表格与平台切换 */
-.os-switcher {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 14px;
-}
-
-.os-btn {
-  padding: 8px 18px;
-  border-radius: 3px;
-  border: 1.5px solid var(--border-ink);
-  background-color: var(--bg-surface);
-  color: var(--text-main);
-  font-size: 13.5px;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.os-btn.active {
-  background-color: var(--accent-vermilion);
-  border-color: var(--accent-vermilion);
-  color: #fffdf9;
-}
-
-.os-note-bar {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  padding: 11px 16px;
-  background-color: var(--bg-subtle);
-  border: 1px solid var(--border-strong);
-  border-bottom: none;
-  font-size: 13.5px;
-  color: var(--text-secondary);
-}
-
-.os-note-bar a {
-  font-weight: 700;
-  color: var(--accent-teal);
-  text-decoration: none;
-}
-
-.tbl-shell {
-  width: 100%;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-  background-color: var(--bg-surface);
-  border-top: 2px solid var(--border-ink);
-  border-bottom: 2px solid var(--border-ink);
-}
-
-.mp-table {
-  width: 100%;
-  border-collapse: collapse;
-  min-width: 680px;
-}
-
-.compact-table {
-  min-width: 440px;
-}
-
-.mp-table th {
-  text-align: left;
-  padding: 12px 14px;
-  font-size: 12.5px;
-  font-weight: 800;
-  color: var(--text-secondary);
-  background-color: var(--bg-subtle);
-  border-bottom: 1px solid var(--border-strong);
-  white-space: nowrap;
-}
-
-.mp-table td {
-  padding: 13px 14px;
-  font-size: 13.5px;
-  color: var(--text-main);
-  border-bottom: 1px solid var(--border);
-}
-
-.t-link {
-  color: var(--accent-teal);
-  font-weight: 700;
-  text-decoration: none;
-}
-
-.t-link:hover {
-  color: var(--accent-vermilion);
-  text-decoration: underline;
-}
-
-.code-red {
-  font-family: var(--font-mono);
-  font-weight: 700;
-  color: var(--accent-vermilion);
-}
-
-/* 07. 双栏报刊 */
-.two-broadsheet {
-  display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.9fr);
-  gap: 32px;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: 40px;
+  padding-top: 32px;
+  padding-bottom: 56px;
   align-items: start;
 }
 
-.ip-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
+.blog-intro {
+  padding-bottom: 22px;
+  margin-bottom: 28px;
+  border-bottom: 1px solid var(--line);
 }
 
-.ip-note-item {
-  display: block;
-  padding: 18px 20px;
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border-strong);
-  border-left: 4px solid var(--accent-teal);
-  text-decoration: none;
-}
-
-.ip-note-item h3 {
-  font-family: var(--font-serif);
-  margin: 0 0 6px;
-  font-size: 1.08rem;
+.blog-intro h1 {
+  margin: 0 0 10px;
+  font-size: clamp(1.7rem, 3vw, 2.15rem);
   font-weight: 800;
-  color: var(--text-main);
+  color: var(--ink-1);
+  line-height: 1.25;
 }
 
-.ip-note-item p {
-  margin: 0 0 8px;
-  font-size: 13.5px;
-  line-height: 1.65;
-  color: var(--text-secondary);
-}
-
-.ip-note-item span {
-  font-size: 12.5px;
-  font-weight: 700;
-  color: var(--accent-vermilion);
-}
-
-/* 09. 五步上手横向条 */
-.steps-strip {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 16px;
-}
-
-.st-box {
-  display: block;
-  height: 100%;
-  box-sizing: border-box;
-  padding: 20px 18px;
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border-strong);
-  border-top: 3px solid var(--border-ink);
-  text-decoration: none;
-}
-
-.st-box:hover {
-  border-top-color: var(--accent-vermilion);
-}
-
-.st-num {
-  display: block;
-  font-family: var(--font-serif);
-  font-size: 1.6rem;
-  font-weight: 900;
-  color: var(--accent-vermilion);
-  margin-bottom: 8px;
-}
-
-.st-box h3 {
-  margin: 0 0 6px;
+.blog-intro p {
+  margin: 0 0 14px;
   font-size: 15px;
-  font-weight: 800;
-  color: var(--text-main);
+  line-height: 1.75;
+  color: var(--ink-2);
 }
 
-.st-box p {
+.intro-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.intro-links a {
+  color: var(--link);
+  text-decoration: none;
+}
+
+.intro-links a:hover {
+  text-decoration: underline;
+}
+
+.blog-block {
+  margin-bottom: 40px;
+}
+
+.block-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.block-head h2 {
   margin: 0;
-  font-size: 13px;
-  line-height: 1.6;
-  color: var(--text-secondary);
-}
-
-/* 10. FAQ */
-.home-faq {
-  background-color: var(--bg-surface);
-  border-top: 2px solid var(--border-ink);
-  border-bottom: 2px solid var(--border-ink);
-}
-
-.hf-row {
-  border-bottom: 1px solid var(--border);
-}
-
-.hf-row:last-child {
-  border-bottom: none;
-}
-
-.hf-q {
-  width: 100%;
-  display: grid;
-  grid-template-columns: 36px minmax(0, 1fr) 24px;
-  align-items: center;
-  gap: 10px;
-  padding: 16px 18px;
-  background: transparent;
-  border: none;
-  text-align: left;
-  font-size: 15.5px;
+  font-size: 1.25rem;
   font-weight: 700;
-  color: var(--text-main);
+  color: var(--ink-1);
+}
+
+.block-head a {
+  font-size: 13px;
+  color: var(--link);
+  text-decoration: none;
+}
+
+.block-head a:hover {
+  text-decoration: underline;
+}
+
+.feed-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.ft-btn {
+  padding: 5px 12px;
+  border-radius: 4px;
+  border: 1px solid var(--line);
+  background-color: #ffffff;
+  color: var(--ink-2);
+  font-size: 13px;
   cursor: pointer;
 }
 
-.hf-n,
-.hf-s {
-  font-family: var(--font-mono);
-  color: var(--accent-vermilion);
-  font-weight: 800;
+.ft-btn.active {
+  background-color: var(--ink-1);
+  border-color: var(--ink-1);
+  color: #ffffff;
+  font-weight: 600;
 }
 
-.hf-s {
-  text-align: right;
-  font-size: 18px;
+.post-feed {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
 }
 
-.hf-a {
-  padding: 0 22px 18px 64px;
+.post-item {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
 }
 
-.hf-a p {
+.post-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--ink-4);
+  margin-bottom: 5px;
+}
+
+.post-cat {
+  color: var(--link);
+  font-weight: 600;
+}
+
+.post-item h3 {
+  margin: 0 0 6px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.post-item h3 a {
+  color: var(--ink-1);
+  text-decoration: none;
+}
+
+.post-item h3 a:hover {
+  color: var(--link);
+}
+
+.post-item p {
   margin: 0;
   font-size: 14px;
-  line-height: 1.75;
-  color: var(--text-secondary);
-}
-
-/* 11. 深墨黑刊物页脚 */
-.mp-footer {
-  background-color: var(--bg-ink);
-  color: var(--text-on-ink);
-  padding: 54px 0 62px;
-}
-
-.ft-grid {
-  display: grid;
-  grid-template-columns: 1.6fr 1fr 1fr 1fr;
-  gap: 32px;
-}
-
-.ft-name {
-  font-family: var(--font-serif);
-  font-size: 1.25rem;
-  font-weight: 900;
-  color: #fffdf9;
-  margin-bottom: 10px;
-}
-
-.ft-brand p {
-  margin: 0 0 10px;
-  font-size: 13.5px;
   line-height: 1.65;
-  color: #b7b1a5;
+  color: var(--ink-3);
 }
 
-.ft-copy {
-  font-size: 12px !important;
-  color: #827c71 !important;
+.simple-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 6px;
 }
 
-.ft-col h4 {
-  margin: 0 0 12px;
+.simple-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 600px;
+  font-size: 13.5px;
+}
+
+.simple-table th {
+  text-align: left;
+  padding: 10px 12px;
+  background-color: var(--bg-muted);
+  color: var(--ink-1);
+  font-weight: 600;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+.simple-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink-2);
+}
+
+.simple-table tr:last-child td {
+  border-bottom: none;
+}
+
+.simple-table a {
+  color: var(--link);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.simple-table code {
+  font-family: var(--font-mono);
+  color: var(--accent-red);
+  font-size: 12.5px;
+}
+
+.client-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+
+.client-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.cl-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink-1);
+  text-decoration: none;
+  margin-right: 8px;
+}
+
+.cl-name:hover {
+  color: var(--link);
+}
+
+.cl-warn {
+  font-size: 11.5px;
+  color: var(--accent-red);
+  background-color: #fef2f2;
+  padding: 1px 6px;
+  border-radius: 3px;
+}
+
+.cl-desc {
+  margin: 4px 0 0;
+  font-size: 13.5px;
+  color: var(--ink-3);
+}
+
+.cl-go {
   font-size: 13px;
-  font-weight: 800;
-  letter-spacing: 0.06em;
-  color: #f48c77;
+  color: var(--link);
+  text-decoration: none;
+  white-space: nowrap;
 }
 
-.ft-col ul {
+.simple-faq {
+  border-top: 1px solid var(--line);
+}
+
+.sf-row {
+  border-bottom: 1px solid var(--line);
+}
+
+.sf-q {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 0;
+  border: none;
+  background: transparent;
+  text-align: left;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink-1);
+  cursor: pointer;
+}
+
+.sf-a {
+  padding-bottom: 14px;
+}
+
+.sf-a p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.72;
+  color: var(--ink-2);
+}
+
+/* 右侧经典博客边栏 */
+.blog-sidebar {
+  position: sticky;
+  top: 76px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.side-box {
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background-color: var(--bg-muted);
+}
+
+.side-box h3 {
+  margin: 0 0 12px;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--ink-1);
+}
+
+.side-brands {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.side-brands li {
+  padding-bottom: 11px;
+  border-bottom: 1px solid var(--line);
+}
+
+.side-brands li:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.sb-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+  font-size: 14px;
+}
+
+.sb-top a {
+  color: var(--ink-1);
+  text-decoration: none;
+}
+
+.sb-top code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--accent-red);
+}
+
+.sb-links {
+  display: flex;
+  gap: 12px;
+  font-size: 12.5px;
+}
+
+.sb-links a {
+  color: var(--link);
+  text-decoration: none;
+}
+
+.side-links {
   list-style: none;
   margin: 0;
   padding: 0;
@@ -814,34 +650,69 @@ const pkgMatrix = computed(() => {
   gap: 8px;
 }
 
-.ft-col a {
+.side-links a {
   font-size: 13.5px;
-  color: #d6d0c4;
+  color: var(--ink-2);
   text-decoration: none;
 }
 
-.ft-col a:hover {
-  color: #fffdf9;
+.side-links a:hover {
+  color: var(--link);
   text-decoration: underline;
 }
 
-@media (max-width: 960px) {
-  .rev-broadsheet,
-  .two-broadsheet,
-  .ft-grid {
-    grid-template-columns: 1fr;
-  }
-  .steps-strip {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+.side-about {
+  margin: 0 0 10px;
+  font-size: 13px;
+  line-height: 1.68;
+  color: var(--ink-3);
 }
 
-@media (max-width: 580px) {
-  .steps-strip {
+.side-more {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--link);
+  text-decoration: none;
+}
+
+.clean-footer {
+  background-color: var(--bg-muted);
+  border-top: 1px solid var(--line);
+  padding: 24px 0;
+  font-size: 13px;
+  color: var(--ink-3);
+}
+
+.cf-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.cf-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.cf-links a {
+  color: var(--ink-3);
+  text-decoration: none;
+}
+
+.cf-links a:hover {
+  color: var(--link);
+}
+
+@media (max-width: 920px) {
+  .blog-layout {
     grid-template-columns: 1fr;
+    gap: 28px;
   }
-  .hf-a {
-    padding: 0 16px 16px 16px;
+  .blog-sidebar {
+    position: static;
   }
 }
 </style>

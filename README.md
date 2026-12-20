@@ -1,7 +1,7 @@
 # tizir.blog｜2026—2027 梯子推荐旗舰博客
 
 **正式域名**：https://tizir.blog/  
-**设计系统**：MONOLITH PRESS｜暖纸朱砂·现代刊物设计系统（V3.0）  
+**设计风格**：极简独立技术博客（纯白高可读双栏阅读排版）  
 **技术栈**：VitePress + Vue 3 + TypeScript + Markdown + Pagefind
 
 ---

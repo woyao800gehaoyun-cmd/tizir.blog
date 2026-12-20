@@ -19,7 +19,7 @@ async function copyPageLink() {
   try {
     await navigator.clipboard.writeText(window.location.href)
     copied.value = true
-    setTimeout(() => (copied.value = false), 2200)
+    setTimeout(() => (copied.value = false), 2000)
   } catch {
     copied.value = false
   }
@@ -40,186 +40,121 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div class="mp-progress" :style="{ width: `${progress}%` }" aria-hidden="true"></div>
+  <div class="blog-progress" :style="{ width: `${progress}%` }" aria-hidden="true"></div>
 
-  <div v-if="frontmatter.layout !== 'home'" class="mp-doc-bar">
-    <div class="db-tags">
-      <span v-if="frontmatter.category" class="mp-badge mp-badge-vermilion">{{ frontmatter.category }}</span>
-      <span v-if="frontmatter.dateUpdated" class="db-date">最近修订：{{ frontmatter.dateUpdated }}</span>
-    </div>
-    <button type="button" class="db-copy" @click="copyPageLink">
-      {{ copied ? '已复制本文链接 ✓' : '复制本文链接' }}
+  <div v-if="frontmatter.layout !== 'home'" class="clean-doc-meta">
+    <span>{{ frontmatter.dateUpdated ? `更新于 ${frontmatter.dateUpdated}` : '' }}</span>
+    <button type="button" class="cdm-btn" @click="copyPageLink">
+      {{ copied ? '已复制链接' : '复制本文链接' }}
     </button>
   </div>
 
   <section
     v-if="frontmatter.layout !== 'home' && Array.isArray(frontmatter.faq) && frontmatter.faq.length > 0"
-    class="mp-doc-faq"
-    aria-label="本文常见问题解答"
+    class="clean-doc-faq"
+    aria-label="常见问题"
   >
-    <div class="df-head">
-      <span class="mp-eyebrow">读者答疑</span>
-      <h2>本文常见问题速查</h2>
-    </div>
-    <div class="df-list">
-      <div v-for="(item, idx) in frontmatter.faq" :key="idx" class="df-row">
-        <button
-          type="button"
-          class="df-q"
-          :aria-expanded="openFaq === idx"
-          @click="openFaq = openFaq === idx ? null : idx"
-        >
-          <span class="df-num">0{{ idx + 1 }}</span>
-          <span class="df-text">{{ item.q }}</span>
-          <span class="df-sign">{{ openFaq === idx ? '−' : '+' }}</span>
-        </button>
-        <div v-show="openFaq === idx" class="df-a">
-          <p>{{ item.a }}</p>
-        </div>
+    <h2>常见问题</h2>
+    <div v-for="(item, idx) in frontmatter.faq" :key="idx" class="cdf-row">
+      <button
+        type="button"
+        class="cdf-q"
+        :aria-expanded="openFaq === idx"
+        @click="openFaq = openFaq === idx ? null : idx"
+      >
+        <span>{{ item.q }}</span>
+        <span class="cdf-sign">{{ openFaq === idx ? '−' : '+' }}</span>
+      </button>
+      <div v-show="openFaq === idx" class="cdf-a">
+        <p>{{ item.a }}</p>
       </div>
     </div>
   </section>
 
-  <button
-    v-show="showTop"
-    type="button"
-    class="mp-top-btn"
-    aria-label="返回页面顶部"
-    @click="scrollToTop"
-  >
-    ↑ 顶部
+  <button v-show="showTop" type="button" class="clean-top" aria-label="返回顶部" @click="scrollToTop">
+    顶部
   </button>
 </template>
 
 <style scoped>
-.mp-doc-bar {
+.clean-doc-meta {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  padding: 12px 16px;
-  margin: 28px 0 20px;
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border-strong);
-}
-
-.db-tags {
-  display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
+  margin: 24px 0 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--ink-3);
 }
 
-.db-date {
+.cdm-btn {
+  border: 1px solid var(--line);
+  background: var(--bg-muted);
+  color: var(--ink-2);
+  padding: 4px 10px;
+  border-radius: 4px;
   font-size: 12.5px;
-  color: var(--text-muted);
-}
-
-.db-copy {
-  padding: 6px 13px;
-  border-radius: 3px;
-  border: 1px solid var(--border-ink);
-  background-color: transparent;
-  color: var(--text-main);
-  font-size: 12.5px;
-  font-weight: 700;
   cursor: pointer;
 }
 
-.db-copy:hover {
-  background-color: var(--bg-ink);
-  color: #fffdf9;
+.clean-doc-faq {
+  margin-top: 28px;
 }
 
-.mp-doc-faq {
-  margin-top: 32px;
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border-strong);
-  border-top: 3px solid var(--border-ink);
+.clean-doc-faq h2 {
+  font-size: 1.2rem !important;
+  margin-bottom: 10px !important;
 }
 
-.df-head {
-  padding: 18px 20px 14px;
-  border-bottom: 1px solid var(--border);
+.cdf-row {
+  border-bottom: 1px solid var(--line);
 }
 
-.df-head h2 {
-  margin: 0 !important;
-  padding: 0 !important;
-  border: none !important;
-  font-size: 1.25rem !important;
-}
-
-.df-row {
-  border-bottom: 1px solid var(--border);
-}
-
-.df-row:last-child {
-  border-bottom: none;
-}
-
-.df-q {
+.cdf-q {
   width: 100%;
-  display: grid;
-  grid-template-columns: 34px minmax(0, 1fr) 24px;
+  display: flex;
+  justify-content: space-between;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   text-align: left;
-  padding: 15px 18px;
-  background: transparent;
+  padding: 13px 0;
   border: none;
+  background: transparent;
   font-size: 15px;
-  font-weight: 700;
-  color: var(--text-main);
+  font-weight: 600;
+  color: var(--ink-1);
   cursor: pointer;
 }
 
-.df-num,
-.df-sign {
-  font-family: var(--font-mono);
-  color: var(--accent-vermilion);
-  font-weight: 800;
-}
-
-.df-sign {
-  text-align: right;
+.cdf-sign {
+  color: var(--ink-3);
   font-size: 18px;
 }
 
-.df-a {
-  padding: 0 20px 16px 62px;
+.cdf-a {
+  padding-bottom: 14px;
 }
 
-.df-a p {
+.cdf-a p {
   margin: 0 !important;
   font-size: 14px;
+  color: var(--ink-2);
   line-height: 1.75;
-  color: var(--text-secondary);
 }
 
-.mp-top-btn {
+.clean-top {
   position: fixed;
   right: 20px;
   bottom: 22px;
   z-index: 90;
-  padding: 8px 14px;
-  background-color: var(--bg-ink);
-  color: #fffdf9;
-  border: none;
-  border-radius: 3px;
+  padding: 7px 12px;
+  border-radius: 5px;
+  border: 1px solid var(--line-strong);
+  background-color: #ffffff;
+  color: var(--ink-2);
   font-size: 12.5px;
-  font-weight: 700;
   cursor: pointer;
-}
-
-.mp-top-btn:hover {
-  background-color: var(--accent-vermilion);
-}
-
-@media (max-width: 600px) {
-  .df-a {
-    padding: 0 16px 14px 16px;
-  }
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
 }
 </style>

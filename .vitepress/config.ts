@@ -62,9 +62,9 @@ export default defineConfig({
 
   head: [
     ['link', { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],
-    ['meta', { name: 'theme-color', content: '#f6f3ec' }],
+    ['meta', { name: 'theme-color', content: '#ffffff' }],
     ['meta', { name: 'robots', content: 'index,follow,max-image-preview:large,max-snippet:-1' }],
-    ['meta', { property: 'og:site_name', content: 'tizir.blog｜2026—2027 梯子推荐与网络评鉴专刊' }],
+    ['meta', { property: 'og:site_name', content: 'tizir.blog' }],
     ['meta', { property: 'og:locale', content: 'zh_CN' }],
     ['meta', { name: 'twitter:card', content: 'summary_large_image' }]
   ],
@@ -110,7 +110,7 @@ export default defineConfig({
           '@type': 'ImageObject',
           url: `${SITE_URL}/favicon.svg`
         },
-        description: 'MONOLITH PRESS｜tizir.blog 2026—2027 梯子推荐与网络技术评鉴专刊'
+        description: 'tizir.blog — 2026—2027 梯子推荐与网络技术独立博客'
       },
       {
         '@type': 'WebSite',
