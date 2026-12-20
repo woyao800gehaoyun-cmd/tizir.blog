@@ -1,6 +1,17 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'
-import { allRankings, getBrandBySlug } from '@data/index'
+import { visibleBrands, allPackages } from '@data/index'
+import type { BrandProfile, PackageRecord } from '@data/types'
+
+type FilterKey =
+  | 'all'
+  | 'monthly-low'
+  | 'high-traffic'
+  | 'annual'
+  | 'onetime'
+  | 'windows'
+  | 'ios'
+  | 'android'
 
 const props = withDefaults(
   defineProps<{
@@ -11,269 +22,398 @@ const props = withDefaults(
   }
 )
 
-const activeListId = ref(props.initialListId)
-const sortDirection = ref<'asc' | 'desc'>('asc')
+const activeFilter = ref<FilterKey>('all')
+const sortAsc = ref(true)
 
-const currentList = computed(
-  () => allRankings.find((r) => r.id === activeListId.value) || allRankings[0]
-)
+const filterButtons: Array<{ key: FilterKey; label: string }> = [
+  { key: 'all', label: '综合推荐' },
+  { key: 'monthly-low', label: '起步月付' },
+  { key: 'high-traffic', label: '单月大流量' },
+  { key: 'annual', label: '年付套餐' },
+  { key: 'onetime', label: '不限时套餐' },
+  { key: 'windows', label: 'Windows兼容' },
+  { key: 'ios', label: 'iOS兼容' },
+  { key: 'android', label: 'Android兼容' }
+]
 
-const rows = computed(() => {
-  if (!currentList.value) return []
-  const mapped = currentList.value.entries
-    .map((entry) => ({
-      ...entry,
-      brand: getBrandBySlug(entry.brandId)
-    }))
-    .filter((item) => Boolean(item.brand))
-  return sortDirection.value === 'asc'
-    ? mapped.sort((a, b) => a.position - b.position)
-    : mapped.sort((a, b) => b.position - a.position)
+function getBrandPackages(brandId: string): PackageRecord[] {
+  return allPackages.filter((p) => p.brandId === brandId && p.status !== 'archived')
+}
+
+function summarizePackage(brand: BrandProfile): string {
+  const pkgs = getBrandPackages(brand.id)
+  if (!pkgs.length) return '待核实'
+  const monthly = pkgs
+    .filter((p) => p.billingCycle === 'monthly' && p.priceCny !== null)
+    .sort((a, b) => (a.priceCny ?? 9999) - (b.priceCny ?? 9999))
+  const annual = pkgs.find((p) => p.billingCycle === 'annual')
+  const onetime = pkgs.find((p) => p.billingCycle === 'onetime')
+  const parts: string[] = []
+  if (monthly[0]) {
+    parts.push(`月付 ¥${monthly[0].priceCny}/${monthly[0].trafficGb ?? '?'}G 起`)
+  }
+  if (annual) {
+    parts.push(`年付 ¥${annual.priceCny}（月${annual.trafficGb}G）`)
+  }
+  if (onetime) {
+    parts.push(`不限时 ¥${onetime.priceCny}/${onetime.trafficGb}G`)
+  }
+  return parts.join(' · ')
+}
+
+function summarizeClients(brand: BrandProfile): string {
+  if (!brand.clients.length) return '待核实'
+  const hasWin = brand.clients.some((c) => /Clash|V2RayN|sing-box/i.test(c))
+  const hasIos = brand.clients.some((c) => /Shadowrocket|Stash|Quantumult/i.test(c))
+  const hasAnd = brand.clients.some((c) => /v2rayNG|FlClash|sing-box/i.test(c))
+  const list: string[] = []
+  if (hasWin) list.push('Win/Mac')
+  if (hasIos) list.push('iOS')
+  if (hasAnd) list.push('Android')
+  return list.join(' / ') || brand.clients.slice(0, 3).join(' / ')
+}
+
+const filteredRows = computed(() => {
+  const base = visibleBrands.filter((brand) => {
+    const pkgs = getBrandPackages(brand.id)
+    switch (activeFilter.value) {
+      case 'monthly-low':
+        return pkgs.some((p) => p.billingCycle === 'monthly' && p.priceCny !== null && p.priceCny <= 20)
+      case 'high-traffic':
+        return pkgs.some((p) => p.billingCycle === 'monthly' && p.trafficGb !== null && p.trafficGb >= 500)
+      case 'annual':
+        return pkgs.some((p) => p.billingCycle === 'annual')
+      case 'onetime':
+        return pkgs.some((p) => p.billingCycle === 'onetime')
+      case 'windows':
+        return brand.clients.some((c) => /Clash|V2RayN|sing-box/i.test(c))
+      case 'ios':
+        return brand.clients.some((c) => /Shadowrocket|Stash|Quantumult/i.test(c))
+      case 'android':
+        return brand.clients.some((c) => /v2rayNG|FlClash|sing-box/i.test(c))
+      default:
+        return true
+    }
+  })
+
+  return [...base].sort((a, b) => {
+    const ra = a.ranking ?? 999
+    const rb = b.ranking ?? 999
+    return sortAsc.value ? ra - rb : rb - ra
+  })
 })
 </script>
 
 <template>
-  <div class="ranking-board">
-    <div class="board-controls">
-      <div class="tab-row" role="tablist" aria-label="排行榜分类切换">
+  <div class="sa-ranking-dossier" :data-list-id="props.initialListId">
+    <div class="dossier-toolbar">
+      <div class="dossier-filters" role="tablist" aria-label="排行榜多维筛选">
         <button
-          v-for="list in allRankings"
-          :key="list.id"
+          v-for="btn in filterButtons"
+          :key="btn.key"
           type="button"
           role="tab"
-          class="tab-btn"
-          :aria-selected="activeListId === list.id"
-          :class="{ active: activeListId === list.id }"
-          @click="activeListId = list.id"
+          class="df-btn"
+          :aria-selected="activeFilter === btn.key"
+          :class="{ active: activeFilter === btn.key }"
+          @click="activeFilter = btn.key"
         >
-          {{ list.title.replace('梯子推荐', '').replace('榜', '') }}
+          {{ btn.label }}
         </button>
       </div>
 
-      <button
-        type="button"
-        class="sort-btn"
-        @click="sortDirection = sortDirection === 'asc' ? 'desc' : 'asc'"
-      >
-        排序：{{ sortDirection === 'asc' ? '按顺位正序 ↑' : '按顺位倒序 ↓' }}
+      <button type="button" class="df-sort" @click="sortAsc = !sortAsc">
+        {{ sortAsc ? 'RANK ASC ↑' : 'RANK DESC ↓' }}
       </button>
     </div>
 
-    <div v-if="currentList" class="board-summary">
-      <div>
-        <strong>{{ currentList.title }}</strong>
-        <p>{{ currentList.description }}</p>
-      </div>
-      <a :href="currentList.slug" class="board-link">查看专题榜单详解 →</a>
+    <div class="dossier-status-line">
+      <span>MATCHED RECORDS: <strong>{{ filteredRows.length }}</strong> / {{ visibleBrands.length }}</span>
+      <span>价格均标注折前原价 · 结算输入优惠码享实时折扣</span>
     </div>
 
-    <div class="board-list">
-      <article v-for="row in rows" :key="row.brandId" class="rank-row pearl-card">
-        <div class="rank-pos">
-          <span class="pos-num">{{ String(row.position).padStart(2, '0') }}</span>
-          <span class="pos-badge">{{ row.badge }}</span>
-        </div>
+    <div v-if="filteredRows.length === 0" class="dossier-empty">
+      当前筛选条件下暂无匹配品牌，可切换「综合推荐」查看全部核实档案。
+    </div>
 
-        <div class="rank-main">
-          <div class="rank-title-line">
-            <h3>
-              <a :href="`/brands/${row.brand!.slug}`">{{ row.brand!.name }}</a>
-            </h3>
-            <span
-              class="pearl-pill"
-              :class="row.brand!.status === 'active' ? 'pearl-pill-active' : 'pearl-pill-pending'"
-            >
-              {{ row.brand!.status === 'active' ? '已核实' : '待补充档案' }}
-            </span>
-          </div>
-          <p class="rank-note">{{ row.editorialNote }} · {{ row.brand!.description }}</p>
-          <div class="rank-tags">
-            <span v-if="row.brand!.promotionCode" class="pearl-pill pearl-pill-active">优惠码：{{ row.brand!.promotionCode }}</span>
-            <span class="pearl-pill">线路：{{ row.brand!.routeTypes.length ? row.brand!.routeTypes.join('/') : '待核实' }}</span>
-            <span class="pearl-pill">协议：{{ row.brand!.protocols.length ? row.brand!.protocols.join('/') : '待核实' }}</span>
-          </div>
-        </div>
-
-        <div class="rank-cta">
-          <a
-            v-if="row.brand!.status === 'active' && row.brand!.registerUrl"
-            :href="row.brand!.registerUrl"
-            target="_blank"
-            rel="noopener noreferrer nofollow"
-            class="pearl-btn pearl-btn-primary"
+    <!-- 桌面端专业数据档案表 -->
+    <div v-else class="dossier-table-scroll">
+      <table class="dossier-table">
+        <thead>
+          <tr>
+            <th>排名</th>
+            <th>品牌</th>
+            <th>线路类型</th>
+            <th>套餐结构（折前）</th>
+            <th>客户端</th>
+            <th>资料状态</th>
+            <th>详情</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr
+            v-for="brand in filteredRows"
+            :key="brand.id"
+            :class="{ 'is-top-rank': brand.ranking === 1 }"
           >
-            前往官网 ↗
-          </a>
-          <a :href="`/brands/${row.brand!.slug}`" class="pearl-btn pearl-btn-soft">详细测评</a>
-        </div>
-      </article>
+            <td class="col-rank">
+              <span class="rank-code" :class="{ 'rank-first': brand.ranking === 1 }">
+                {{ String(brand.ranking ?? 99).padStart(2, '0') }}
+              </span>
+            </td>
+            <td class="col-brand">
+              <a :href="`/brands/${brand.slug}`" class="brand-title-link">{{ brand.name }}</a>
+              <span v-if="brand.promotionCode" class="promo-mono">CODE: {{ brand.promotionCode }}</span>
+            </td>
+            <td class="col-routes">
+              <span class="mono-text">{{ brand.routeTypes.length ? brand.routeTypes.join(' / ') : '待核实' }}</span>
+            </td>
+            <td class="col-pkg">
+              <span class="pkg-text">{{ summarizePackage(brand) }}</span>
+            </td>
+            <td class="col-clients">
+              <span class="mono-text">{{ summarizeClients(brand) }}</span>
+            </td>
+            <td class="col-status">
+              <span class="sa-tag" :class="brand.verificationStatus === 'verified' ? 'sa-tag-lime' : 'sa-tag-orange'">
+                {{ brand.verificationStatus === 'verified' ? 'VERIFIED' : 'PENDING' }}
+              </span>
+              <span class="date-mini">{{ brand.lastVerified || '待核实' }}</span>
+            </td>
+            <td class="col-actions">
+              <a :href="`/brands/${brand.slug}`" class="act-link">档案</a>
+              <a
+                v-if="brand.status === 'active' && brand.registerUrl"
+                :href="brand.registerUrl"
+                target="_blank"
+                rel="noopener noreferrer nofollow"
+                class="act-link act-official"
+              >
+                官网 ↗
+              </a>
+            </td>
+          </tr>
+        </tbody>
+      </table>
     </div>
   </div>
 </template>
 
 <style scoped>
-.board-controls {
+.sa-ranking-dossier {
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-secondary);
+}
+
+.dossier-toolbar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 16px;
+  gap: 10px;
+  padding: 12px 16px;
+  background-color: var(--bg-main);
+  border-bottom: 1px solid var(--border-strong);
 }
 
-.tab-row {
+.dossier-filters {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 6px;
 }
 
-.tab-btn {
-  padding: 8px 15px;
-  border-radius: 999px;
-  border: 1px solid var(--border-soft);
-  background: #ffffff;
+.df-btn {
+  padding: 6px 12px;
+  background-color: transparent;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.df-btn:hover {
+  border-color: var(--border-strong);
   color: var(--text-main);
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.18s ease;
 }
 
-.tab-btn.active {
-  background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
-  color: #ffffff;
-  border-color: transparent;
+.df-btn.active {
+  background-color: var(--accent-primary);
+  color: #101210;
+  border-color: var(--accent-primary);
 }
 
-.sort-btn {
-  padding: 8px 14px;
-  border-radius: 12px;
-  border: 1px solid var(--border-soft);
-  background: #ffffff;
-  color: var(--text-secondary);
-  font-size: 13px;
-  font-weight: 600;
+.df-sort {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 6px 11px;
+  background-color: var(--bg-panel);
+  border: 1px solid var(--border-strong);
+  color: var(--text-main);
   cursor: pointer;
 }
 
-.board-summary {
+.df-sort:hover {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+}
+
+.dossier-status-line {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding: 14px 18px;
-  border-radius: 14px;
-  background: #f3f5fb;
-  border: 1px solid var(--border-soft);
-  margin-bottom: 16px;
+  gap: 8px;
+  padding: 8px 16px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border);
+  background-color: var(--bg-panel);
 }
 
-.board-summary p {
-  margin: 4px 0 0;
-  font-size: 13.5px;
+.dossier-status-line strong {
+  color: var(--accent-primary);
+}
+
+.dossier-empty {
+  padding: 32px 16px;
+  text-align: center;
   color: var(--text-secondary);
+  font-size: 14px;
 }
 
-.board-link {
-  color: #5a84e8;
-  font-size: 13.5px;
+.dossier-table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.dossier-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 780px;
+  margin: 0 !important;
+  display: table !important;
+  background: transparent !important;
+  border: none !important;
+}
+
+.dossier-table th {
+  text-align: left;
+  padding: 12px 14px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
   font-weight: 700;
-  text-decoration: none;
+  color: var(--text-muted);
+  background-color: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-strong);
   white-space: nowrap;
 }
 
-.board-list {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
+.dossier-table td {
+  padding: 15px 14px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+  font-size: 13.5px;
+  color: var(--text-main);
 }
 
-.rank-row {
-  display: grid;
-  grid-template-columns: 120px minmax(0, 1fr) 150px;
-  gap: 18px;
-  align-items: center;
-  padding: 20px;
+.dossier-table tbody tr {
+  transition: background-color 0.16s ease;
 }
 
-.rank-pos {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 6px;
+.dossier-table tbody tr:hover {
+  background-color: var(--bg-elevated) !important;
 }
 
-.pos-num {
-  font-size: 2rem;
+.dossier-table tbody tr.is-top-rank td:first-child {
+  box-shadow: inset 3px 0 0 var(--accent-primary);
+}
+
+.rank-code {
+  font-family: var(--font-mono);
+  font-size: 16px;
   font-weight: 800;
-  line-height: 1;
-  background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--text-secondary);
 }
 
-.pos-badge {
-  font-size: 12px;
-  font-weight: 700;
-  color: #5b45a8;
-  background: var(--accent-lavender);
-  padding: 3px 9px;
-  border-radius: 999px;
+.rank-first {
+  color: var(--accent-primary);
 }
 
-.rank-title-line {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 6px;
-}
-
-.rank-title-line h3 {
-  margin: 0 !important;
-  font-size: 1.08rem;
-}
-
-.rank-title-line a {
+.brand-title-link {
+  display: block;
+  font-weight: 800;
+  font-size: 15px;
   color: var(--text-main);
   text-decoration: none;
 }
 
-.rank-note {
-  margin: 0 0 10px !important;
-  font-size: 13.5px;
-  line-height: 1.6;
+.brand-title-link:hover {
+  color: var(--accent-primary);
+}
+
+.promo-mono {
+  display: inline-block;
+  margin-top: 3px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent-primary);
+}
+
+.mono-text {
+  font-family: var(--font-mono);
+  font-size: 12px;
   color: var(--text-secondary);
+  white-space: nowrap;
 }
 
-.rank-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.rank-cta {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.rank-cta .pearl-btn {
-  padding: 8px 12px;
+.pkg-text {
   font-size: 13px;
+  color: #d6dad0;
+  line-height: 1.5;
 }
 
-@media (max-width: 820px) {
-  .rank-row {
-    grid-template-columns: 1fr;
-  }
-  .rank-cta {
-    flex-direction: row;
-  }
-  .rank-cta .pearl-btn {
-    flex: 1;
-  }
+.date-mini {
+  display: block;
+  margin-top: 4px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--text-muted);
+}
+
+.col-actions {
+  white-space: nowrap;
+}
+
+.act-link {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 10px;
+  border: 1px solid var(--border-strong);
+  color: var(--text-main);
+  text-decoration: none;
+  margin-right: 6px;
+}
+
+.act-link:hover {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+}
+
+.act-official {
+  background-color: rgba(199, 243, 107, 0.12);
+  border-color: rgba(199, 243, 107, 0.45);
+  color: var(--accent-primary);
+}
+
+.act-official:hover {
+  background-color: var(--accent-primary);
+  color: #101210;
 }
 </style>

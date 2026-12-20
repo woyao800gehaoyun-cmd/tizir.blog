@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { ref, computed } from 'vue'
 import { getBrandBySlug, getPackagesByBrandId } from '@data/index'
 
 const props = defineProps<{
@@ -8,204 +8,249 @@ const props = defineProps<{
 
 const brand = computed(() => getBrandBySlug(props.brandId))
 const packages = computed(() => (brand.value ? getPackagesByBrandId(brand.value.id) : []))
+const copiedCode = ref(false)
+
+async function copyPromo(code: string) {
+  try {
+    await navigator.clipboard.writeText(code)
+    copiedCode.value = true
+    setTimeout(() => (copiedCode.value = false), 2000)
+  } catch {
+    copiedCode.value = false
+  }
+}
+
+function cycleLabel(c: string): string {
+  if (c === 'monthly') return '月付'
+  if (c === 'annual') return '年付'
+  if (c === 'onetime') return '不限时（用完为止）'
+  return c
+}
 </script>
 
 <template>
-  <div v-if="brand" class="brand-profile-card">
-    <div class="profile-banner pearl-card">
-      <div class="banner-top">
-        <span class="pearl-pill" :class="brand.status === 'active' ? 'pearl-pill-active' : 'pearl-pill-pending'">
-          {{ brand.status === 'active' ? '已核实正式档案' : '待补充核实档案（Pending）' }}
-        </span>
-        <span class="verify-time">
-          最近核实时间：{{ brand.lastVerified || '暂未核实（等待导入真实官方资料）' }}
+  <div v-if="brand" class="sa-brand-dossier">
+    <div class="dossier-header">
+      <div class="dh-top">
+        <span class="dh-id">DOSSIER // SA-{{ String(brand.ranking ?? 99).padStart(2, '0') }} · {{ brand.id.toUpperCase() }}</span>
+        <span class="sa-tag" :class="brand.verificationStatus === 'verified' ? 'sa-tag-lime' : 'sa-tag-orange'">
+          {{ brand.verificationStatus === 'verified' ? '已核实档案 · VERIFIED' : '待核实 · PENDING' }}
         </span>
       </div>
 
-      <p class="banner-desc">{{ brand.description }}</p>
+      <p class="dh-summary">{{ brand.description }}</p>
 
-      <div class="kv-grid">
-        <div class="kv-box">
-          <span class="kv-k">线路类型</span>
-          <strong class="kv-v">{{ brand.routeTypes.length ? brand.routeTypes.join(' / ') : '待核实' }}</strong>
-        </div>
-        <div class="kv-box">
-          <span class="kv-k">支持协议</span>
-          <strong class="kv-v">{{ brand.protocols.length ? brand.protocols.join(' / ') : '待核实' }}</strong>
-        </div>
-        <div class="kv-box">
-          <span class="kv-k">节点地区</span>
-          <strong class="kv-v">{{ brand.regions.length ? brand.regions.join('、') : '待核实' }}</strong>
-        </div>
-        <div class="kv-box">
-          <span class="kv-k">客户端兼容</span>
-          <strong class="kv-v">{{ brand.clients.length ? brand.clients.join('、') : '待核实' }}</strong>
-        </div>
-        <div class="kv-box">
-          <span class="kv-k">同时在线设备限制</span>
-          <strong class="kv-v">{{ brand.deviceLimit || '待核实' }}</strong>
-        </div>
-        <div class="kv-box">
-          <span class="kv-k">退款政策</span>
-          <strong class="kv-v">{{ brand.refundPolicy || '待核实' }}</strong>
-        </div>
-        <div class="kv-box">
-          <span class="kv-k">优惠码</span>
-          <strong class="kv-v">{{ brand.promotionCode || '暂无已核实优惠码' }}</strong>
-        </div>
-        <div class="kv-box">
-          <span class="kv-k">验证状态</span>
-          <strong class="kv-v">{{ brand.verificationStatus }}</strong>
-        </div>
-      </div>
-
-      <!-- 注册入口：仅在真实资料存在时展示 -->
-      <div v-if="brand.status === 'active' && brand.registerUrl" class="register-box">
+      <div class="dh-actions">
         <a
+          v-if="brand.status === 'active' && brand.registerUrl"
           :href="brand.registerUrl"
           target="_blank"
           rel="noopener noreferrer nofollow"
-          class="pearl-btn pearl-btn-primary"
+          class="sa-btn sa-btn-primary"
         >
-          前往已核实官方注册入口 →
+          前往 {{ brand.name }} 官方入口 ↗
         </a>
-        <a
-          v-if="brand.officialUrl"
-          :href="brand.officialUrl"
-          target="_blank"
-          rel="noopener noreferrer nofollow"
-          class="pearl-btn pearl-btn-soft"
+        <button
+          v-if="brand.promotionCode"
+          type="button"
+          class="sa-btn sa-btn-ghost"
+          @click="copyPromo(brand.promotionCode)"
         >
-          查看品牌官网
-        </a>
-      </div>
-      <div v-else class="pending-notice">
-        <strong>信息透明提示：</strong>本品牌档案尚未导入经核实的官方网站、套餐价格与注册入口，依据本站编辑原则不提供任何猜测链接或虚构报价。
+          {{ copiedCode ? `已复制优惠码 ${brand.promotionCode} ✓` : `复制专属优惠码：${brand.promotionCode}` }}
+        </button>
       </div>
     </div>
 
-    <div class="pkg-section pearl-card">
-      <h3>套餐详情（独立套餐库同步）</h3>
-      <div v-if="packages.length === 0" class="pkg-empty">
-        当前暂无已核实套餐条目。待真实资料补充至 <code>data/packages/packages.json</code> 后，此处将自动呈现各档位价格、月流量、倍率与设备数对比表。
+    <!-- 瑞士网格参数矩阵 -->
+    <dl class="spec-matrix">
+      <div>
+        <dt>综合排名</dt>
+        <dd class="accent-val">#{{ String(brand.ranking ?? 99).padStart(2, '0') }}</dd>
       </div>
-      <table v-else>
-        <thead>
-          <tr>
-            <th>套餐名称</th>
-            <th>周期</th>
-            <th>价格（元）</th>
-            <th>流量（GB）</th>
-            <th>倍率</th>
-            <th>设备限制</th>
-            <th>最近核实</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr v-for="pkg in packages" :key="pkg.id">
-            <td>{{ pkg.name }}</td>
-            <td>{{ pkg.billingCycle === 'monthly' ? '月付' : pkg.billingCycle === 'annual' ? '年付' : pkg.billingCycle === 'onetime' ? '不限时（用完为止）' : pkg.billingCycle }}</td>
-            <td>{{ pkg.priceCny !== null ? `¥${pkg.priceCny}（折前）` : '待核实' }}</td>
-            <td>{{ pkg.trafficGb !== null ? `${pkg.trafficGb >= 1024 ? (pkg.trafficGb / 1024).toFixed(pkg.trafficGb % 1024 === 0 ? 0 : 1) + 'T' : pkg.trafficGb + 'G'}` : '以官网实时公示为准' }}</td>
-            <td>{{ pkg.multiplier }}</td>
-            <td>{{ pkg.deviceLimit || '以官网说明为准' }}</td>
-            <td>{{ pkg.lastVerified || '2026-12-20' }}</td>
-          </tr>
-        </tbody>
-      </table>
+      <div>
+        <dt>线路架构</dt>
+        <dd>{{ brand.routeTypes.length ? brand.routeTypes.join(' / ') : '待核实' }}</dd>
+      </div>
+      <div>
+        <dt>协议支持</dt>
+        <dd>{{ brand.protocols.length ? brand.protocols.join(' / ') : '待核实' }}</dd>
+      </div>
+      <div>
+        <dt>节点地区</dt>
+        <dd>{{ brand.regions.length ? brand.regions.join('、') : '待核实' }}</dd>
+      </div>
+      <div>
+        <dt>客户端兼容</dt>
+        <dd>{{ brand.clients.length ? brand.clients.join('、') : '待核实' }}</dd>
+      </div>
+      <div>
+        <dt>设备限制</dt>
+        <dd>{{ brand.deviceLimit || '待核实' }}</dd>
+      </div>
+      <div>
+        <dt>退款说明</dt>
+        <dd>{{ brand.refundPolicy || '待核实' }}</dd>
+      </div>
+      <div>
+        <dt>最后核实</dt>
+        <dd class="mono-val">{{ brand.lastVerified || '待核实' }}</dd>
+      </div>
+    </dl>
+
+    <!-- 独立套餐库同步表 -->
+    <div class="pkg-ledger">
+      <div class="pkg-head">
+        <span>PACKAGE LEDGER // 折前原价套餐明细</span>
+        <span v-if="brand.promotionCode">结算输入 <code>{{ brand.promotionCode }}</code> 核验实时折扣</span>
+      </div>
+      <div v-if="packages.length === 0" class="pkg-empty">
+        当前暂无已核实套餐条目（待补充）。
+      </div>
+      <div v-else class="pkg-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>套餐名称</th>
+              <th>计费周期</th>
+              <th>折前原价</th>
+              <th>流量额度</th>
+              <th>倍率与说明</th>
+              <th>核实日期</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="pkg in packages" :key="pkg.id">
+              <td><strong>{{ pkg.name }}</strong></td>
+              <td>{{ cycleLabel(pkg.billingCycle) }}</td>
+              <td class="mono-val accent-val">{{ pkg.priceCny !== null ? `¥${pkg.priceCny}` : '待核实' }}</td>
+              <td class="mono-val">
+                {{
+                  pkg.trafficGb !== null
+                    ? pkg.trafficGb >= 1024
+                      ? `${(pkg.trafficGb / 1024).toFixed(pkg.trafficGb % 1024 === 0 ? 0 : 1)}T`
+                      : `${pkg.trafficGb}G`
+                    : '以官网实时公示为准'
+                }}
+              </td>
+              <td>{{ pkg.multiplier }}</td>
+              <td class="mono-val">{{ pkg.lastVerified || '待核实' }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </div>
   </div>
 </template>
 
 <style scoped>
-.brand-profile-card {
-  margin: 20px 0 28px;
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
+.sa-brand-dossier {
+  margin: 22px 0 32px;
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-secondary);
 }
 
-.profile-banner,
-.pkg-section {
+.dossier-header {
   padding: 22px;
+  border-bottom: 1px solid var(--border-strong);
 }
 
-.profile-banner:hover,
-.pkg-section:hover {
-  transform: none;
-}
-
-.banner-top {
+.dh-top {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
   justify-content: space-between;
+  align-items: center;
   gap: 10px;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
 }
 
-.verify-time {
-  font-size: 12.5px;
-  color: var(--text-secondary);
+.dh-id {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--accent-primary);
+  font-weight: 700;
 }
 
-.banner-desc {
+.dh-summary {
   margin: 0 0 18px !important;
   font-size: 14.5px;
-  color: #3a405a;
+  line-height: 1.72;
+  color: #d6dad0;
 }
 
-.kv-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-  gap: 12px;
-  margin-bottom: 18px;
-}
-
-.kv-box {
-  background: #f8f9fc;
-  border: 1px solid var(--border-soft);
-  border-radius: 12px;
-  padding: 12px 14px;
+.dh-actions {
   display: flex;
-  flex-direction: column;
-  gap: 4px;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 
-.kv-k {
+.spec-matrix {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr));
+  margin: 0;
+  border-bottom: 1px solid var(--border-strong);
+}
+
+.spec-matrix > div {
+  padding: 14px 16px;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background-color: var(--bg-main);
+}
+
+.spec-matrix dt {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.spec-matrix dd {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-main);
+  line-height: 1.5;
+}
+
+.accent-val {
+  color: var(--accent-primary) !important;
+}
+
+.mono-val {
+  font-family: var(--font-mono);
+}
+
+.pkg-ledger {
+  background-color: var(--bg-secondary);
+}
+
+.pkg-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  background-color: var(--bg-panel);
+  border-bottom: 1px solid var(--border-strong);
+  font-family: var(--font-mono);
   font-size: 12px;
   color: var(--text-secondary);
 }
 
-.kv-v {
-  font-size: 13.5px;
-  color: var(--text-main);
-}
-
-.register-box {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-
-.pending-notice {
-  padding: 12px 14px;
-  border-radius: 12px;
-  background: #f4f1fd;
-  border: 1px solid #dfd7fa;
-  font-size: 13.5px;
-  color: #4f3a8f;
-  line-height: 1.65;
-}
-
-.pkg-section h3 {
-  margin: 0 0 12px !important;
-  font-size: 1.08rem;
-}
-
 .pkg-empty {
+  padding: 20px;
   font-size: 13.5px;
-  color: var(--text-secondary);
-  line-height: 1.7;
+  color: var(--text-muted);
+}
+
+.pkg-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.pkg-scroll table {
+  margin: 0 !important;
+  border: none !important;
 }
 </style>

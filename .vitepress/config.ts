@@ -62,9 +62,9 @@ export default defineConfig({
 
   head: [
     ['link', { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],
-    ['meta', { name: 'theme-color', content: '#f8f9fc' }],
+    ['meta', { name: 'theme-color', content: '#101210' }],
     ['meta', { name: 'robots', content: 'index,follow,max-image-preview:large,max-snippet:-1' }],
-    ['meta', { property: 'og:site_name', content: 'tizir.blog｜2026—2027梯子推荐排行榜' }],
+    ['meta', { property: 'og:site_name', content: 'tizir.blog｜SIGNAL ARCHIVE 梯子研究档案' }],
     ['meta', { property: 'og:locale', content: 'zh_CN' }],
     ['meta', { name: 'twitter:card', content: 'summary_large_image' }]
   ],
@@ -110,7 +110,7 @@ export default defineConfig({
           '@type': 'ImageObject',
           url: `${SITE_URL}/favicon.svg`
         },
-        description: '2026—2027 梯子推荐与网络技术指南数字编辑部'
+        description: 'SIGNAL ARCHIVE｜2026—2027 梯子研究与推荐编辑部'
       },
       {
         '@type': 'WebSite',
@@ -215,11 +215,10 @@ export default defineConfig({
     returnToTopLabel: '返回顶部',
     sidebarMenuLabel: '栏目目录',
     nav: [
-      { text: '首页', link: '/' },
       {
         text: '梯子排行榜',
         items: [
-          { text: '2026—2027综合榜', link: '/ranking/' },
+          { text: '2026—2027综合总榜', link: '/ranking/' },
           { text: '2026梯子推荐', link: '/ranking/2026' },
           { text: '2027梯子推荐', link: '/ranking/2027' },
           { text: '稳定梯子推荐', link: '/ranking/stable' },
@@ -230,43 +229,42 @@ export default defineConfig({
         ]
       },
       {
-        text: '梯子品牌库',
+        text: '品牌档案',
         items: [
-          { text: '全部品牌', link: '/brands/' },
-          { text: '第1名：光年梯', link: '/brands/brand-01' },
-          { text: '第2名：极连云', link: '/brands/brand-02' },
-          { text: '第3名：快狸', link: '/brands/brand-03' },
-          { text: '第4名：速界', link: '/brands/brand-04' },
-          { text: '第5名：边缘节点', link: '/brands/brand-05' },
-          { text: '第6名：可信云', link: '/brands/brand-06' },
-          { text: '套餐对比', link: '/brands/packages' },
-          { text: '品牌筛选', link: '/brands/filter' }
+          { text: '全部品牌档案', link: '/brands/' },
+          { text: '01 · 光年梯（GNT80）', link: '/brands/brand-01' },
+          { text: '02 · 极连云（JLY888）', link: '/brands/brand-02' },
+          { text: '03 · 快狸（kl888）', link: '/brands/brand-03' },
+          { text: '04 · 速界（sujie888）', link: '/brands/brand-04' },
+          { text: '05 · 边缘节点（xk808）', link: '/brands/brand-05' },
+          { text: '06 · 可信云（kxy80）', link: '/brands/brand-06' },
+          { text: '套餐对比矩阵', link: '/brands/packages' },
+          { text: '品牌多维筛选', link: '/brands/filter' }
         ]
       },
       {
         text: '深度测评',
         items: [
           { text: '测评总览', link: '/reviews/' },
-          { text: '单品牌测评', link: '/reviews/single-brand' },
+          { text: '单品牌拆解', link: '/reviews/single-brand' },
           { text: '品牌横向对比', link: '/reviews/horizontal' },
-          { text: '长期使用分析', link: '/reviews/long-term' },
-          { text: '套餐分析', link: '/reviews/package-analysis' },
-          { text: '对比专题中心', link: '/comparison/' }
+          { text: '长期使用复盘', link: '/reviews/long-term' },
+          { text: '套餐与成本分析', link: '/reviews/package-analysis' },
+          { text: '方案对比中心', link: '/comparison/' }
         ]
       },
       {
-        text: '线路与协议',
+        text: '线路研究',
         items: [
           { text: '线路与IP总览', link: '/routes/' },
           { text: '中转线路', link: '/routes/transit' },
           { text: 'BGP线路', link: '/routes/bgp' },
           { text: '直连线路', link: '/routes/direct' },
-          { text: 'IEPL', link: '/routes/iepl' },
-          { text: 'IPLC', link: '/routes/iplc' },
+          { text: 'IEPL专线', link: '/routes/iepl' },
+          { text: 'IPLC专线', link: '/routes/iplc' },
           { text: '原生/家宽/住宅IP', link: '/routes/ip-types' },
           { text: '协议专题总览', link: '/protocols/' },
           { text: 'SS / Shadowsocks', link: '/protocols/ss' },
-          { text: 'SSR 协议现状', link: '/protocols/ssr' },
           { text: 'V2Ray / Xray', link: '/protocols/v2ray' },
           { text: 'Trojan', link: '/protocols/trojan' },
           { text: 'Hysteria2', link: '/protocols/hysteria2' },
@@ -274,7 +272,7 @@ export default defineConfig({
         ]
       },
       {
-        text: '客户端中心',
+        text: '客户端',
         items: [
           { text: '全部客户端', link: '/clients/' },
           { text: 'Windows', link: '/clients/windows/' },
@@ -282,7 +280,7 @@ export default defineConfig({
           { text: 'Android', link: '/clients/android/' },
           { text: 'iOS', link: '/clients/ios/' },
           { text: 'Linux', link: '/clients/linux/' },
-          { text: 'Clash / Verge Rev', link: '/clients/clash-verge-rev' },
+          { text: 'Clash Verge Rev', link: '/clients/clash-verge-rev' },
           { text: 'Shadowrocket', link: '/clients/shadowrocket' },
           { text: 'V2RayN', link: '/clients/v2rayn' },
           { text: 'v2rayNG', link: '/clients/v2rayng' },
@@ -292,9 +290,9 @@ export default defineConfig({
         ]
       },
       {
-        text: '使用教程',
+        text: '使用指南',
         items: [
-          { text: '教程总览', link: '/guides/' },
+          { text: '指南总览', link: '/guides/' },
           { text: '梯子选购指南', link: '/guides/how-to-choose' },
           { text: '梯子购买指南', link: '/guides/how-to-buy' },
           { text: '新手使用教程', link: '/guides/beginner-tutorial' },
@@ -305,7 +303,7 @@ export default defineConfig({
         ]
       },
       {
-        text: '网络知识库',
+        text: '技术知识',
         items: [
           { text: '知识库总览', link: '/knowledge/' },
           { text: '梯子和VPN区别', link: '/knowledge/ladder-vs-vpn' },

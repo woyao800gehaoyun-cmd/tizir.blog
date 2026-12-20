@@ -44,30 +44,30 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div class="pearl-progress-bar" :style="{ width: `${progress}%` }" aria-hidden="true"></div>
+  <div class="sa-progress" :style="{ width: `${progress}%` }" aria-hidden="true"></div>
 
-  <div v-if="frontmatter.layout !== 'home'" class="article-utility-bar">
-    <div class="util-meta">
-      <span v-if="frontmatter.dateUpdated" class="util-badge">
-        最近更新：{{ frontmatter.dateUpdated }}
-      </span>
-      <span v-if="frontmatter.category" class="util-badge util-cat">
-        {{ frontmatter.category }}
-      </span>
+  <div v-if="frontmatter.layout !== 'home'" class="sa-doc-meta-footer">
+    <div class="dm-left">
+      <span class="sa-tag">SIGNAL ARCHIVE EDITORIAL</span>
+      <span v-if="frontmatter.category" class="sa-tag sa-tag-lime">{{ frontmatter.category }}</span>
+      <span v-if="frontmatter.dateUpdated" class="dm-date">UPDATED: {{ frontmatter.dateUpdated }}</span>
     </div>
-    <button type="button" class="util-copy-btn" @click="copyPageLink">
-      {{ copied ? '已复制链接 ✓' : '复制本文链接' }}
+    <button type="button" class="dm-copy" @click="copyPageLink">
+      {{ copied ? 'LINK COPIED ✓' : '复制本文链接' }}
     </button>
   </div>
 
-  <!-- Collapsible FAQ block rendered when frontmatter.faq exists -->
+  <!-- 暗色编辑部可折叠 FAQ（与 JSON-LD FAQPage 保持一致） -->
   <section
     v-if="frontmatter.layout !== 'home' && Array.isArray(frontmatter.faq) && frontmatter.faq.length > 0"
-    class="article-faq-box"
+    class="sa-article-faq"
     aria-label="本文常见问题解答"
   >
-    <h2 class="faq-box-title">常见问题速查（FAQ）</h2>
-    <div class="faq-accordion">
+    <div class="faq-head">
+      <span class="sa-kicker">FAQ LEDGER</span>
+      <h2>本文常见问题速查</h2>
+    </div>
+    <div class="faq-list">
       <div v-for="(item, idx) in frontmatter.faq" :key="idx" class="faq-row">
         <button
           type="button"
@@ -75,8 +75,9 @@ onUnmounted(() => {
           :aria-expanded="openFaq === idx"
           @click="toggleFaq(idx)"
         >
-          <span>{{ item.q }}</span>
-          <span class="faq-icon">{{ openFaq === idx ? '−' : '+' }}</span>
+          <span class="faq-idx">Q{{ String(idx + 1).padStart(2, '0') }}</span>
+          <span class="faq-text">{{ item.q }}</span>
+          <span class="faq-sign">{{ openFaq === idx ? '−' : '+' }}</span>
         </button>
         <div v-show="openFaq === idx" class="faq-a">
           <p>{{ item.a }}</p>
@@ -88,145 +89,149 @@ onUnmounted(() => {
   <button
     v-show="showTop"
     type="button"
-    class="back-to-top"
+    class="sa-top-btn"
     aria-label="返回页面顶部"
     @click="scrollToTop"
   >
-    ↑ 顶部
+    ↑ TOP
   </button>
 </template>
 
 <style scoped>
-.article-utility-bar {
+.sa-doc-meta-footer {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
   padding: 12px 16px;
-  margin: 24px 0 18px;
-  border-radius: 14px;
-  background: #ffffff;
-  border: 1px solid var(--border-soft);
+  margin: 28px 0 20px;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-strong);
 }
 
-.util-meta {
+.dm-left {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 8px;
 }
 
-.util-badge {
-  font-size: 12.5px;
-  color: var(--text-secondary);
-  background: #f5f7fc;
-  padding: 4px 10px;
-  border-radius: 999px;
+.dm-date {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--text-muted);
 }
 
-.util-cat {
-  background: var(--accent-lavender);
-  color: #5b45a8;
-  font-weight: 600;
-}
-
-.util-copy-btn {
-  border: 1px solid var(--border-soft);
-  background: #f8f9fc;
+.dm-copy {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 12px;
+  background-color: var(--bg-panel);
+  border: 1px solid var(--border-strong);
   color: var(--text-main);
-  padding: 6px 14px;
-  border-radius: 999px;
-  font-size: 12.5px;
-  font-weight: 600;
   cursor: pointer;
 }
 
-.util-copy-btn:hover {
-  border-color: var(--accent-blue);
-  background: #eef3fe;
+.dm-copy:hover {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
 }
 
-.article-faq-box {
+.sa-article-faq {
   margin-top: 32px;
-  padding: 22px;
-  border-radius: 18px;
-  background: #ffffff;
-  border: 1px solid var(--border-soft);
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-secondary);
 }
 
-.faq-box-title {
-  margin: 0 0 14px !important;
+.faq-head {
+  padding: 18px 20px 14px;
+  border-bottom: 1px solid var(--border-strong);
+}
+
+.faq-head h2 {
+  margin: 0 !important;
   padding: 0 !important;
   border: none !important;
   font-size: 1.2rem !important;
 }
 
-.faq-accordion {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+.faq-row {
+  border-bottom: 1px solid var(--border);
 }
 
-.faq-row {
-  border: 1px solid var(--border-soft);
-  border-radius: 12px;
-  overflow: hidden;
+.faq-row:last-child {
+  border-bottom: none;
 }
 
 .faq-q {
   width: 100%;
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) 24px;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   text-align: left;
-  padding: 13px 16px;
-  background: #fafbfe;
+  padding: 15px 18px;
+  background: transparent;
   border: none;
+  color: var(--text-main);
   font-size: 14.5px;
   font-weight: 700;
-  color: var(--text-main);
   cursor: pointer;
 }
 
-.faq-icon {
+.faq-q:hover {
+  background-color: var(--bg-panel);
+}
+
+.faq-idx {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--accent-primary);
+}
+
+.faq-sign {
+  font-family: var(--font-mono);
   font-size: 18px;
-  color: var(--accent-purple);
-  flex-shrink: 0;
+  color: var(--accent-primary);
+  text-align: right;
 }
 
 .faq-a {
-  padding: 12px 16px 14px;
-  background: #ffffff;
-  border-top: 1px solid var(--border-soft);
+  padding: 0 18px 16px 68px;
 }
 
 .faq-a p {
   margin: 0 !important;
   font-size: 14px;
-  line-height: 1.72;
+  line-height: 1.75;
   color: var(--text-secondary);
 }
 
-.back-to-top {
+.sa-top-btn {
   position: fixed;
-  right: 22px;
-  bottom: 24px;
+  right: 20px;
+  bottom: 22px;
   z-index: 90;
-  padding: 10px 15px;
-  border-radius: 999px;
-  border: 1px solid var(--border-soft);
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(10px);
-  color: var(--text-main);
-  font-size: 13px;
+  padding: 8px 13px;
+  background-color: var(--bg-panel);
+  border: 1px solid var(--accent-primary);
+  color: var(--accent-primary);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
   font-weight: 700;
-  box-shadow: var(--pearl-shadow-md);
   cursor: pointer;
 }
 
-.back-to-top:hover {
-  border-color: var(--accent-blue);
-  color: #5a84e8;
+.sa-top-btn:hover {
+  background-color: var(--accent-primary);
+  color: #101210;
+}
+
+@media (max-width: 600px) {
+  .faq-a {
+    padding: 0 16px 14px 16px;
+  }
 }
 </style>

@@ -1,7 +1,7 @@
 # tizir.blog｜2026—2027 梯子推荐旗舰博客
 
 **正式域名**：https://tizir.blog/  
-**设计系统**：Pearl Editorial｜珍珠雾银数字编辑部  
+**设计系统**：SIGNAL ARCHIVE｜暗色信号档案室（V2.0）  
 **技术栈**：VitePress + Vue 3 + TypeScript + Markdown + Pagefind
 
 ---
