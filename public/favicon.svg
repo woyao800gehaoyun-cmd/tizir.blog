@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="tizir.blog 标志">
+  <defs>
+    <linearGradient id="pearlBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#729cf4"/>
+      <stop offset="55%" stop-color="#9981dd"/>
+      <stop offset="100%" stop-color="#202438"/>
+    </linearGradient>
+    <radialGradient id="glassShine" cx="32%" cy="28%" r="65%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.85"/>
+      <stop offset="45%" stop-color="#e9e3fb" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="4" y="4" width="56" height="56" rx="16" fill="url(#pearlBg)"/>
+  <rect x="4" y="4" width="56" height="56" rx="16" fill="url(#glassShine)"/>
+  <circle cx="22" cy="24" r="4.5" fill="#ffffff"/>
+  <circle cx="44" cy="21" r="3.5" fill="#e9e3fb"/>
+  <circle cx="34" cy="43" r="5" fill="#ffffff"/>
+  <path d="M22 24 L44 21 L34 43 Z" fill="none" stroke="#ffffff" stroke-opacity="0.8" stroke-width="2.2" stroke-linejoin="round"/>
+</svg>

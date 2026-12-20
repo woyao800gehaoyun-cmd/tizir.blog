@@ -1,0 +1,49 @@
+{
+  "id": "brand-01",
+  "name": "待补充品牌档案 01（中转稳定方向）",
+  "slug": "brand-01",
+  "status": "pending",
+  "featured": true,
+  "ranking": 1,
+  "slotLabel": "初始档案 01 · 稳定中转评估位",
+  "description": "当前工作区尚未提供本品牌的公开官网、套餐价格、节点清单与注册链接。本档案已按 tizir.blog 品牌数据库规范预建，待真实资料核实后补全并切换为 active 状态。",
+  "highlights": [
+    "预留用于评估主打日常稳定性的中转或 BGP 线路服务",
+    "所有价格、流量、倍率与节点地区均等待真实资料核实",
+    "不虚构测速截图、用户评价或未经确认的优惠码"
+  ],
+  "officialUrl": "",
+  "registerUrl": "",
+  "promotionCode": "",
+  "routeTypes": [],
+  "protocols": [],
+  "regions": [],
+  "clients": [],
+  "packages": [],
+  "trafficRule": "待核实（需确认月重置周期、是否支持流量重置包及过期规则）",
+  "multiplierRule": "待核实（需确认是否全节点 1 倍倍率或存在高倍率专线节点）",
+  "refundPolicy": null,
+  "deviceLimit": null,
+  "suitableFor": [
+    "待品牌资料导入后，根据实际线路与套餐门槛标注适用人群"
+  ],
+  "pros": [
+    "资料待核实，暂不列举未经确认的优点"
+  ],
+  "cons": [
+    "当前处于待补充状态，尚无已核实的套餐与注册入口"
+  ],
+  "faq": [
+    {
+      "q": "为什么该品牌页面目前没有价格和注册入口？",
+      "a": "按照 tizir.blog 编辑原则，任何品牌的价格、节点地区、线路类型、优惠码和注册链接均不得凭空猜测，仅在核实真实来源后展示。"
+    },
+    {
+      "q": "如何将该档案更新为正式品牌？",
+      "a": "直接编辑 data/brands/brand-01.json 填入已核实的字段、补充 data/packages/packages.json 套餐记录并将 status 改为 active 后重新构建即可。"
+    }
+  ],
+  "lastVerified": null,
+  "sources": [],
+  "verificationStatus": "pending"
+}

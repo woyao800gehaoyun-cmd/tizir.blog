@@ -1,0 +1,45 @@
+{
+  "id": "brand-04",
+  "name": "待补充品牌档案 04（多协议全平台方向）",
+  "slug": "brand-04",
+  "status": "pending",
+  "featured": true,
+  "ranking": 4,
+  "slotLabel": "初始档案 04 · 新协议与全端兼容位",
+  "description": "本档案用于收录对 VLESS、Trojan、Hysteria2、TUIC 与 sing-box 等现代协议兼容完善的服务商。当前为待补充档案，待真实资料核实后发布。",
+  "highlights": [
+    "预留用于评估多协议支持度与全平台客户端兼容体验",
+    "重点核实 Clash Verge Rev、v2rayNG、Shadowrocket、Stash 与 sing-box 订阅格式",
+    "所有节点地区与套餐明细待官方真实资料核实"
+  ],
+  "officialUrl": "",
+  "registerUrl": "",
+  "promotionCode": "",
+  "routeTypes": [],
+  "protocols": [],
+  "regions": [],
+  "clients": [],
+  "packages": [],
+  "trafficRule": "待核实",
+  "multiplierRule": "待核实",
+  "refundPolicy": null,
+  "deviceLimit": null,
+  "suitableFor": [
+    "待品牌资料导入后标注"
+  ],
+  "pros": [
+    "资料待核实，暂不列举未经确认的优点"
+  ],
+  "cons": [
+    "当前处于待补充状态，尚无已核实的套餐与注册入口"
+  ],
+  "faq": [
+    {
+      "q": "为什么协议兼容性单独作为一个评估维度？",
+      "a": "不同操作系统与网络环境对协议的适应性差异明显，支持 Clash/Mihomo 与 sing-box 规范订阅的服务能显著降低配置门槛。"
+    }
+  ],
+  "lastVerified": null,
+  "sources": [],
+  "verificationStatus": "pending"
+}

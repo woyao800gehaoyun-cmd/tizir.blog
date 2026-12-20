@@ -1,0 +1,45 @@
+{
+  "id": "brand-03",
+  "name": "待补充品牌档案 03（性价比月付方向）",
+  "slug": "brand-03",
+  "status": "pending",
+  "featured": true,
+  "ranking": 3,
+  "slotLabel": "初始档案 03 · 性价比月付评估位",
+  "description": "本档案用于收录适合入门及日常轻中度流量用户的性价比梯子品牌。由于当前工作区未提供真实品牌资料，所有商业参数均保持待核实状态。",
+  "highlights": [
+    "预留用于评估入门月付门槛与单位流量成本的品牌",
+    "待核实是否支持全节点 1 倍倍率及多客户端一键订阅",
+    "严格区分公开信息整理与实测数据，不伪造评测结论"
+  ],
+  "officialUrl": "",
+  "registerUrl": "",
+  "promotionCode": "",
+  "routeTypes": [],
+  "protocols": [],
+  "regions": [],
+  "clients": [],
+  "packages": [],
+  "trafficRule": "待核实（需确认小流量与大流量套餐的重置规则）",
+  "multiplierRule": "待核实（需确认低价套餐是否含差异化倍率）",
+  "refundPolicy": null,
+  "deviceLimit": null,
+  "suitableFor": [
+    "待品牌资料导入后标注"
+  ],
+  "pros": [
+    "资料待核实，暂不列举未经确认的优点"
+  ],
+  "cons": [
+    "当前处于待补充状态，尚无已核实的套餐与注册入口"
+  ],
+  "faq": [
+    {
+      "q": "性价比品牌如何判断真实成本？",
+      "a": "应结合月付价格、可用流量、节点倍率、设备数量上限及续费价格综合核算，而非仅看宣传起步价。"
+    }
+  ],
+  "lastVerified": null,
+  "sources": [],
+  "verificationStatus": "pending"
+}

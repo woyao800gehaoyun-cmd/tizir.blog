@@ -1,0 +1,13 @@
+User-agent: *
+Allow: /
+
+# 允许搜索引擎抓取所有静态资源以正常渲染页面
+Allow: /assets/
+Allow: /pagefind/
+
+# 屏蔽非内容查询路径
+Disallow: /*?s=
+Disallow: /*?q=
+Disallow: /404.html
+
+Sitemap: https://tizir.blog/sitemap.xml

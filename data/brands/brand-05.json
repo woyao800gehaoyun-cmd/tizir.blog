@@ -1,0 +1,45 @@
+{
+  "id": "brand-05",
+  "name": "待补充品牌档案 05（IP质量与办公场景方向）",
+  "slug": "brand-05",
+  "status": "pending",
+  "featured": true,
+  "ranking": 5,
+  "slotLabel": "初始档案 05 · 原生/住宅IP评估位",
+  "description": "本档案用于收录强调节点 IP 质量、跨区访问与远程办公稳定性的梯子服务。当前工作区暂无已核实原始资料，暂不填入价格、IP属性或官网链接。",
+  "highlights": [
+    "预留用于核实原生 IP、ISP 住宅属性及地区覆盖范围",
+    "不凭宣传话术直接标注原生或家宽 IP，须提供可复核依据",
+    "所有套餐与注册信息均待核实"
+  ],
+  "officialUrl": "",
+  "registerUrl": "",
+  "promotionCode": "",
+  "routeTypes": [],
+  "protocols": [],
+  "regions": [],
+  "clients": [],
+  "packages": [],
+  "trafficRule": "待核实",
+  "multiplierRule": "待核实",
+  "refundPolicy": null,
+  "deviceLimit": null,
+  "suitableFor": [
+    "待品牌资料导入后标注"
+  ],
+  "pros": [
+    "资料待核实，暂不列举未经确认的优点"
+  ],
+  "cons": [
+    "当前处于待补充状态，尚无已核实的套餐与注册入口"
+  ],
+  "faq": [
+    {
+      "q": "站点如何核实品牌宣称的原生 IP 或住宅 IP？",
+      "a": "需结合 ASN 归属类型、WHOIS 广播记录与实际出口信息进行交叉核对，未核实前一律标注为待核实。"
+    }
+  ],
+  "lastVerified": null,
+  "sources": [],
+  "verificationStatus": "pending"
+}

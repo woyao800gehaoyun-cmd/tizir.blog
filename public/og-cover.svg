@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="tizir.blog 2026—2027梯子推荐排行榜">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f8f9fc"/>
+      <stop offset="50%" stop-color="#eef2fc"/>
+      <stop offset="100%" stop-color="#e9e3fb"/>
+    </linearGradient>
+    <radialGradient id="orb1" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="55%" stop-color="#729cf4" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#9981dd" stop-opacity="0.1"/>
+    </radialGradient>
+    <radialGradient id="orb2" cx="40%" cy="30%" r="65%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9"/>
+      <stop offset="60%" stop-color="#9981dd" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#729cf4" stop-opacity="0.08"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bgGrad)"/>
+  <circle cx="960" cy="210" r="190" fill="url(#orb1)" stroke="#ffffff" stroke-opacity="0.7" stroke-width="2"/>
+  <circle cx="1040" cy="430" r="110" fill="url(#orb2)" stroke="#ffffff" stroke-opacity="0.6" stroke-width="2"/>
+  <line x1="820" y1="360" x2="960" y2="210" stroke="#729cf4" stroke-opacity="0.45" stroke-width="2"/>
+  <line x1="960" y1="210" x2="1040" y2="430" stroke="#9981dd" stroke-opacity="0.45" stroke-width="2"/>
+  <rect x="80" y="96" width="230" height="42" rx="21" fill="#ffffff" fill-opacity="0.85" stroke="#e9ebf2"/>
+  <text x="195" y="123" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="600" fill="#729cf4" text-anchor="middle">TIZIR.BLOG · PEARL EDITORIAL</text>
+  <text x="80" y="255" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="60" font-weight="800" fill="#202438">2026—2027 梯子推荐排行榜</text>
+  <text x="80" y="330" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="28" fill="#72788d">稳定梯子 · 品牌数据库 · 线路与协议 · 全平台客户端指南</text>
+  <rect x="80" y="420" width="520" height="96" rx="20" fill="#ffffff" fill-opacity="0.78" stroke="#e9ebf2"/>
+  <text x="112" y="462" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="20" font-weight="600" fill="#202438">中立信息整理 · 动态品牌档案 · 全平台实操教程</text>
+  <text x="112" y="496" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" fill="#72788d">https://tizir.blog/</text>
+</svg>

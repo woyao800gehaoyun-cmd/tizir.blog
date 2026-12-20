@@ -1,0 +1,45 @@
+{
+  "id": "brand-02",
+  "name": "待补充品牌档案 02（高速专线方向）",
+  "slug": "brand-02",
+  "status": "pending",
+  "featured": true,
+  "ranking": 2,
+  "slotLabel": "初始档案 02 · IEPL/IPLC 专线评估位",
+  "description": "本档案用于收录主打低延迟跨境专线（如 IEPL/IPLC）的梯子服务。当前工作区缺少该品牌的真实核实资料，暂不填写价格、线路或注册入口。",
+  "highlights": [
+    "预留用于评估晚高峰低丢包与高带宽场景的专线服务",
+    "等待导入真实套餐、倍率规则、退款政策与设备数上限",
+    "支持独立在 data/packages/ 中维护多档位套餐"
+  ],
+  "officialUrl": "",
+  "registerUrl": "",
+  "promotionCode": "",
+  "routeTypes": [],
+  "protocols": [],
+  "regions": [],
+  "clients": [],
+  "packages": [],
+  "trafficRule": "待核实（需确认月付/季付/年付流量清零方式）",
+  "multiplierRule": "待核实（专线节点常涉及 1x、1.5x 或 2x 倍率，须以官方公示为准）",
+  "refundPolicy": null,
+  "deviceLimit": null,
+  "suitableFor": [
+    "待品牌资料导入后标注"
+  ],
+  "pros": [
+    "资料待核实，暂不列举未经确认的优点"
+  ],
+  "cons": [
+    "当前处于待补充状态，尚无已核实的套餐与注册入口"
+  ],
+  "faq": [
+    {
+      "q": "专线类品牌核实重点包括哪些？",
+      "a": "重点核实入口归属、是否真实标注 IEPL/IPLC 架构、节点倍率规则、晚高峰限速说明以及设备同时在线限制。"
+    }
+  ],
+  "lastVerified": null,
+  "sources": [],
+  "verificationStatus": "pending"
+}

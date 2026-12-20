@@ -1,0 +1,92 @@
+{
+  "schemaVersion": "1.0.0",
+  "updatedAt": "2026-12-20",
+  "note": "排名顺序与品牌主数据完全解耦，可独立调整各细分榜单顺序而不修改品牌档案。",
+  "lists": [
+    {
+      "id": "ranking-2026-2027",
+      "title": "2026—2027梯子推荐综合排行榜",
+      "slug": "/ranking/",
+      "updatedAt": "2026-12-20",
+      "description": "综合评估线路架构、协议兼容、客户端体验、流量规则与信息透明度。当前 6 个初始档案均处于待核实状态，按评估维度预排占位。",
+      "entries": [
+        { "brandId": "brand-01", "position": 1, "badge": "稳定中转位", "editorialNote": "待导入真实资料并完成核实" },
+        { "brandId": "brand-02", "position": 2, "badge": "专线低延迟位", "editorialNote": "待导入真实资料并完成核实" },
+        { "brandId": "brand-03", "position": 3, "badge": "性价比月付位", "editorialNote": "待导入真实资料并完成核实" },
+        { "brandId": "brand-04", "position": 4, "badge": "全协议兼容位", "editorialNote": "待导入真实资料并完成核实" },
+        { "brandId": "brand-05", "position": 5, "badge": "IP质量评估位", "editorialNote": "待导入真实资料并完成核实" },
+        { "brandId": "brand-06", "position": 6, "badge": "轻量备用位", "editorialNote": "待导入真实资料并完成核实" }
+      ]
+    },
+    {
+      "id": "ranking-2026",
+      "title": "2026梯子推荐榜",
+      "slug": "/ranking/2026",
+      "updatedAt": "2026-12-20",
+      "description": "面向 2026 年度日常稳定连接与多端兼容需求的参考框架。",
+      "entries": [
+        { "brandId": "brand-01", "position": 1, "badge": "日常稳定评估位", "editorialNote": "待核实" },
+        { "brandId": "brand-03", "position": 2, "badge": "高性价比评估位", "editorialNote": "待核实" },
+        { "brandId": "brand-04", "position": 3, "badge": "多端兼容评估位", "editorialNote": "待核实" }
+      ]
+    },
+    {
+      "id": "ranking-2027",
+      "title": "2027梯子推荐前瞻榜",
+      "slug": "/ranking/2027",
+      "updatedAt": "2026-12-20",
+      "description": "面向 2027 年新协议演进（VLESS/Hysteria2/TUIC/sing-box）与长期可持续运营维度的评估框架。",
+      "entries": [
+        { "brandId": "brand-04", "position": 1, "badge": "现代协议评估位", "editorialNote": "待核实" },
+        { "brandId": "brand-02", "position": 2, "badge": "跨境专线评估位", "editorialNote": "待核实" },
+        { "brandId": "brand-01", "position": 3, "badge": "长期稳定评估位", "editorialNote": "待核实" }
+      ]
+    },
+    {
+      "id": "ranking-stable",
+      "title": "稳定梯子推荐榜",
+      "slug": "/ranking/stable",
+      "updatedAt": "2026-12-20",
+      "description": "聚焦晚高峰可用率、BGP 多线冗余与节点在线稳定性。",
+      "entries": [
+        { "brandId": "brand-01", "position": 1, "badge": "中转稳定位", "editorialNote": "待核实" },
+        { "brandId": "brand-02", "position": 2, "badge": "专线冗余位", "editorialNote": "待核实" },
+        { "brandId": "brand-05", "position": 3, "badge": "办公稳定位", "editorialNote": "待核实" }
+      ]
+    },
+    {
+      "id": "ranking-fast",
+      "title": "高速梯子推荐榜",
+      "slug": "/ranking/fast",
+      "updatedAt": "2026-12-20",
+      "description": "聚焦 IEPL/IPLC 专线带宽、低延迟节点与流媒体高码率承载能力。",
+      "entries": [
+        { "brandId": "brand-02", "position": 1, "badge": "专线高速位", "editorialNote": "待核实" },
+        { "brandId": "brand-04", "position": 2, "badge": "Hysteria2/TUIC位", "editorialNote": "待核实" }
+      ]
+    },
+    {
+      "id": "ranking-cheap",
+      "title": "便宜梯子推荐榜",
+      "slug": "/ranking/cheap",
+      "updatedAt": "2026-12-20",
+      "description": "聚焦低入门门槛与轻量备用需求，同时警惕超低价陷阱。",
+      "entries": [
+        { "brandId": "brand-06", "position": 1, "badge": "轻量按量位", "editorialNote": "待核实" },
+        { "brandId": "brand-03", "position": 2, "badge": "低门槛月付位", "editorialNote": "待核实" }
+      ]
+    },
+    {
+      "id": "ranking-value",
+      "title": "性价比梯子推荐榜",
+      "slug": "/ranking/value",
+      "updatedAt": "2026-12-20",
+      "description": "在价格、可用流量、倍率透明度与晚高峰体验之间取得平衡。",
+      "entries": [
+        { "brandId": "brand-03", "position": 1, "badge": "均衡月付位", "editorialNote": "待核实" },
+        { "brandId": "brand-01", "position": 2, "badge": "长期省心位", "editorialNote": "待核实" },
+        { "brandId": "brand-06", "position": 3, "badge": "备用组合位", "editorialNote": "待核实" }
+      ]
+    }
+  ]
+}
