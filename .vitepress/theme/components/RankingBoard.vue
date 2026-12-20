@@ -88,15 +88,23 @@ const rows = computed(() => {
           </div>
           <p class="rank-note">{{ row.editorialNote }} · {{ row.brand!.description }}</p>
           <div class="rank-tags">
+            <span v-if="row.brand!.promotionCode" class="pearl-pill pearl-pill-active">优惠码：{{ row.brand!.promotionCode }}</span>
             <span class="pearl-pill">线路：{{ row.brand!.routeTypes.length ? row.brand!.routeTypes.join('/') : '待核实' }}</span>
             <span class="pearl-pill">协议：{{ row.brand!.protocols.length ? row.brand!.protocols.join('/') : '待核实' }}</span>
-            <span class="pearl-pill">核实日期：{{ row.brand!.lastVerified || '待导入' }}</span>
           </div>
         </div>
 
         <div class="rank-cta">
-          <a :href="`/brands/${row.brand!.slug}`" class="pearl-btn pearl-btn-primary">品牌档案</a>
-          <a href="/comparison/" class="pearl-btn pearl-btn-soft">横向对比</a>
+          <a
+            v-if="row.brand!.status === 'active' && row.brand!.registerUrl"
+            :href="row.brand!.registerUrl"
+            target="_blank"
+            rel="noopener noreferrer nofollow"
+            class="pearl-btn pearl-btn-primary"
+          >
+            前往官网 ↗
+          </a>
+          <a :href="`/brands/${row.brand!.slug}`" class="pearl-btn pearl-btn-soft">详细测评</a>
         </div>
       </article>
     </div>

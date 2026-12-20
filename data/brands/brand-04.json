@@ -1,45 +1,61 @@
 {
   "id": "brand-04",
-  "name": "待补充品牌档案 04（多协议全平台方向）",
+  "name": "速界",
   "slug": "brand-04",
-  "status": "pending",
+  "status": "active",
   "featured": true,
   "ranking": 4,
-  "slotLabel": "初始档案 04 · 新协议与全端兼容位",
-  "description": "本档案用于收录对 VLESS、Trojan、Hysteria2、TUIC 与 sing-box 等现代协议兼容完善的服务商。当前为待补充档案，待真实资料核实后发布。",
+  "slotLabel": "综合排名第 4 · 15元起步 + 中档流量扩容",
+  "description": "速界在 2026—2027 综合榜中排名第四。它提供 15 元/50G 基础套餐起步，并向上延伸至极速版（25元/130G）、超速版（50元/260G）、光速版（99元/550G）与跃迁版（200元/1T），适合偏好清晰月付梯度与高阶流量的用户，优惠码 sujie888。",
   "highlights": [
-    "预留用于评估多协议支持度与全平台客户端兼容体验",
-    "重点核实 Clash Verge Rev、v2rayNG、Shadowrocket、Stash 与 sing-box 订阅格式",
-    "所有节点地区与套餐明细待官方真实资料核实"
+    "综合排名第 4：15元/月 50G 起步，极速版 25元给到 130G，中低档流量配置扎实",
+    "光速版 99元/550G 与跃迁版 200元/1T 面向大流量月付需求",
+    "支持优惠码 sujie888，结算前可核验实时折后价格"
   ],
-  "officialUrl": "",
-  "registerUrl": "",
-  "promotionCode": "",
-  "routeTypes": [],
-  "protocols": [],
-  "regions": [],
-  "clients": [],
-  "packages": [],
-  "trafficRule": "待核实",
-  "multiplierRule": "待核实",
-  "refundPolicy": null,
-  "deviceLimit": null,
+  "officialUrl": "https://pygllc.speedworldaff.cc/#/?code=7s0EsI7w",
+  "registerUrl": "https://pygllc.speedworldaff.cc/#/?code=7s0EsI7w",
+  "promotionCode": "sujie888",
+  "routeTypes": ["中转", "BGP"],
+  "protocols": ["Shadowsocks", "Trojan", "VLESS"],
+  "regions": ["香港", "台湾", "日本", "新加坡", "美国"],
+  "clients": ["Clash Verge Rev", "V2RayN", "Shadowrocket", "Stash", "v2rayNG", "FlClash", "sing-box"],
+  "packages": ["sj-basic-50g", "sj-jisu-130g", "sj-chaosu-260g", "sj-guangsu-550g", "sj-yueqian-1t"],
+  "trafficRule": "常规月付套餐按月重置流量，具体以官网购买页面说明为准",
+  "multiplierRule": "不同线路节点的倍率规则以官网控制台最新显示为准",
+  "refundPolicy": "以官网最新政策为准，建议先月付体验本地宽带表现",
+  "deviceLimit": "具体同时在线设备数以官网各档位参数为准",
   "suitableFor": [
-    "待品牌资料导入后标注"
+    "每月流量在 100G—130G 左右、想找 25 元档位月付方案的用户",
+    "需要 550G 或 1T 独立月付套餐的重度使用者",
+    "习惯按月付费、不愿提前锁定年付周期的理性用户"
   ],
   "pros": [
-    "资料待核实，暂不列举未经确认的优点"
+    "15元/50G 试水门槛低，25元极速版给到 130G 比常规 100G 档位多出 30G 冗余",
+    "五档套餐从 50G 到 1T 阶梯平滑，配合优惠码 sujie888 入手灵活",
+    "主流全平台客户端订阅兼容性良好"
   ],
   "cons": [
-    "当前处于待补充状态，尚无已核实的套餐与注册入口"
+    "50元超速版（260G）与 200元跃迁版（1T）在同价位横向对比中单价高于前两名品牌",
+    "缺少类似光年梯/极连云那样的高性价比百元内年付或不限时小包"
   ],
   "faq": [
     {
-      "q": "为什么协议兼容性单独作为一个评估维度？",
-      "a": "不同操作系统与网络环境对协议的适应性差异明显，支持 Clash/Mihomo 与 sing-box 规范订阅的服务能显著降低配置门槛。"
+      "q": "速界和快狸都是 15 元起步，两者区别在哪里？",
+      "a": "两家入门档都是 15元/50G，但往上一档出现分化：快狸 35元给到 250G（灵狸），速界 25元给 130G、50元给 260G。在中档 250G 左右区间，快狸单价更低，因此快狸排第三、速界排第四；如果你正好卡在 130G 需求点上，速界极速版则更贴合。"
+    },
+    {
+      "q": "速界优惠码 sujie888 怎么使用？",
+      "a": "通过官方入口注册后，在购买套餐结算页输入优惠码 sujie888 点击验证即可查看折后实付金额。"
     }
   ],
-  "lastVerified": null,
-  "sources": [],
-  "verificationStatus": "pending"
+  "lastVerified": "2026-12-20",
+  "sources": [
+    {
+      "label": "速界官方入口与套餐核对",
+      "url": "https://pygllc.speedworldaff.cc/#/?code=7s0EsI7w",
+      "note": "核实优惠码 sujie888 及五档打折前月付原价",
+      "checkedAt": "2026-12-20"
+    }
+  ],
+  "verificationStatus": "verified"
 }

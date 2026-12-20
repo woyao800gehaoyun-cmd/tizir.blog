@@ -1,45 +1,61 @@
 {
   "id": "brand-03",
-  "name": "待补充品牌档案 03（性价比月付方向）",
+  "name": "快狸",
   "slug": "brand-03",
-  "status": "pending",
+  "status": "active",
   "featured": true,
   "ranking": 3,
-  "slotLabel": "初始档案 03 · 性价比月付评估位",
-  "description": "本档案用于收录适合入门及日常轻中度流量用户的性价比梯子品牌。由于当前工作区未提供真实品牌资料，所有商业参数均保持待核实状态。",
+  "slotLabel": "综合排名第 3 · 15元月付低门槛 + 梯度细腻",
+  "description": "快狸在 2026—2027 综合榜中排名第三。它的月付起步门槛低至 15 元/月（50G），并沿着小狸（22元/100G）、灵狸（35元/250G）、夜狸（95元/500G）到天狸（180元/1T）铺开五档套餐，叠加优惠码 kl888 后，非常贴合按月灵活付费的轻中度用户。",
   "highlights": [
-    "预留用于评估入门月付门槛与单位流量成本的品牌",
-    "待核实是否支持全节点 1 倍倍率及多客户端一键订阅",
-    "严格区分公开信息整理与实测数据，不伪造评测结论"
+    "综合排名第 3：15元/月 50G 入门门槛低，特别适合想先花小钱月付试水的消费者",
+    "灵狸套餐（35元/月 250G）在中流量区间单位成本表现亮眼",
+    "五档月付结构清晰，覆盖 50G 到 1T 全范围，优惠码 kl888"
   ],
-  "officialUrl": "",
-  "registerUrl": "",
-  "promotionCode": "",
-  "routeTypes": [],
-  "protocols": [],
-  "regions": [],
-  "clients": [],
-  "packages": [],
-  "trafficRule": "待核实（需确认小流量与大流量套餐的重置规则）",
-  "multiplierRule": "待核实（需确认低价套餐是否含差异化倍率）",
-  "refundPolicy": null,
-  "deviceLimit": null,
+  "officialUrl": "https://aolaiyun01.kuailiaff.com/#/?code=AFR8PsiY",
+  "registerUrl": "https://aolaiyun01.kuailiaff.com/#/?code=AFR8PsiY",
+  "promotionCode": "kl888",
+  "routeTypes": ["中转", "BGP"],
+  "protocols": ["Shadowsocks", "Trojan", "VLESS"],
+  "regions": ["香港", "台湾", "日本", "新加坡", "美国"],
+  "clients": ["Clash Verge Rev", "V2RayN", "Shadowrocket", "Stash", "v2rayNG", "FlClash", "sing-box"],
+  "packages": ["kl-basic-50g", "kl-xiaoli-100g", "kl-lingli-250g", "kl-yeli-500g", "kl-tianli-1t"],
+  "trafficRule": "按月计费周期重置流量，具体重置日以购买时间或官网说明为准",
+  "multiplierRule": "节点倍率以官网节点列表实时标注为准",
+  "refundPolicy": "以官网服务协议为准，建议首月从 15元基础包或 22元小狸套餐试起",
+  "deviceLimit": "具体同时在线设备上限以官网各档位说明为准",
   "suitableFor": [
-    "待品牌资料导入后标注"
+    "不打算一次性年付、只想每月十几到三十几元按需续费的轻中度用户",
+    "每月流量正好落在 200G—250G 区间、看重灵狸（35元/250G）性价比的用户",
+    "需要给手机和平板单独配一条月付备用线的用户"
   ],
   "pros": [
-    "资料待核实，暂不列举未经确认的优点"
+    "15元/月 50G 起步门槛低，月付试错几乎没有心理压力",
+    "灵狸（35元/250G）在中流量档位里性价比突出",
+    "全系套餐命名与梯度清晰，使用优惠码 kl888 可进一步降低入手价"
   ],
   "cons": [
-    "当前处于待补充状态，尚无已核实的套餐与注册入口"
+    "未像光年梯和极连云那样主打百元内限时年付小包或不限时流量包",
+    "高阶大流量档位（500G/1T）定价相较极连云略高，重度大流量用户建议横向算账"
   ],
   "faq": [
     {
-      "q": "性价比品牌如何判断真实成本？",
-      "a": "应结合月付价格、可用流量、节点倍率、设备数量上限及续费价格综合核算，而非仅看宣传起步价。"
+      "q": "快狸为什么排在第三名？",
+      "a": "快狸的 15 元月付起步和 35 元 250G 灵狸档位很有诚意，日常月付体验顺手；但在百元内年付/不限时灵活性、以及重度大流量档位的综合性价比与第一梯队（光年梯、极连云）相比略逊半筹，因此位列第三。"
+    },
+    {
+      "q": "快狸五个套餐里哪个最适合大多数人？",
+      "a": "轻度查资料选 15元/50G 基础版或 22元/100G 小狸；如果平时会看高清视频或同步开发资源，35元/250G 的灵狸套餐在快狸体系里单 GB 成本最划算。"
     }
   ],
-  "lastVerified": null,
-  "sources": [],
-  "verificationStatus": "pending"
+  "lastVerified": "2026-12-20",
+  "sources": [
+    {
+      "label": "快狸官方入口与套餐核对",
+      "url": "https://aolaiyun01.kuailiaff.com/#/?code=AFR8PsiY",
+      "note": "核实优惠码 kl888 及五档打折前月付原价",
+      "checkedAt": "2026-12-20"
+    }
+  ],
+  "verificationStatus": "verified"
 }

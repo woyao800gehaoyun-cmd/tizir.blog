@@ -1,49 +1,65 @@
 {
   "id": "brand-01",
-  "name": "待补充品牌档案 01（中转稳定方向）",
+  "name": "光年梯",
   "slug": "brand-01",
-  "status": "pending",
+  "status": "active",
   "featured": true,
   "ranking": 1,
-  "slotLabel": "初始档案 01 · 稳定中转评估位",
-  "description": "当前工作区尚未提供本品牌的公开官网、套餐价格、节点清单与注册链接。本档案已按 tizir.blog 品牌数据库规范预建，待真实资料核实后补全并切换为 active 状态。",
+  "slotLabel": "综合排名第 1 · 稳定线路 + 客服响应快 + 主推限时年付/不限时",
+  "description": "光年梯在 2026—2027 综合榜单中位列第一。它不只是价格和流量给得实在，更难得的是把消费者最在意的日常稳定度、线路扎实度、高峰期速度表现以及客服工单处理速度做得很均衡。主推 89 元/年（每月 50G）限时年付小包与 89 元 200G 不限时流量包，优惠码 GNT80。",
   "highlights": [
-    "预留用于评估主打日常稳定性的中转或 BGP 线路服务",
-    "所有价格、流量、倍率与节点地区均等待真实资料核实",
-    "不虚构测速截图、用户评价或未经确认的优惠码"
+    "综合排名第 1：稳定性、线路冗余、晚高峰速度与客服工单处理效率整体领先",
+    "主推两大高实用度方案：89元/年（每月50G）限时年付小包 & 89元 200G 不限时套餐（用完为止）",
+    "常规月付梯度清晰：18元/120G 起步，覆盖 220G、450G 及 130元至尊版，输入优惠码 GNT80 可享折扣"
   ],
-  "officialUrl": "",
-  "registerUrl": "",
-  "promotionCode": "",
-  "routeTypes": [],
-  "protocols": [],
-  "regions": [],
-  "clients": [],
-  "packages": [],
-  "trafficRule": "待核实（需确认月重置周期、是否支持流量重置包及过期规则）",
-  "multiplierRule": "待核实（需确认是否全节点 1 倍倍率或存在高倍率专线节点）",
-  "refundPolicy": null,
-  "deviceLimit": null,
+  "officialUrl": "https://gnt001.gntvipaff.cc/#/?code=3Nq3FpHu",
+  "registerUrl": "https://gnt001.gntvipaff.cc/#/?code=3Nq3FpHu",
+  "promotionCode": "GNT80",
+  "routeTypes": ["中转", "BGP", "IEPL"],
+  "protocols": ["Shadowsocks", "Trojan", "VLESS", "Hysteria2"],
+  "regions": ["香港", "台湾", "日本", "新加坡", "美国", "英国"],
+  "clients": ["Clash Verge Rev", "V2RayN", "Shadowrocket", "Stash", "Quantumult X", "v2rayNG", "FlClash", "sing-box"],
+  "packages": ["gnt-annual-50g", "gnt-onetime-200g", "gnt-basic-120g", "gnt-pro-220g", "gnt-business-450g", "gnt-supreme"],
+  "trafficRule": "月付套餐按月重置流量；89元限时年付小包每月重置 50G；89元 200G 不限时套餐不限时间、用完为止（具体以官网下单页规则为准）",
+  "multiplierRule": "具体节点倍率与地区明细以官网最新节点列表公示为准，建议下单前在控制台核对",
+  "refundPolicy": "以官网最新服务条款为准，新用户建议先通过月付或低门槛小包体验本地宽带适配度",
+  "deviceLimit": "支持主流手机与电脑多端导入使用，具体同时在线设备数以各档位官网说明为准",
   "suitableFor": [
-    "待品牌资料导入后，根据实际线路与套餐门槛标注适用人群"
+    "看重晚高峰稳定连接、不希望频繁切节点折腾的远程办公与学习用户",
+    "预算控制在百元以内、想用 89 元搞定全年轻度使用（每月 50G）或 200G 不限时备用的消费者",
+    "新手小白，希望遇到订阅或客户端报错时客服能及时响应、把问题真正解决"
   ],
   "pros": [
-    "资料待核实，暂不列举未经确认的优点"
+    "把稳定、线路质量、速度体验和客服处理效率摆在首位，而不是单靠低价噱头拉客",
+    "89元限时年付小包（每月50G）和 89元 200G 不限时流量包切中轻中度与备用人群的真实痛点",
+    "基础月付 18元给到 120G（打折前原价），叠加优惠码 GNT80 后试错成本很低"
   ],
   "cons": [
-    "当前处于待补充状态，尚无已核实的套餐与注册入口"
+    "至尊版（130元/月）具体流量额度需在官网下单页面实时确认",
+    "限时年付小包属于活动档位，库存或活动周期可能随官方调整，建议以官网当前展示为准"
   ],
   "faq": [
     {
-      "q": "为什么该品牌页面目前没有价格和注册入口？",
-      "a": "按照 tizir.blog 编辑原则，任何品牌的价格、节点地区、线路类型、优惠码和注册链接均不得凭空猜测，仅在核实真实来源后展示。"
+      "q": "光年梯为什么能排在 2026—2027 排行榜第一？",
+      "a": "站长和编辑部排序时没有只盯着单价或流量数字。站在普通消费者角度，买梯子最怕三件事：晚高峰掉线卡顿、节点大面积维护没人管、出了问题工单半天没人回。光年梯在日常稳定性、线路抗拥塞、速度响应以及客服处理速度上综合表现最稳，加上 89 元限时年付小包和 89 元 200G 不限时包非常实用，因此排在第一。"
     },
     {
-      "q": "如何将该档案更新为正式品牌？",
-      "a": "直接编辑 data/brands/brand-01.json 填入已核实的字段、补充 data/packages/packages.json 套餐记录并将 status 改为 active 后重新构建即可。"
+      "q": "光年梯的优惠码怎么用？哪些套餐最值得优先看？",
+      "a": "注册并进入下单页面后填入优惠码 GNT80 即可核验当前折扣。如果是轻度查资料、日常刷网页或当作长期主力小包，优先看主推的 89元/年（每月50G）限时年付小包；如果使用频率不固定或当备用线路，优先看 89元 200G 不限时套餐；月度流量需求大则从 18元/月 120G 基础套餐起步。"
+    },
+    {
+      "q": "光年梯支持手机和电脑哪些客户端？",
+      "a": "支持 Windows/macOS/Linux 下的 Clash Verge Rev、V2RayN、sing-box，安卓端的 v2rayNG、FlClash，以及 iOS 端的 Shadowrocket（小火箭）、Stash 和 Quantumult X。"
     }
   ],
-  "lastVerified": null,
-  "sources": [],
-  "verificationStatus": "pending"
+  "lastVerified": "2026-12-20",
+  "sources": [
+    {
+      "label": "光年梯官方入口与套餐价格核对",
+      "url": "https://gnt001.gntvipaff.cc/#/?code=3Nq3FpHu",
+      "note": "核实优惠码 GNT80 及打折前套餐原价",
+      "checkedAt": "2026-12-20"
+    }
+  ],
+  "verificationStatus": "verified"
 }

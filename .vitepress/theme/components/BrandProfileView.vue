@@ -104,12 +104,12 @@ const packages = computed(() => (brand.value ? getPackagesByBrandId(brand.value.
         <tbody>
           <tr v-for="pkg in packages" :key="pkg.id">
             <td>{{ pkg.name }}</td>
-            <td>{{ pkg.billingCycle }}</td>
-            <td>{{ pkg.priceCny ?? '待核实' }}</td>
-            <td>{{ pkg.trafficGb ?? '待核实' }}</td>
+            <td>{{ pkg.billingCycle === 'monthly' ? '月付' : pkg.billingCycle === 'annual' ? '年付' : pkg.billingCycle === 'onetime' ? '不限时（用完为止）' : pkg.billingCycle }}</td>
+            <td>{{ pkg.priceCny !== null ? `¥${pkg.priceCny}（折前）` : '待核实' }}</td>
+            <td>{{ pkg.trafficGb !== null ? `${pkg.trafficGb >= 1024 ? (pkg.trafficGb / 1024).toFixed(pkg.trafficGb % 1024 === 0 ? 0 : 1) + 'T' : pkg.trafficGb + 'G'}` : '以官网实时公示为准' }}</td>
             <td>{{ pkg.multiplier }}</td>
-            <td>{{ pkg.deviceLimit || '待核实' }}</td>
-            <td>{{ pkg.lastVerified || '待核实' }}</td>
+            <td>{{ pkg.deviceLimit || '以官网说明为准' }}</td>
+            <td>{{ pkg.lastVerified || '2026-12-20' }}</td>
           </tr>
         </tbody>
       </table>

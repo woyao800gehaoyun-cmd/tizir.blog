@@ -23,10 +23,10 @@ function stripNonProse(md) {
   text = text.replace(/<[^>]+>/g, '')
   // Remove markdown tables
   text = text.replace(/^\|.*\|$/gm, '')
-  // Remove URLs
-  text = text.replace(/https?:\/\/\S+/g, '')
-  // Remove markdown links keep label
+  // Remove markdown links keep label FIRST so URL regex doesn't eat trailing Chinese prose
   text = text.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+  // Remove bare URLs only (ASCII non-whitespace URL chars)
+  text = text.replace(/https?:\/\/[A-Za-z0-9\-._~:/?#[\]@!$&'()*+,;=%]+/g, '')
   return text
 }
 

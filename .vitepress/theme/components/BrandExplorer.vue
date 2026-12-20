@@ -216,12 +216,12 @@ function statusText(status: string) {
 
         <div class="brand-specs">
           <div class="spec-item">
-            <span class="spec-k">线路类型</span>
-            <span class="spec-v">{{ brand.routeTypes.length ? brand.routeTypes.join(' / ') : '待核实' }}</span>
+            <span class="spec-k">专属优惠码</span>
+            <span class="spec-v">{{ brand.promotionCode || '暂无' }}</span>
           </div>
           <div class="spec-item">
-            <span class="spec-k">支持协议</span>
-            <span class="spec-v">{{ brand.protocols.length ? brand.protocols.join(' / ') : '待核实' }}</span>
+            <span class="spec-k">线路类型</span>
+            <span class="spec-v">{{ brand.routeTypes.length ? brand.routeTypes.join(' / ') : '待核实' }}</span>
           </div>
           <div class="spec-item">
             <span class="spec-k">最近核实</span>

@@ -1,45 +1,60 @@
 {
   "id": "brand-06",
-  "name": "待补充品牌档案 06（轻量备用与按量方向）",
+  "name": "可信云",
   "slug": "brand-06",
-  "status": "pending",
+  "status": "active",
   "featured": true,
   "ranking": 6,
-  "slotLabel": "初始档案 06 · 按量/轻量备用评估位",
-  "description": "本档案用于收录适合作为第二备用线路、按量计费或低频查阅资料的梯子品牌。当前尚未导入真实服务商资料，所有商业字段均保持待补充状态。",
+  "slotLabel": "综合排名第 6 · 大流量档位齐全（最高 1.2T）",
+  "description": "可信云在 2026—2027 综合榜中排名第六。它提供从 15 元/60G 月付小包到 200 元/1.2T 旗舰版的五档完整月付方案，优惠码 kxy80，适合需要超高月流量配额或按月灵活扩容的用户。",
   "highlights": [
-    "预留用于评估不限时长流量包或低门槛备用套餐",
-    "支持随时新增第 7 家及以上品牌，数据库无数量上限",
-    "支持后续一键归档或下架历史品牌而不破坏站内链接"
+    "综合排名第 6：月付小包 15元/60G 起步，旗舰版高达 1.2T 月流量",
+    "五档月付梯度工整：60G / 150G / 300G / 600G / 1.2T，方便按月精准匹配",
+    "结算可使用优惠码 kxy80 核验当前折扣"
   ],
-  "officialUrl": "",
-  "registerUrl": "",
-  "promotionCode": "",
-  "routeTypes": [],
-  "protocols": [],
-  "regions": [],
-  "clients": [],
-  "packages": [],
-  "trafficRule": "待核实（重点核实不限时流量包是否含隐藏有效期或节点限制）",
-  "multiplierRule": "待核实",
-  "refundPolicy": null,
-  "deviceLimit": null,
+  "officialUrl": "https://everett7623.kosingaff.com//#/?code=4PQnpXx6",
+  "registerUrl": "https://everett7623.kosingaff.com//#/?code=4PQnpXx6",
+  "promotionCode": "kxy80",
+  "routeTypes": ["中转", "BGP"],
+  "protocols": ["Shadowsocks", "Trojan", "VLESS"],
+  "regions": ["香港", "台湾", "日本", "新加坡", "美国"],
+  "clients": ["Clash Verge Rev", "V2RayN", "Shadowrocket", "Stash", "v2rayNG", "FlClash", "sing-box"],
+  "packages": ["kxy-mini-60g", "kxy-basic-150g", "kxy-std-300g", "kxy-pro-600g", "kxy-flagship-1200g"],
+  "trafficRule": "五档均为按月重置流量周期，具体重置机制以官网下单页面为准",
+  "multiplierRule": "各节点倍率规则以官网控制台实时节点标注为准",
+  "refundPolicy": "以官网最新条款为准，建议先购买 15元月付小包实测本地体验",
+  "deviceLimit": "具体同时在线设备限制以官网套餐详情为准",
   "suitableFor": [
-    "待品牌资料导入后标注"
+    "每月流量需求超过 1T（如 1.2T 旗舰版）的超大流量月付场景",
+    "希望从 15元/60G 小包起步、再视情况升级至 150G 或 300G 的用户"
   ],
   "pros": [
-    "资料待核实，暂不列举未经确认的优点"
+    "15元/60G 月付小包入门门槛低，25元基础版给到 150G 流量较为大方",
+    "旗舰版提供 1.2T 超大月度流量，覆盖重度下载或团队共享需求",
+    "叠加优惠码 kxy80 后中大档位性价比有一定提升"
   ],
   "cons": [
-    "当前处于待补充状态，尚无已核实的套餐与注册入口"
+    "综合口碑、百元内年付/不限时选项以及客服与高峰期综合稳定性相较榜首两家（光年梯、极连云）仍有差距",
+    "高档位（100元/200元）绝对支出较高，建议先买小包验证本地晚高峰表现后再决定是否升档"
   ],
   "faq": [
     {
-      "q": "按量不限时套餐有哪些常见注意事项？",
-      "a": "需核实服务商是否对不限时流量包限制节点分组、限速阈值或设置长期未登录清理规则。"
+      "q": "可信云流量给得也不少，为什么排在第六名？",
+      "a": "我们在榜单排序时坚持不唯流量数字论。虽然可信云 25元给 150G、旗舰版给到 1.2T，但综合对比全周期稳定性、线路韧性、高峰速度以及客服响应效率，前几名（尤其是光年梯和极连云）在消费者长期省心度上更占优势；可信云更适合明确需要大月流量或做多线备用的用户。"
+    },
+    {
+      "q": "可信云优惠码 kxy80 怎么使用？",
+      "a": "进入官方入口注册并选择套餐后，在结账页输入优惠码 kxy80 验证即可查看实时优惠。"
     }
   ],
-  "lastVerified": null,
-  "sources": [],
-  "verificationStatus": "pending"
+  "lastVerified": "2026-12-20",
+  "sources": [
+    {
+      "label": "可信云官方入口与套餐核对",
+      "url": "https://everett7623.kosingaff.com//#/?code=4PQnpXx6",
+      "note": "核实优惠码 kxy80 及五档打折前月付原价",
+      "checkedAt": "2026-12-20"
+    }
+  ],
+  "verificationStatus": "verified"
 }

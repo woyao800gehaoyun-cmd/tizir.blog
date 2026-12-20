@@ -1,45 +1,60 @@
 {
   "id": "brand-05",
-  "name": "待补充品牌档案 05（IP质量与办公场景方向）",
+  "name": "边缘节点",
   "slug": "brand-05",
-  "status": "pending",
+  "status": "active",
   "featured": true,
   "ranking": 5,
-  "slotLabel": "初始档案 05 · 原生/住宅IP评估位",
-  "description": "本档案用于收录强调节点 IP 质量、跨区访问与远程办公稳定性的梯子服务。当前工作区暂无已核实原始资料，暂不填入价格、IP属性或官网链接。",
+  "slotLabel": "综合排名第 5 · 简洁标准月付 25元/100G",
+  "description": "边缘节点在 2026—2027 综合榜中位列第五。它采用简明的基础月付结构，打折前基础套餐为 25 元/月 100G 流量，叠加优惠码 xk808 可享折扣，适合偏好精简方案、不需要复杂套餐组合的用户。",
   "highlights": [
-    "预留用于核实原生 IP、ISP 住宅属性及地区覆盖范围",
-    "不凭宣传话术直接标注原生或家宽 IP，须提供可复核依据",
-    "所有套餐与注册信息均待核实"
+    "综合排名第 5：基础套餐清晰直白，25元/月 100G（打折前原价）",
+    "支持优惠码 xk808，适合需要补充一条备用中转线路的消费者",
+    "主流桌面与移动端代理客户端均可正常导入订阅"
   ],
-  "officialUrl": "",
-  "registerUrl": "",
-  "promotionCode": "",
-  "routeTypes": [],
-  "protocols": [],
-  "regions": [],
-  "clients": [],
-  "packages": [],
-  "trafficRule": "待核实",
-  "multiplierRule": "待核实",
-  "refundPolicy": null,
-  "deviceLimit": null,
+  "officialUrl": "https://wep.edgenovaaff.com/#/?code=4wmwcLDL",
+  "registerUrl": "https://wep.edgenovaaff.com/#/?code=4wmwcLDL",
+  "promotionCode": "xk808",
+  "routeTypes": ["中转", "BGP"],
+  "protocols": ["Shadowsocks", "Trojan", "VLESS"],
+  "regions": ["香港", "台湾", "日本", "新加坡", "美国"],
+  "clients": ["Clash Verge Rev", "V2RayN", "Shadowrocket", "Stash", "v2rayNG", "sing-box"],
+  "packages": ["edge-basic-100g"],
+  "trafficRule": "基础月付套餐按月周期重置 100G 流量，更多档位以官网控制台公示为准",
+  "multiplierRule": "具体节点倍率以官网实时节点表为准",
+  "refundPolicy": "以官网最新条款为准，建议先月付核实本地宽带适配度",
+  "deviceLimit": "具体同时在线设备数以官网套餐说明为准",
   "suitableFor": [
-    "待品牌资料导入后标注"
+    "每月稳定消耗 80G—100G、喜欢简单明了单一标准套餐的用户",
+    "已经拥有主力梯子，想多备一条不同上游入口作为冗余的用户"
   ],
   "pros": [
-    "资料待核实，暂不列举未经确认的优点"
+    "基础方案定位明确，25元/100G 没有绕弯子的概念包装",
+    "叠加优惠码 xk808 后月付成本可控，可作为第二备用线",
+    "兼容主流 Clash/Mihomo 与 Xray/sing-box 客户端"
   ],
   "cons": [
-    "当前处于待补充状态，尚无已核实的套餐与注册入口"
+    "25元/100G 的基础原价门槛高于光年梯（18元/120G）和极连云（18元/100G）",
+    "目前公开核实的套餐梯度不如前四名丰富，重度大流量或超低门槛年付选择较少"
   ],
   "faq": [
     {
-      "q": "站点如何核实品牌宣称的原生 IP 或住宅 IP？",
-      "a": "需结合 ASN 归属类型、WHOIS 广播记录与实际出口信息进行交叉核对，未核实前一律标注为待核实。"
+      "q": "边缘节点为什么排在第五名？",
+      "a": "边缘节点的基础档位是 25元/100G，在起步门槛与套餐丰富度上不如前四名（如光年梯 18元/120G 且有 89 元年付/不限时，极连云 18元/100G 且有 96 元年付），但在需要独立上游备用线或偏好简洁方案的场景下依然具备参考价值，因此排在第五。"
+    },
+    {
+      "q": "边缘节点优惠码 xk808 如何使用？",
+      "a": "通过官方链接注册登录后，在套餐结算页面的优惠码栏输入 xk808 并验证，即可查看实时折后价。"
     }
   ],
-  "lastVerified": null,
-  "sources": [],
-  "verificationStatus": "pending"
+  "lastVerified": "2026-12-20",
+  "sources": [
+    {
+      "label": "边缘节点官方入口与基础套餐核对",
+      "url": "https://wep.edgenovaaff.com/#/?code=4wmwcLDL",
+      "note": "核实优惠码 xk808 及基础套餐 25元/月 100G 原价",
+      "checkedAt": "2026-12-20"
+    }
+  ],
+  "verificationStatus": "verified"
 }

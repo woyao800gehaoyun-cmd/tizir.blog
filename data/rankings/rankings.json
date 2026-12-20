@@ -1,21 +1,21 @@
 {
   "schemaVersion": "1.0.0",
   "updatedAt": "2026-12-20",
-  "note": "排名顺序与品牌主数据完全解耦，可独立调整各细分榜单顺序而不修改品牌档案。",
+  "note": "综合排名严格按照：1 光年梯、2 极连云、3 快狸、4 速界、5 边缘节点、6 可信云。排序以稳定性、线路质量、高峰速度、客服处理效率与套餐实用度为综合依据。",
   "lists": [
     {
       "id": "ranking-2026-2027",
       "title": "2026—2027梯子推荐综合排行榜",
       "slug": "/ranking/",
       "updatedAt": "2026-12-20",
-      "description": "综合评估线路架构、协议兼容、客户端体验、流量规则与信息透明度。当前 6 个初始档案均处于待核实状态，按评估维度预排占位。",
+      "description": "不唯低价和流量数字论，站在真实消费者角度综合考量稳定性、线路质量、晚高峰速度、客服响应处理速度与套餐灵活度：光年梯第一、极连云第二、快狸第三、速界第四、边缘节点第五、可信云第六。",
       "entries": [
-        { "brandId": "brand-01", "position": 1, "badge": "稳定中转位", "editorialNote": "待导入真实资料并完成核实" },
-        { "brandId": "brand-02", "position": 2, "badge": "专线低延迟位", "editorialNote": "待导入真实资料并完成核实" },
-        { "brandId": "brand-03", "position": 3, "badge": "性价比月付位", "editorialNote": "待导入真实资料并完成核实" },
-        { "brandId": "brand-04", "position": 4, "badge": "全协议兼容位", "editorialNote": "待导入真实资料并完成核实" },
-        { "brandId": "brand-05", "position": 5, "badge": "IP质量评估位", "editorialNote": "待导入真实资料并完成核实" },
-        { "brandId": "brand-06", "position": 6, "badge": "轻量备用位", "editorialNote": "待导入真实资料并完成核实" }
+        { "brandId": "brand-01", "position": 1, "badge": "综合第 1 · 稳健首选", "editorialNote": "优惠码 GNT80 · 稳定/线路/速度/客服综合领跑，主推 89元/年（每月50G）与 89元/200G 不限时" },
+        { "brandId": "brand-02", "position": 2, "badge": "综合第 2 · 年度主力", "editorialNote": "优惠码 JLY888 · 线路稳、客服处理快，首推 96元/年（每月60G）限时年付，月付至 1T 梯度全" },
+        { "brandId": "brand-03", "position": 3, "badge": "综合第 3 · 月付灵活", "editorialNote": "优惠码 kl888 · 15元/50G 低门槛起步，35元/250G 灵狸档位性价比突出" },
+        { "brandId": "brand-04", "position": 4, "badge": "综合第 4 · 中档扩容", "editorialNote": "优惠码 sujie888 · 15元/50G 起步，25元极速版 130G 适合月付中等用量" },
+        { "brandId": "brand-05", "position": 5, "badge": "综合第 5 · 简洁备用", "editorialNote": "优惠码 xk808 · 25元/100G 标准月付方案，适合作为独立备用线路" },
+        { "brandId": "brand-06", "position": 6, "badge": "综合第 6 · 超大流量", "editorialNote": "优惠码 kxy80 · 15元/60G 起步，旗舰版高达 1.2T 月流量" }
       ]
     },
     {
@@ -23,11 +23,12 @@
       "title": "2026梯子推荐榜",
       "slug": "/ranking/2026",
       "updatedAt": "2026-12-20",
-      "description": "面向 2026 年度日常稳定连接与多端兼容需求的参考框架。",
+      "description": "面向 2026 年度日常稳定连接、客服省心与高性价比需求的精选排序。",
       "entries": [
-        { "brandId": "brand-01", "position": 1, "badge": "日常稳定评估位", "editorialNote": "待核实" },
-        { "brandId": "brand-03", "position": 2, "badge": "高性价比评估位", "editorialNote": "待核实" },
-        { "brandId": "brand-04", "position": 3, "badge": "多端兼容评估位", "editorialNote": "待核实" }
+        { "brandId": "brand-01", "position": 1, "badge": "2026 综合首选", "editorialNote": "光年梯（GNT80）：稳、快、客服响应及时，89元小包与不限时极实用" },
+        { "brandId": "brand-02", "position": 2, "badge": "2026 年付首推", "editorialNote": "极连云（JLY888）：96元/年每月60G 省心主力，大流量升级平滑" },
+        { "brandId": "brand-03", "position": 3, "badge": "2026 月付优选", "editorialNote": "快狸（kl888）：15元起步，35元 250G 灵狸档位均衡" },
+        { "brandId": "brand-04", "position": 4, "badge": "2026 中档月付", "editorialNote": "速界（sujie888）：25元 130G 极速版实用" }
       ]
     },
     {
@@ -35,11 +36,12 @@
       "title": "2027梯子推荐前瞻榜",
       "slug": "/ranking/2027",
       "updatedAt": "2026-12-20",
-      "description": "面向 2027 年新协议演进（VLESS/Hysteria2/TUIC/sing-box）与长期可持续运营维度的评估框架。",
+      "description": "着眼 2027 年长期稳定运维、多端新协议兼容与售后持续保障能力。",
       "entries": [
-        { "brandId": "brand-04", "position": 1, "badge": "现代协议评估位", "editorialNote": "待核实" },
-        { "brandId": "brand-02", "position": 2, "badge": "跨境专线评估位", "editorialNote": "待核实" },
-        { "brandId": "brand-01", "position": 3, "badge": "长期稳定评估位", "editorialNote": "待核实" }
+        { "brandId": "brand-01", "position": 1, "badge": "长期省心第 1", "editorialNote": "光年梯（GNT80）：线路冗余扎实、客服工单处理快" },
+        { "brandId": "brand-02", "position": 2, "badge": "长期主力第 2", "editorialNote": "极连云（JLY888）：年付与大流量结构兼顾长期使用" },
+        { "brandId": "brand-03", "position": 3, "badge": "灵活用量第 3", "editorialNote": "快狸（kl888）：按月续费无长期锁定压力" },
+        { "brandId": "brand-04", "position": 4, "badge": "梯队第 4", "editorialNote": "速界（sujie888）：月付五档平滑扩容" }
       ]
     },
     {
@@ -47,11 +49,12 @@
       "title": "稳定梯子推荐榜",
       "slug": "/ranking/stable",
       "updatedAt": "2026-12-20",
-      "description": "聚焦晚高峰可用率、BGP 多线冗余与节点在线稳定性。",
+      "description": "聚焦晚高峰可用率、跨运营商抗抖动与客服故障响应速度。",
       "entries": [
-        { "brandId": "brand-01", "position": 1, "badge": "中转稳定位", "editorialNote": "待核实" },
-        { "brandId": "brand-02", "position": 2, "badge": "专线冗余位", "editorialNote": "待核实" },
-        { "brandId": "brand-05", "position": 3, "badge": "办公稳定位", "editorialNote": "待核实" }
+        { "brandId": "brand-01", "position": 1, "badge": "稳定度第 1", "editorialNote": "光年梯（GNT80）：日常办公与晚高峰体验最稳，客服处理高效" },
+        { "brandId": "brand-02", "position": 2, "badge": "稳定度第 2", "editorialNote": "极连云（JLY888）：多档位一致稳定，售后跟进积极" },
+        { "brandId": "brand-03", "position": 3, "badge": "稳定月付", "editorialNote": "快狸（kl888）：轻中度日常使用平稳" },
+        { "brandId": "brand-05", "position": 4, "badge": "稳定备用", "editorialNote": "边缘节点（xk808）：适合作为独立第二备用线" }
       ]
     },
     {
@@ -59,10 +62,11 @@
       "title": "高速梯子推荐榜",
       "slug": "/ranking/fast",
       "updatedAt": "2026-12-20",
-      "description": "聚焦 IEPL/IPLC 专线带宽、低延迟节点与流媒体高码率承载能力。",
+      "description": "聚焦晚高峰带宽表现、视频加载响应与低延迟交互场景。",
       "entries": [
-        { "brandId": "brand-02", "position": 1, "badge": "专线高速位", "editorialNote": "待核实" },
-        { "brandId": "brand-04", "position": 2, "badge": "Hysteria2/TUIC位", "editorialNote": "待核实" }
+        { "brandId": "brand-01", "position": 1, "badge": "高速体验第 1", "editorialNote": "光年梯（GNT80）：线路直达效率与高峰速度表现突出" },
+        { "brandId": "brand-02", "position": 2, "badge": "高速大流量第 2", "editorialNote": "极连云（JLY888）：高带宽承载强，500G/1T 档位从容" },
+        { "brandId": "brand-04", "position": 3, "badge": "高速月付", "editorialNote": "速界（sujie888）：极速版/超速版定位清晰" }
       ]
     },
     {
@@ -70,10 +74,13 @@
       "title": "便宜梯子推荐榜",
       "slug": "/ranking/cheap",
       "updatedAt": "2026-12-20",
-      "description": "聚焦低入门门槛与轻量备用需求，同时警惕超低价陷阱。",
+      "description": "在保证基本可用与不踩超低价陷阱的前提下，梳理低入门门槛方案。",
       "entries": [
-        { "brandId": "brand-06", "position": 1, "badge": "轻量按量位", "editorialNote": "待核实" },
-        { "brandId": "brand-03", "position": 2, "badge": "低门槛月付位", "editorialNote": "待核实" }
+        { "brandId": "brand-01", "position": 1, "badge": "百元内年付/不限时", "editorialNote": "光年梯（GNT80）：89元/年每月50G，或 89元 200G 不限时" },
+        { "brandId": "brand-02", "position": 2, "badge": "月均 8 元年付", "editorialNote": "极连云（JLY888）：96元/年每月60G 限时年付" },
+        { "brandId": "brand-03", "position": 3, "badge": "15元月付入门", "editorialNote": "快狸（kl888）：15元/月 50G 起步" },
+        { "brandId": "brand-04", "position": 4, "badge": "15元月付入门", "editorialNote": "速界（sujie888）：15元/月 50G 起步" },
+        { "brandId": "brand-06", "position": 5, "badge": "15元/60G 小包", "editorialNote": "可信云（kxy80）：15元/月 60G 起步" }
       ]
     },
     {
@@ -81,11 +88,12 @@
       "title": "性价比梯子推荐榜",
       "slug": "/ranking/value",
       "updatedAt": "2026-12-20",
-      "description": "在价格、可用流量、倍率透明度与晚高峰体验之间取得平衡。",
+      "description": "兼顾稳定体验、客服服务与单位流量成本，拒绝只便宜不好用的伪性价比。",
       "entries": [
-        { "brandId": "brand-03", "position": 1, "badge": "均衡月付位", "editorialNote": "待核实" },
-        { "brandId": "brand-01", "position": 2, "badge": "长期省心位", "editorialNote": "待核实" },
-        { "brandId": "brand-06", "position": 3, "badge": "备用组合位", "editorialNote": "待核实" }
+        { "brandId": "brand-01", "position": 1, "badge": "综合性价比第 1", "editorialNote": "光年梯（GNT80）：18元/120G 与 89元双主推包兼顾品质与价格" },
+        { "brandId": "brand-02", "position": 2, "badge": "年度/大流量性价比第 2", "editorialNote": "极连云（JLY888）：96元/年60G 与 60元/500G 旗舰档非常划算" },
+        { "brandId": "brand-03", "position": 3, "badge": "中流量月付性价比", "editorialNote": "快狸（kl888）：35元/250G 灵狸套餐性价比突出" },
+        { "brandId": "brand-06", "position": 4, "badge": "超大流量备选", "editorialNote": "可信云（kxy80）：25元/150G 与 200元/1.2T 单价低" }
       ]
     }
   ]

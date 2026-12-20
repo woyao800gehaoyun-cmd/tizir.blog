@@ -233,7 +233,12 @@ export default defineConfig({
         text: '梯子品牌库',
         items: [
           { text: '全部品牌', link: '/brands/' },
-          { text: '品牌档案 01', link: '/brands/brand-01' },
+          { text: '第1名：光年梯', link: '/brands/brand-01' },
+          { text: '第2名：极连云', link: '/brands/brand-02' },
+          { text: '第3名：快狸', link: '/brands/brand-03' },
+          { text: '第4名：速界', link: '/brands/brand-04' },
+          { text: '第5名：边缘节点', link: '/brands/brand-05' },
+          { text: '第6名：可信云', link: '/brands/brand-06' },
           { text: '套餐对比', link: '/brands/packages' },
           { text: '品牌筛选', link: '/brands/filter' }
         ]
@@ -336,12 +341,12 @@ export default defineConfig({
             { text: '全部品牌档案', link: '/brands/' },
             { text: '套餐横向对比', link: '/brands/packages' },
             { text: '多维品牌筛选', link: '/brands/filter' },
-            { text: '待补充品牌档案 01', link: '/brands/brand-01' },
-            { text: '待补充品牌档案 02', link: '/brands/brand-02' },
-            { text: '待补充品牌档案 03', link: '/brands/brand-03' },
-            { text: '待补充品牌档案 04', link: '/brands/brand-04' },
-            { text: '待补充品牌档案 05', link: '/brands/brand-05' },
-            { text: '待补充品牌档案 06', link: '/brands/brand-06' }
+            { text: '第1名：光年梯（GNT80）', link: '/brands/brand-01' },
+            { text: '第2名：极连云（JLY888）', link: '/brands/brand-02' },
+            { text: '第3名：快狸（kl888）', link: '/brands/brand-03' },
+            { text: '第4名：速界（sujie888）', link: '/brands/brand-04' },
+            { text: '第5名：边缘节点（xk808）', link: '/brands/brand-05' },
+            { text: '第6名：可信云（kxy80）', link: '/brands/brand-06' }
           ]
         }
       ],

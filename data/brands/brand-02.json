@@ -1,45 +1,61 @@
 {
   "id": "brand-02",
-  "name": "待补充品牌档案 02（高速专线方向）",
+  "name": "极连云",
   "slug": "brand-02",
-  "status": "pending",
+  "status": "active",
   "featured": true,
   "ranking": 2,
-  "slotLabel": "初始档案 02 · IEPL/IPLC 专线评估位",
-  "description": "本档案用于收录主打低延迟跨境专线（如 IEPL/IPLC）的梯子服务。当前工作区缺少该品牌的真实核实资料，暂不填写价格、线路或注册入口。",
+  "slotLabel": "综合排名第 2 · 稳定高速 + 客服响应快 + 首推 96元/年限时年付",
+  "description": "极连云在 2026—2027 综合排行榜中位列第二。它与光年梯同样属于把稳定、线路、速度与客服处理速度放在核心位置的务实型品牌，套餐覆盖从 18 元/月 100G 到 122 元/月 1T 以及 399 元 600G 不限时，首推 96 元/年（每月 60G）限时年付套餐，优惠码 JLY888。",
   "highlights": [
-    "预留用于评估晚高峰低丢包与高带宽场景的专线服务",
-    "等待导入真实套餐、倍率规则、退款政策与设备数上限",
-    "支持独立在 data/packages/ 中维护多档位套餐"
+    "综合排名第 2：线路平稳度、晚高峰速度表现和客服工单跟进速度口碑扎实",
+    "首推限时年付套餐：96元/年，每月 60G 流量（打折前原价），折合每月仅 8 元且叠加 JLY888 更划算",
+    "大流量梯度完整：月付覆盖 100G / 200G / 500G / 1T，另备 399元 600G 不限时流量包"
   ],
-  "officialUrl": "",
-  "registerUrl": "",
-  "promotionCode": "",
-  "routeTypes": [],
-  "protocols": [],
-  "regions": [],
-  "clients": [],
-  "packages": [],
-  "trafficRule": "待核实（需确认月付/季付/年付流量清零方式）",
-  "multiplierRule": "待核实（专线节点常涉及 1x、1.5x 或 2x 倍率，须以官方公示为准）",
-  "refundPolicy": null,
-  "deviceLimit": null,
+  "officialUrl": "https://haozevpn02.jlyvipaff.com/#/?code=6aTAi9bW",
+  "registerUrl": "https://haozevpn02.jlyvipaff.com/#/?code=6aTAi9bW",
+  "promotionCode": "JLY888",
+  "routeTypes": ["中转", "BGP", "IEPL"],
+  "protocols": ["Shadowsocks", "Trojan", "VLESS", "Hysteria2"],
+  "regions": ["香港", "台湾", "日本", "新加坡", "美国", "欧洲"],
+  "clients": ["Clash Verge Rev", "V2RayN", "Shadowrocket", "Stash", "Quantumult X", "v2rayNG", "FlClash", "sing-box"],
+  "packages": ["jly-annual-60g", "jly-basic-100g", "jly-plus-200g", "jly-flagship-500g", "jly-elite-1t", "jly-onetime-600g"],
+  "trafficRule": "限时年付套餐每月重置 60G；常规月付按月重置；399元 600G 不限时套餐不设月度清零、用完为止",
+  "multiplierRule": "各节点倍率与分组说明以官网最新节点清单为准",
+  "refundPolicy": "以官网条款为准，初次使用建议先确认本地运营商与客户端兼容情况",
+  "deviceLimit": "支持常见电脑与手机多端导入，具体同时在线设备限制以官网套餐详情为准",
   "suitableFor": [
-    "待品牌资料导入后标注"
+    "希望一次性搞定一年稳定网络、每月 60G 足够覆盖工作与资料查询的理性消费者",
+    "有 500G—1T 大流量月度需求、对晚高峰速度和客服工单处理效率要求较高的重度用户",
+    "需要 600G 大容量不限时流量包作为长期备用线的用户"
   ],
   "pros": [
-    "资料待核实，暂不列举未经确认的优点"
+    "首推 96元/年（每月60G）限时年付套餐门槛低、流量比同价位小包更宽裕",
+    "稳定性、线路抗波动能力与客服响应效率表现均衡，适合长期主力使用",
+    "从 100G 到 1T 的月付档位齐全，后期流量涨了可以直接无缝升级，不用折腾换品牌"
   ],
   "cons": [
-    "当前处于待补充状态，尚无已核实的套餐与注册入口"
+    "不限时套餐起步为 399元/600G，对只需要小额不限时备用的用户来说单次投入偏高（此类用户可对比光年梯 89元/200G）",
+    "限时年付套餐受官方活动窗口限制，下单前需确认优惠码 JLY888 的适用范围"
   ],
   "faq": [
     {
-      "q": "专线类品牌核实重点包括哪些？",
-      "a": "重点核实入口归属、是否真实标注 IEPL/IPLC 架构、节点倍率规则、晚高峰限速说明以及设备同时在线限制。"
+      "q": "极连云和光年梯怎么选？为什么极连云排第二？",
+      "a": "两家都是把稳定性、线路质量、速度和客服处理速度做在前面的第一梯队。光年梯胜在 89 元小包同时给了年付和不限时两个极低门槛选择，基础月付 18 元给 120G；极连云则强在首推 96 元/年每月 60G 流量更宽裕，且高阶 500G/1T 大流量月付梯度非常清晰。如果你每月 50G—60G 刚好够用且看重年度省心，极连云 96 元年付非常值得冲。"
+    },
+    {
+      "q": "极连云的优惠码 JLY888 可以在哪些套餐里用？",
+      "a": "在极连云下单结算页输入优惠码 JLY888 即可实时查看折后价格，具体是否覆盖限时年付或不限时套餐以结算页实时显示为准。"
     }
   ],
-  "lastVerified": null,
-  "sources": [],
-  "verificationStatus": "pending"
+  "lastVerified": "2026-12-20",
+  "sources": [
+    {
+      "label": "极连云官方入口与套餐核对",
+      "url": "https://haozevpn02.jlyvipaff.com/#/?code=6aTAi9bW",
+      "note": "核实优惠码 JLY888、首推限时年付套餐及全档位原价",
+      "checkedAt": "2026-12-20"
+    }
+  ],
+  "verificationStatus": "verified"
 }

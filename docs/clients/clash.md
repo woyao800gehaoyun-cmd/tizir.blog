@@ -1,115 +1,281 @@
 ---
 title: "Clash 客户端完整教程与 Clash for Windows 停更迁移指南"
-description: "梳理 Clash 生态现状：明确说明 Clash for Windows、原版 Clash 与 ClashX 已停止维护的原因，提供迁移至 Clash Verge Rev、FlClash、Stash 与 Mihomo 的完整操作步骤。"
+description: "彻底讲透 Clash 生态现状：严正提醒 Clash for Windows、原版 Clash 与 ClashX 已停更且严禁新装，手把手带你无损卸载旧版并迁移至 Clash Verge Rev、FlClash、Stash 与 Mihomo。"
 datePublished: "2026-12-20"
 dateUpdated: "2026-12-20"
 category: "客户端中心"
 faq:
-  - q: "为什么现在不建议继续使用 Clash for Windows、原版 Clash 或 ClashX？"
-    a: "原版 Clash 内核、Clash for Windows 与 ClashX 均已在 2023 年底正式停止维护并归档。它们不再修复安全漏洞，无法解析 Hysteria2、TUIC、VLESS Reality 等主流新协议，且非官方渠道流传的安装包存在较高的被篡改风险。"
-  - q: "从 Clash for Windows 迁移到 Clash Verge Rev 需要重新购买订阅吗？"
-    a: "不需要。Clash Verge Rev 底层采用完全向下兼容原版 YAML 语法的 Mihomo（原 Clash.Meta）内核，你只需把原有的服务商订阅链接复制到 Clash Verge Rev 中导入，即可直接继承节点与分流策略。"
-  - q: "各平台分别应该用哪款软件替代停更的 Clash 客户端？"
-    a: "Windows、macOS 与 Linux 桌面端首选 Clash Verge Rev；Android 端首选 FlClash；iOS 与 macOS 苹果生态商业用户首选 Stash；Linux 命令行与软路由用户首选 Mihomo 核心配合 Web 面板。"
+  - q: "为什么必须马上卸载 Clash for Windows、原版 Clash 或 ClashX？"
+    a: "原版 Clash 内核、Clash for Windows 和 ClashX 均已停止维护并删库归档。它们不再修复远程代码执行等高危安全漏洞，也完全无法解析 Hysteria2、TUIC、VLESS Reality 等现代协议，继续使用轻则节点全空，重则误装第三方魔改木马包。"
+  - q: "从 Clash for Windows 换到 Clash Verge Rev，原来的机场订阅还能直接用吗？"
+    a: "完全可以，不用重新花钱买套餐。Clash Verge Rev 底层跑的是 Mihomo（原 Clash.Meta）内核，对传统 Clash YAML 语法向下兼容。你只需把旧软件里的订阅链接复制出来贴进新软件，就能直接继承节点和分流策略。"
+  - q: "旧版 CFW 里自己写过的 Parsers 分流规则，迁移后怎么保留？"
+    a: "Clash Verge Rev 弃用了旧版 Parsers 写法，改用更安全的全局扩展配置（Merge）和扩展脚本（Script）。把旧规则里的 prepend-rules 片段抽出来粘贴到新客户端的 Merge 覆写文件中，既能生效又不会被订阅更新冲掉。"
 ---
 
 # Clash 客户端完整教程与 Clash for Windows 停更迁移指南
 
-**核心结论（Answer-First）：** 原版 **Clash 内核**、**Clash for Windows（CFW）** 以及 **ClashX** 均已正式停止维护，**本站严禁且不推荐任何用户继续下载或安装上述停更旧版软件**。2026—2027 年，Clash 规则生态已由开源社区维护的 **Mihomo（原 Clash.Meta）** 全面接棒。你无需更换服务商订阅，只需将旧软件卸载并迁移至 **Clash Verge Rev**（桌面端）、**FlClash**（Android）或 **Stash**（iOS/macOS），即可在保留全部 YAML 分流习惯的同时，获得 Hysteria2、TUIC 与 VLESS Reality 等现代协议的完整支持。
+如果你的电脑里还留着 **Clash for Windows（俗称小猫咪或 CFW）**、**原版 Clash（Dreamacro 内核）**，或者 Mac 菜单栏里还挂着 **ClashX / ClashX Pro**，哪怕它今天勉强还能连通几个老节点，也请把“彻底卸载并完成迁移”排进今天的待办事项里。这几款曾经统治代理圈多年的经典软件，早在几年前就陆续宣布停止维护、清空代码仓库或归档封存，**本站严禁且绝不推荐任何用户再去搜索和下载旧版安装包**。
+
+放到 2026—2027 年的当下，Clash 并没有死，死的只是停更的旧壳子和老内核；真正庞大的 YAML 规则分流体系，已经由开源社区高频迭代的 **Mihomo（原 Clash.Meta）** 内核全面接管。你完全不需要把过去攒下来的分流习惯推倒重来，更不用重新花钱买一遍套餐。顺着本文把旧程序残留的后台服务、端口占用和系统代理彻底清干净，按设备换上 **Clash Verge Rev**（Windows / macOS / Linux）、**FlClash**（Android）或 **Stash**（iOS / macOS），既能保留原汁原味的策略组分流体验，又能把 Hysteria2、TUIC、VLESS Reality 这些新一代低延迟抗封锁协议全部跑起来。
 
 ---
 
-## 一、Clash 生态现状：停更名单与活跃继任者对照
+## 一、别被“中文复活版”钓鱼站坑惨：停更名单与真假渠道辨别
 
-许多用户在搜索“Clash 教程”时，仍会看到几年前留下的旧版截图和第三方网盘链接。为了避免踩坑或误装带毒二次打包软件，请先核对以下生态演进对照表：
+在搜索引擎里输入“Clash 下载”或者“Clash for Windows 官网”，排在最前面带广告标的页面，十个里有九个半是假官网。这些站点装潢得比正牌开源项目还精致，挂着“Clash for Windows 2026 最新汉化增强版”“小猫咪官方永久免费复活版”的醒目标题，诱导不懂行的新手直接点大按钮下载 `.exe` 或 `.dmg` 安装包。
 
-| 旧版软件（已停更） | 当前维护状态 | 停更带来的核心风险 | 2026—2027 官方推荐继任者 |
+做过逆向分析的安全研究员早就扒过这类“复活版”的底裤。原作者删库以后，根本不存在任何所谓官方团队续更的 CFW 或 ClashX。钓鱼团伙干的事非常粗暴：找一个当年流出来的老版本安装包，在里面塞进后门加载器或者篡改后的 Electron 脚本，重新打个包签名上架。用户装完之后，表面上软件确实能打开、也能导订阅，但后台早已悄悄干了三件致命的事：一是把你花钱买的机场订阅链接明文回传给攻击者，不出几天你的流量就被陌生 IP 刷干；二是顺手扫走 Chrome、Edge 浏览器里保存的登录态 Cookie 和密码库；三是紧盯剪贴板，一旦检测到加密货币钱包地址就直接替换成黑客地址，哪怕你平时只用来查资料、写代码，电脑也等于成了别人的肉鸡。
+
+还有一种更隐蔽的套路是“GitHub 仿冒仓库”。骗子会注册一个和知名开源项目只差一个字母的账号，把 README 文档原样照搬过来，再刷几百个假 Star 充门面，但在 Releases 里放的却是加了木马的二进制文件。防这类陷阱其实不用懂代码，记住两条死规矩就行：认准开源社区公认的活跃继任仓库名称，不点任何搜索引擎竞价广告链接；下载任何桌面端安装包后，顺手核对一下 Releases 页面公布的 SHA256 校验值，尤其是 Windows 用户，碰到杀毒软件报高危木马且来源不是 GitHub 官方发布页的文件，立刻删掉别犹豫。
+
+为了让你一眼看清哪些软件该进回收站、哪些软件才是 2026—2027 年的正统接班人，直接对照下面这张停更与继任对照表来挑：
+
+| 旧版软件（已停更） | 当前维护状态 | 继续使用或新装的实际风险 | 2026—2027 活跃继任者 |
 | :--- | :--- | :--- | :--- |
-| **Clash for Windows (CFW)** | **已停止维护（已删库）** | 无法解析 VLESS / Hysteria2；旧版 Electron 与本地接口存在历史安全隐患 | **Clash Verge Rev**（Windows / macOS / Linux）→ [教程](/clients/clash-verge-rev) |
-| **原版 Clash 内核 (Dreamacro)** | **已停止维护（已归档）** | 协议停留在旧版 SS/VMess/Trojan；缺少新式 DNS 与 Sniffer 嗅探能力 | **Mihomo（Clash.Meta）** → [Linux 部署教程](/clients/linux/mihomo) |
-| **ClashX / ClashX Pro** | **已停止维护** | 长期未适配新版 macOS 系统网络扩展与 Apple Silicon 底层优化 | **Clash Verge Rev Mac** 或 **Stash** → [Mac 选型对比](/clients/macos/client-choice) |
-| **Clash for Android (CFA)** | **原仓库已归档** | 不再跟进 Android 14/15/16 后台权限变更与新协议内核 | **FlClash**（Mihomo 架构）→ [FlClash 教程](/clients/android/flclash) |
+| **Clash for Windows (CFW)** | **已停止维护（已删库）** | 无法解析 VLESS / Hysteria2；老旧 Electron 与本地 API 存在未修补高危漏洞；第三方下载站木马泛滥 | **Clash Verge Rev**（Windows / macOS / Linux）→ [详细教程](/clients/clash-verge-rev) |
+| **原版 Clash 内核 (Dreamacro)** | **已停止维护（已归档）** | 协议锁死在旧版 SS / VMess / Trojan；缺乏现代域名嗅探与完整抗封锁特性 | **Mihomo（Clash.Meta）** → [Linux 部署教程](/clients/linux/mihomo) |
+| **ClashX / ClashX Pro** | **已停止维护** | 早已停止适配新版 macOS 网络扩展机制与 Apple Silicon 底层特性，常出现休眠断网 | **Clash Verge Rev Mac** 或 **Stash** → [Mac 选型对比](/clients/macos/client-choice) |
+| **Clash for Android (CFA)** | **原仓库已归档** | 不跟进安卓高版本后台限制与新协议，锁屏断流频发，订阅解析容易报错 | **FlClash**（Mihomo 架构）→ [FlClash 教程](/clients/android/flclash) |
+| **早期原版 Clash Verge** | **原分支已停止更新** | 界面与内核版本停滞，社区主力已全部转移至 Rev 分支持续迭代 | **Clash Verge Rev** → [Windows 入门指南](/clients/windows/beginner-guide) |
+
+如果你身边还有朋友在微信群里传“小猫咪 0.20.39 汉化绿色版压缩包”，直接把这张表甩过去劝他删掉。旧软件不仅安全底子烂了，协议能力也已经彻底跟不上现在的主流线路。
 
 ---
 
-## 二、为什么必须完成迁移？（三大技术原因）
+## 二、为什么老版 Clash 突然集体报错？底层四大技术断层拆解
 
-1. **现代协议兼容性断层**：如今大多数主流服务商（可在 [梯子品牌档案库](/brands/) 查看协议支持矩阵）已默认下发包含 [VLESS](/protocols/vless-vs-vmess)、[Hysteria2](/protocols/hysteria2) 与 [TUIC](/protocols/tuic) 的混合订阅。原版 Clash 内核遇到这些字段时会直接跳过节点或报 `YAML parse error`，导致节点列表为空。
-2. **内核性能与内存控制**：Clash Verge Rev 采用 Rust + Tauri 框架驱动 Mihomo 内核，相比当年基于 Electron 的 Clash for Windows，常驻内存占用大幅下降，唤醒休眠设备后的断流重连速度也更稳定。
-3. **规则覆写（Merge / Script）更安全**：新版客户端将全局覆写脚本与订阅配置隔离管理，降低了远程配置注入恶意本地命令的风险，同时原生提供 Geodata（GeoIP / GeoSite）自动更新机制。
+很多老用户一直拖着不换，心里想的是“反正我电脑上老版 CFW 还能用，能凑合一天是一天”。结果某天早上点了一下刷新订阅，节点列表瞬间清空，或者屏幕右下角弹出一串红色的 `YAML parse error`、`unsupported proxy type`，第一反应还以为是自己买的机场跑路了。把旧订阅贴进新客户端一试，几十条节点瞬间满血复活。背后真正作祟的，是老版内核与当代网络环境之间无法弥合的四大技术断层。
 
----
+### 1. 协议代差：新式传输层协议直接把老内核干懵
+前几年机场清一色跑 Shadowsocks、VMess 和早期 Trojan，原版 Clash 应付起来确实游刃有余。但最近两年，跨境骨干网对传统明文特征和老旧 TLS 握手的识别越来越狠，主流服务商已经大面积把节点升级到了 [VLESS Reality](/protocols/vless-vs-vmess)、[Hysteria2](/protocols/hysteria2) 以及 [TUIC](/protocols/tuic)。这几个协议在配置文件里会带上 `reality-opts`、`flow: xtls-rprx-vision`、`up`、`down`、`obfs` 等全新字段。
 
-## 三、从 Clash for Windows 无缝迁移到 Clash Verge Rev（五步实操）
+原版 Clash 内核在归档前压根没写过这些协议的解析代码。当服务商下发的新版 YAML 里哪怕只混进去一条 Hysteria2 节点，老版内核要么直接把这条节点丢弃导致列表残缺，要么因为遇到无法识别的字段而触发整个配置文件解析中断，整份订阅直接作废。哪怕你手动去删掉新协议节点，下一次订阅自动更新又会把它们拉回来，陷入无休止的报错循环。
 
-如果你电脑上目前还保留着旧版 Clash for Windows 或 ClashX，请严格按以下顺序完成迁移，确保不会遗漏原有订阅链接或造成端口冲突。
+### 2. 框架老化：旧版 Electron 吃内存、卡顿且漏洞无人修补
+Clash for Windows 当年用 Electron 套壳开发，放到今天来看有两个绕不开的硬伤。一个是资源占用极其夸张，软件刚启动还没跑多少流量，后台几个渲染进程就能稳稳吃掉三四百兆内存，笔记本合盖休眠再唤醒时，经常出现界面假死、托盘图标点不动或者代理通道彻底卡死，非得打开任务管理器强杀进程重开。
 
-### 第 1 步：导出并备份现有订阅链接
-打开旧版客户端的 **Profiles（配置）** 页面，右键点击正在使用的配置文件，查看其 **URL（订阅地址）** 并复制到记事本中暂存。如果原配置文件包含你手动写过的自定义分流规则（Parsers），一并把规则片段保存下来。
+更要命的是安全隐患。Electron 底层绑着老旧版本的 Chromium 引擎，过去两年里爆出过多次高危漏洞，而 CFW 自身早年也曾出现过本地控制端口或恶意配置触发远程代码执行的风险。软件停更意味着这些漏洞永远不会有补丁。相比之下，现在的 Clash Verge Rev 改用 Rust 加 Tauri 框架重写，界面直接调用操作系统原生 WebView，常驻内存压到几十兆，休眠唤醒后的网络重连速度也比老版快得多。
 
-### 第 2 步：关闭系统代理与 TUN，彻底退出并卸载旧版
-1. 在旧版客户端中，先手动关闭 **System Proxy（系统代理）** 和 **TUN Mode（虚拟网卡模式）**。
-2. 若曾安装过旧版 Service Mode（服务模式），请在其设置中点击 Uninstall 卸载旧服务，防止残留后台进程长期占用 `7890` 端口。
-3. 退出软件，通过系统“应用和功能”（Windows）或拖入废纸篓（macOS）彻底移除旧版程序。
+### 3. DNS 防泄露与域名嗅探全面落后
+以前大家用浏览器上网，DNS 查询走的是系统默认的明文 53 端口，代理内核很容易拦住并判断域名该走直连还是走节点。但现在 Chrome、Edge、Firefox 甚至操作系统本身都默认开启了加密 DNS（DoH / DoT），加上越来越多海外服务开始依赖 QUIC（UDP 443）传输。
 
-### 第 3 步：安装 Clash Verge Rev 活跃版本
-前往 Clash Verge Rev 官方 GitHub Releases 页面，根据操作系统下载对应安装包（Windows 64 位一般选择 `x64-setup.exe`，macOS Apple Silicon 选择 `aarch64.dmg`，Intel Mac 选择 `x64.dmg`）。具体安装与安全放行步骤可参阅 [Clash Verge Rev 完整教程](/clients/clash-verge-rev)。
+老版 Clash 内核缺少完善的深度域名嗅探（Sniffer）能力，面对客户端自己发出的加密 DNS 或纯 IP 连接，经常抓不到真实目标域名，导致本该走代理的域名被当成普通 IP 放出去直连，不仅打不开网页，还会把你的真实访问意图暴露给本地运营商。Mihomo 内核针对这套场景重构了嗅探引擎和 `fake-ip` 过滤机制，配合 `respect-rules` 和加密上游 DNS，能把分流漏网率和 DNS 泄露风险压到极低水平。
 
-### 第 4 步：导入订阅并验证 Mihomo 内核
-1. 启动 Clash Verge Rev，在左侧菜单进入 **订阅（Profiles）**。
-2. 粘贴第 1 步备份的订阅 URL，点击 **导入（Import）**。
-3. 导入成功后点击该订阅卡片使其变为选中激活状态，随后前往 **设置（Settings）→ Clash 内核**，确认当前处于 `Mihomo`（或其 Alpha/Release 活跃版）。
-
-### 第 5 步：重建系统代理、自动更新与分流校验
-1. 在 **代理（Proxies）** 页面顶部选择 **规则（Rule）** 模式，点击测速按钮确认各地区节点均返回有效延迟。
-2. 回到 **设置（Settings）** 打开 **系统代理（System Proxy）**；如需让命令行终端、游戏或非代理软件走代理，再按需安装服务模式并开启 **虚拟网卡模式（TUN）**。
-3. 右键订阅卡片进入编辑，将自动更新间隔设为 `1440` 分钟（24 小时），避免节点 IP 变更后手动刷新。
+### 4. 规则库演进脱节，大体积 GeoSite 拖慢启动
+老版 Clash 依赖传统的 `Country.mmdb` 以及动辄几十兆的完整版 GeoIP、GeoSite 数据库。每次启动软件都要把庞大的全量规则读进内存，不仅拉长冷启动时间，遇到规则更新滞后时还会把国内新上线的 CDN 误判成海外流量，白白绕远路烧掉宝贵的套餐流量。Mihomo 已经全面转向轻量化、按需拉取的二进制规则集（`rule-providers` 配合 `.mrs` 格式），匹配速度更快，内存占用成倍下降，这是老版 Clash 永远不可能享受到的底层红利。
 
 ---
 
-## 四、Clash 规则模式核心概念速查
+## 三、Windows 端无损迁移实操：从 Clash for Windows 彻底换到 Clash Verge Rev
 
-迁移完成后，理解 Clash / Mihomo 的三种代理模式与常见策略组能帮你避免 90% 的分流误操作：
+迁移最容易翻车的环节，根本不是装新软件，而是**旧版 CFW 没卸干净，在系统底层留下了一地鸡毛**。最常见的惨案就是：用户直接控制面板卸载了 CFW，结果旧软件注册的 Windows 系统服务还在后台偷偷跑着，死死占着 `7890` 端口；或者注册表里的系统代理地址没清掉，装完 Clash Verge Rev 一启动，两边互相打架导致整台电脑彻底断网。照着下面七步按顺序清理，保证一次过关。
 
-- **Rule（规则模式，日常必选）**：按订阅内置的域名、IP 与 GeoSite 规则自动分流——国内流量走 `DIRECT`，海外流量走指定节点，广告域名走 `REJECT`。
-- **Global（全局模式，仅排错使用）**：所有流量强制走 `GLOBAL` 策略组下的单一节点，容易拖慢国内网站速度并造成额外流量消耗。
-- **Direct（直连模式）**：客户端不转发任何代理流量，等效于暂停代理。
+### 第 1 步：把老配置里的救命稻草提前抄出来
+千万别一上来就急着点卸载。先打开你电脑上还能运行的 Clash for Windows，点左侧的 **Profiles（配置）**，找到你平时一直在用的那张机场配置卡片。右键点击卡片，选择编辑或者查看链接，把那串以 `https://` 开头的订阅地址完整复制出来，贴到桌面新建的记事本里。顺手看一眼你手里有没有买过两三家备用机场，把它们的订阅链接也一起备份。
 
-关于不同节点流量扣费系数（如 1x、2x 倍率）如何影响策略组选择，建议阅读 [流量倍率详解](/guides/traffic-multiplier)。
+紧接着点进 **Settings → Profiles → Parsers**，检查一下以前有没有跟着网上的教程写过自定义规则（比如强制让某些 AI 域名走美国节点、让公司内网走直连，或者改过 DNS 服务器）。如果里面有你辛辛苦苦调好的规则片段，全部全选复制进记事本里保存好。哪怕你现在没打算马上用，留个底也能省得以后重写。
+
+### 第 2 步：先关开关、再卸服务，绝不带电强拆
+这一步是防止断网的核心中的核心，顺序一定不能反：
+1. 切回 CFW 的 **General（常规）** 页面，把 **System Proxy（系统代理）** 的开关关掉。
+2. 如果你以前开过 **TUN Mode（虚拟网卡模式）**，同样把开关拨回关闭状态。
+3. 盯着 **Service Mode（服务模式）** 这一行。只要右边那个地球图标是绿色的，说明系统里装着 CFW 的特权后台服务。点开右侧的 **Manage（管理）**，毫不犹豫地点击 **Uninstall（卸载）**，等界面提示卸载完成并且软件自动重启。
+4. 在桌面右下角系统托盘找到小猫咪图标，右键点击 **Quit（退出）**。接着按下 `Ctrl + Shift + Esc` 打开任务管理器，在“详细信息”里确认没有残留的 `Clash for Windows.exe`、`clash-win64.exe` 或 `clash-core-service.exe` 进程。如果还有，右键强制结束任务。
+
+### 第 3 步：彻底卸载主程序并清理残留目录
+打开 Windows 的“设置 → 应用 → 已安装的应用”，找到 Clash for Windows 执行卸载。如果你当年下的是绿色免安装压缩包，直接把整个解压文件夹删掉。
+
+卸载完主程序还不算彻底干净。按下 `Win + R` 键，输入 `%USERPROFILE%\.config` 回车，看看里面有没有一个叫 `clash` 的文件夹；再按一次 `Win + R` 输入 `%APPDATA%` 回车，找找有没有 `clash_win` 目录。确认第一步的订阅链接已经备份妥当后，把这两个旧目录打包删掉。清理完后，顺手打开 Windows 的“设置 → 网络和 Internet → 代理”，盯着“手动设置代理”那一栏，确认它的开关是**关闭**状态，地址栏里没有残留 `127.0.0.1:7890`。如果发现还开着，立刻手动关掉，否则接下来连浏览器都打不开网页。
+
+### 第 4 步：从官方渠道获取并安装 Clash Verge Rev
+打开浏览器前往 Clash Verge Rev 在 GitHub 上的官方 Releases 页面（`clash-verge-rev/clash-verge-rev`）。绝大多数普通 Intel 或 AMD 处理器的 Windows 10 / 11 电脑，直接选文件名带 `x64-setup.exe` 的安装包；如果你用的是高通骁龙芯片的 ARM 笔记本，才选 `arm64-setup.exe`。
+
+下载完成后，右键安装包选择“以管理员身份运行”。遇到 Windows SmartScreen 蓝色弹窗提示“Windows 已保护你的电脑”，点一下“更多信息”，再点“仍要运行”。安装目录保持默认的纯英文路径，千万别自作主张建一个叫“科学上网工具”的中文文件夹，底层内核和部分脚本碰到中文路径非常容易抽风。装完后如果在桌面看到安全软件误报拦截，直接把安装目录加进杀软白名单。更细致的界面参数和进阶选项，可以配合 [Clash Verge Rev 保姆级教程](/clients/clash-verge-rev) 一起看。
+
+### 第 5 步：导入订阅、点亮卡片并核对 Mihomo 内核
+启动 Clash Verge Rev，点左侧菜单的 **订阅（Profiles）**，把刚才存在记事本里的订阅链接粘进顶部输入框，点击 **导入（Import）**。几秒钟后下方就会弹出一张带着剩余流量和到期时间的配置卡片。
+
+这里藏着一个新手和老手都容易顺手漏掉的细节：**导入成功不等于已经启用，你必须用鼠标左键点一下这张新卡片，直到卡片边框高亮变色，内核才会真正加载这份配置**。接着进左侧的 **设置（Settings）→ Clash 内核**，确认当前选中的是 `Mihomo`（部分老版本界面会标注为 `Clash Meta`）。如果你之前买的机场后台把“旧版 Clash 订阅”和“Clash Meta / Mihomo 订阅”分开了，趁着这次迁移，干脆登录机场官网把 Mihomo 专用链接重新复制一遍导进来，这样隐藏的新协议节点才能全部放出来。
+
+### 第 6 步：设置自动更新与系统代理测试
+右键点亮的那张配置卡片，选择 **编辑信息（Edit Info）**，把自动更新间隔改成 `1440` 分钟（也就是每天自动同步一次节点，防止机场换了中转入口后你手里还是死 IP）。
+
+然后切到 **代理（Proxies）** 页面，把顶部模式定在 **规则（Rule）** 上。展开主策略组，点一下右侧的小闪电图标跑一轮延迟测速，挑一条延迟在几十毫秒、倍率清晰的节点点选上。最后回到 **设置** 页面打开 **系统代理（System Proxy）**，打开浏览器无痕窗口同时试一下国内网站和海外网站，两边都能秒开且国内不绕路，说明基础迁移已经稳稳落地。如果平时还要让终端命令行、Git、Docker 或者联机游戏走代理，记得去装好 Service Mode 再开 TUN 模式，具体步骤在 [Clash Verge Rev 教程](/clients/clash-verge-rev) 里有完整拆解。
+
+### 第 7 步：检查终端环境变量与旧代理插件冲突
+很多程序员迁移完软件，发现浏览器能上网，但命令行 `git pull` 或 `curl` 却报 `Connection refused 127.0.0.1:7890`。原因非常简单：Clash for Windows 默认监听 `7890` 端口，而 Clash Verge Rev 默认混合端口是 `7897`。你在系统环境变量、`.gitconfig`、`.npmrc` 或者浏览器 SwitchyOmega 插件里以前写死了 `7890`，换了新软件后端口对不上了。解决方式二选一：要么把这些外部配置里的端口号统一改成 `7897`，要么直接在 Clash Verge Rev 的端口设置里把混合端口改回你习惯的 `7890`，改完立刻就能全线打通。
 
 ---
 
-## 五、迁移常见报错与排查清单
+## 四、macOS、Android 与 Linux 端旧版 Clash 迁移全路径
 
-| 报错信息或异常现象 | 根本原因 | 解决方案 |
+虽然 Windows 上受影响的用户最多，但苹果电脑、安卓手机和 Linux 桌面玩家手里同样躺着不少停更的老软件。各平台的底层清理方式差别很大，拆开来看最省事。
+
+### 1. macOS：告别 ClashX / ClashX Pro，清理残留特权组件
+Mac 用户以前几乎人手一个 ClashX 或 ClashX Pro，但这两款软件早就停止维护，在较新的 macOS 系统上经常出现合盖休眠后无法自动恢复网络、甚至触发系统网络扩展卡死的问题。迁移前同样先抄好订阅链接，然后在菜单栏点开 ClashX，关掉“设置为系统代理”和“增强模式”，彻底退出应用。
+
+不要只把 ClashX 拖进废纸篓就完事。如果以前用过 ClashX Pro 的增强模式，系统底层还会留着特权辅助工具（Helper）和开机启动项。打开 Mac 的 **终端（Terminal）**，执行下面几条命令把旧配置和残留服务清干净：
+
+```bash
+rm -rf ~/.config/clash
+rm -rf ~/Library/Application\ Support/com.west2online.ClashX*
+rm -rf ~/Library/Preferences/com.west2online.ClashX*
+sudo rm -f /Library/LaunchDaemons/com.west2online.ClashX*.plist
+sudo rm -f /Library/PrivilegedHelperTools/com.west2online.ClashX*
+```
+
+清完之后，Mac 端有两条非常清晰的正统继任路线：
+- **追求免费开源与跨平台统一**：直接装 **Clash Verge Rev Mac 版**。注意分清芯片，M1/M2/M3/M4 芯片选 `aarch64.dmg`，老款 Intel 芯片选 `x64.dmg`。首次打开碰到 macOS 门禁报“应用已损坏”，终端跑一行 `sudo xattr -r -d com.apple.quarantine "/Applications/Clash Verge.app"` 即可放行。详细操作见 [Clash Verge Rev Mac 专项指南](/clients/macos/clash-verge-rev-mac)。
+- **苹果全家桶重度用户（iPhone + iPad + Mac）**：直接上原生 Swift 开发的 **Stash**。它的界面和 macOS 契合度极高，耗电更低，最大杀手锏是通过 iCloud 把一套订阅和覆写规则自动同步到你名下所有苹果设备上，不用每台设备重复折腾。详细对比和选型思路可以参考 [Mac 客户端选型对比](/clients/macos/client-choice) 与 [Stash 全家桶实战指南](/clients/stash)。
+
+### 2. Android：放弃归档的 Clash for Android，转向 FlClash
+原版 Clash for Android（CFA）仓库早已归档停止维护。在安卓 14、安卓 15 以及国产定制系统（澎湃 OS、HarmonyOS、ColorOS、OriginOS）越来越严苛的后台管控下，老版 CFA 不仅解析不了 Hysteria2 和 VLESS Reality，还经常出现锁屏五分钟就被系统强杀、切 Wi-Fi 到 5G 后彻底断流的毛病。
+
+如果你在电脑上习惯了 Clash 的多策略组和 YAML 分流，安卓端目前最顺手的继任者是同样基于 Mihomo 内核、开源免费且持续高频更新的 **FlClash**。卸载旧版 CFA 之前，进配置页把订阅链接复制出来，装好 FlClash 后直接粘贴导入即可，不用任何格式转换。装完记得在手机的电池管理里把 FlClash 设为“无限制”并允许后台自启，具体保活和配置细节见 [FlClash 安卓教程](/clients/android/flclash)。当然，如果你在手机上更看重极致省电、不需要复杂的 YAML 策略组，也可以直接换用基于 Xray-core 的 [v2rayNG](/clients/v2rayng)，两者的取舍可以看 [v2rayNG vs FlClash 横向对比](/comparison/v2rayng-vs-flclash)。
+
+### 3. Linux：从原版 Clash 二进制平滑过渡到 Mihomo
+Linux 桌面玩家和软路由折腾党以前习惯直接拉取 Dreamacro 原版 Clash 二进制配合 systemd 跑服务。迁移到 Mihomo 非常简单，因为 Mihomo 在命令行参数（`-d` 指定配置目录、`-f` 指定配置文件）和 External Controller API 端口上保持了高度兼容。你只需要先停止旧的 `clash.service`，把原版二进制文件替换成 MetaCubeX 官方发布的对应架构 `mihomo-linux-amd64` 或 `arm64` 可执行文件，再把配置文件里的 `external-ui` 指向新版 Metacubexd 或 Zashboard 面板，重启服务就能原地升级协议栈。完整命令行部署、透明代理与 systemd 守护模板，直接查阅 [Linux Mihomo 部署教程](/clients/linux/mihomo) 和 [Ubuntu 桌面端完整教程](/clients/linux/ubuntu-guide)。
+
+---
+
+## 五、吃透 Clash / Mihomo 规则分流：别再开着全局烧光流量
+
+迁移完客户端，很多人觉得万事大吉，结果用了半个月收到机场提醒说 100G 流量见底了。一查连接日志，好家伙，微信传的大文件、百度网盘下载、B 站 4K 视频全走香港专线绕了一大圈。真正用透 Clash / Mihomo 生态，根本不需要你背代码，把下面四个核心概念理顺，就能省下大半流量并且网速翻倍。
+
+### 1. Rule、Global、Direct 三种模式到底怎么切换
+在客户端的代理页面顶部，永远挂着三个模式按钮：
+- **Rule（规则模式）**：这是你一年 365 天里 99% 时间都应该锁死的模式。它像一个手脚麻利的交通协管员，根据配置文件里的规则表逐条匹配——国内银行、政务网站、淘宝、微信、抖音全部放行走 `DIRECT` 直连，既不花机场流量，延迟还是本地毫秒级；只有命中海外域名、流媒体、AI 服务或未命中直连表的境外 IP 时，才交给代理节点转发。
+- **Global（全局模式）**：把你电脑里所有发出去的流量，不管国内国外，统统塞进你选的那一条代理节点里。千万别把它当成日常模式挂着，除了狂烧流量，还会导致国内 App 触发异地登录风控、网银打不开、打国内游戏延迟飙到几百毫秒。它唯一的正确用法是**临时排错**：当你怀疑某个冷门海外小站打不开是因为没被写进规则表时，切到 Global 刷一下网页，如果瞬间打开了，说明就是规则漏了，记下域名写进自定义规则，然后立刻切回 Rule。
+- **Direct（直连模式）**：所有流量全部不走节点直接联网，相当于一键暂停代理，但客户端界面和本地端口依然保持在线。打国内竞技网游或者公司内网临时需要纯净本地网络环境时，点一下 Direct 比关掉整个软件更顺手。
+
+### 2. 策略组的四种核心类型别选糊涂
+点开订阅里的代理页面，除了主策略组，服务商通常还会帮你分出“自动选择”“故障转移”“流媒体”“AI 专用”等一堆分组。理解它们背后的工作机制，能帮你少踩很多坑：
+- **手动选择（select）**：你点哪条节点，流量就老老实实走哪条。写代码、登录 PayPal、使用 ChatGPT 或 Claude 这类对出口 IP 变动极其敏感的业务，强烈建议手动定死一条高质量节点，防止 IP 飘来飘去触发账号风控。
+- **自动测速（url-test）**：客户端每隔几分钟自动测一遍组内所有节点的延迟，谁最快就自动切到谁。刷网页、看 YouTube 很省心，但缺点是晚高峰节点延迟波动时可能会频繁切换出口 IP，导致网页登录态掉线或者 AI 聊天报错。
+- **故障转移（fallback）**：按列表顺序死守第一条节点，只有第一条彻底连不上了才顺延切到第二条。相比 `url-test`，它兼顾了稳定性和容灾能力，非常适合当作日常主分组的兜底策略。
+- **负载均衡（load-balance）**：把并发请求分散到多条节点同时跑。除非你非常清楚自己在干什么（比如多线程爬虫或纯下载），否则日常上网绝对别选它，因为同一个网站的图片和接口从不同国家 IP 发出去，分分钟把账号送上封禁名单。
+
+### 3. 看懂 `no-resolve` 与规则匹配顺序，杜绝隐蔽 DNS 泄露
+Clash / Mihomo 的规则匹配是**严格自上而下**的，命中第一条就会立刻停止向下查找。通常配置文件的排列逻辑是：自定义高优先级规则在最顶上，接着是广告拦截（`REJECT`），然后是 AI 与流媒体细分域名，再往下是国内域名直连，紧接着是国内 IP 段直连（`GEOIP,CN,DIRECT`），最底下一行永远是兜底规则 `MATCH,节点选择`。
+
+细心的玩家会发现，很多 IP 类规则后面跟着一个 `,no-resolve` 参数（例如 `IP-CIDR,192.168.0.0/16,DIRECT,no-resolve`）。这个小尾巴非常关键：如果访问的是一个域名，客户端顺着规则往下扫，碰到不带 `no-resolve` 的 IP 规则时，会被迫在本地先把这个域名解析成 IP 再去比对，这一步本地解析在面对敏感海外域名时极易触发运营商 DNS 污染和泄露。加上 `no-resolve` 之后，遇到域名请求就直接跳过这条 IP 规则，留到后面的规则或者交给远程节点去解析，彻底堵住泄露口子。
+
+### 4. 盯紧节点倍率与落地 IP 属性，别当冤大头
+在节点列表里选节点时，养成看一眼节点名称后缀的好习惯。很多服务商会在节点名字后面标注 `0.5x`、`1x`、`2x` 甚至 `3x`。这代表的是流量计费倍率：连上 `1x` 节点下载 1GB 文件，后台扣 1GB 流量；连上 `2x` 高成本专线节点下载 1GB 文件，后台直接扣 2GB 流量。日常看高清视频、拉取大体积镜像前，务必确认自己没挂在高倍率节点上，详细的计费逻辑和避坑法可以补习 [流量倍率详解](/guides/traffic-multiplier)。
+
+另外，如果你重度使用 ChatGPT、Claude、Netflix、Disney+ 或 TikTok，延迟低不代表一定好用，还得看落地机是普通数据中心 IP 还是原生 IP / 住宅 IP。普通机房 IP 哪怕延迟只有 30ms，照样可能被 AI 官网弹拒绝访问，怎么挑对应地区的节点，建议提前读一下 [原生 IP 与住宅 IP 区别](/routes/ip-types)。
+
+---
+
+## 六、告别旧版 Parsers：把自定义规则无损迁进 Mihomo Merge 覆写
+
+很多老派 CFW 玩家最舍不得旧软件的，就是以前在 `Parsers` 里辛辛苦苦维护的几十条自定义分流规则——比如把公司内网域名设为直连、把某个小众开发文档网站强制走日本节点、或者给 GitHub 强制指定高速专线。
+
+在 Clash Verge Rev 里，千万不要直接去点开机场订阅卡片的“编辑文件”来硬改 YAML。因为只要你开了定时更新，明天凌晨软件从机场拉取一遍最新节点，你今天辛辛苦苦写进去的自定义规则就会被远程文件冲得一干二净。
+
+正确且一劳永逸的做法，是使用 Clash Verge Rev 内置的 **全局扩展配置（Merge）**。它在每次加载订阅时，会自动把你写的 YAML 片段无损合并到机场原配置里，既完全独立于远程订阅，又支持实时热生效。
+
+### 1. 把旧版 Parsers 拆解成标准的 Merge 片段
+打开 Clash Verge Rev 的 **订阅（Profiles）** 页面，往下拉找到底部的 **全局扩展配置（Merge）**，右键点击“编辑文件”。把以前在 CFW Parsers 里写过的 `prepend-rules` 核心规则抽出来，按下面这种清爽的结构填进去并保存：
+
+```yaml
+prepend-rules:
+  # 强制指定 AI 与核心工作域名走指定策略组（注意策略组名要和你订阅里的一致）
+  - DOMAIN-SUFFIX,openai.com,节点选择
+  - DOMAIN-SUFFIX,chatgpt.com,节点选择
+  - DOMAIN-SUFFIX,anthropic.com,节点选择
+  - DOMAIN-SUFFIX,claude.ai,节点选择
+  # 公司内网、本地 NAS 与私有域名强制直连，避免绕路断连
+  - DOMAIN-SUFFIX,corp.local,DIRECT
+  - DOMAIN-SUFFIX,lan,DIRECT
+  - IP-CIDR,192.168.0.0/16,DIRECT,no-resolve
+  - IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
+
+dns:
+  fake-ip-filter:
+    - "+.lan"
+    - "+.local"
+    - "+.corp.local"
+    - "time.*.com"
+    - "ntp.*.com"
+    - "+.stun.*.*"
+```
+
+保存后，去 **订阅** 页面重新点一下当前激活的卡片让内核重载配置。这里有两个实操细节特别容易踩坑：一是 `prepend-rules` 后面写的策略组名字（比如上面的 `节点选择`），必须和你机场订阅里实际存在的策略组名称一字不差，如果机场把主分组叫 `Proxy` 或 `🚀 节点选择`，就得照着原样写，连 Emoji 表情和空格都不能少；二是 YAML 语法对缩进极其敏感，只能用英文半角空格缩进（通常 2 个空格），绝对不能按 Tab 键，否则重载时会直接报语法错。
+
+### 2. 当你需要更复杂的动态修改时，再上扩展脚本（Script）
+如果你手里同时挂着三四家不同机场的订阅，每家机场的策略组起名五花八门，写死 `节点选择` 会在切换机场时报错。这时候就可以用旁边的 **全局扩展脚本（Script）**，用几行 JavaScript 动态读取 `config["proxy-groups"][0].name` 拿到当前订阅的第一个主分组名称，自动把你的自定义规则插到最前面。对于绝大多数只用一两家主力机场的用户来说，Merge 覆写已经足够稳当、排查起来也最直观，没必要一开始就写复杂脚本给自己增加维护负担。
+
+---
+
+## 七、2026—2027 原生适配 Clash / Mihomo 生态的六家实测品牌
+
+客户端升级到 Clash Verge Rev、FlClash 或 Stash 之后，决定你上网体感的另一半权重，就在服务商下发的 Mihomo 订阅质量上。好的订阅不仅节点链路扎实、晚高峰不炸，而且 YAML 分组干净利落、把 VLESS Reality 和 Hysteria2 这些新协议配得明明白白，导进去几乎不用自己二次手调。结合长期实测的稳定性、Mihomo 兼容度与客服响应表现，下面这六家真实核实品牌按综合排名供你按需对号入座（更多多维度横评可见 [全站品牌档案库](/brands/) 与 [2026—2027 梯子综合排行榜](/ranking/)）：
+
+### 第 1 名：光年梯 —— 晚高峰稳健度、线路扎实度与客服处理综合第一
+如果你把 Clash Verge Rev 或 Stash 当成每天干活、写代码、刷海外资料的生产力工具，最怕的就是晚高峰九点钟节点集体飘红或者出了问题工单半天没人理，[**光年梯**](https://gnt001.gntvipaff.cc/#/?code=3Nq3FpHu)（优惠码 `GNT80`）是目前闭眼选最省心的第一梯队。它的 Mihomo 专用订阅分组做得很清爽，导入 Clash Verge Rev、FlClash 和 Stash 都能直接识别，晚高峰看 4K 视频和跑开发依赖几乎感觉不到抖动，客服工单响应速度在几家里也是最快的。套餐档位覆盖非常全：常规月付折前为 18 元/120G、34 元/220G、68 元/450G，以及重度用户专用的至尊版 130 元/月；如果你是长期轻中度桌面办公或者想买一份放着当防失联底牌，它家主推的 **89 元/年（每月 50G）限时年付小包**和 **89 元 200G 不限时（用完为止）** 性价比极高，叠上优惠码几乎没有试错成本。
+
+### 第 2 名：极连云 —— 高速稳定、全档位通吃的大流量主力
+同样稳居第一梯队的 [**极连云**](https://haozevpn02.jlyvipaff.com/#/?code=6aTAi9bW)（优惠码 `JLY888`），核心口碑就是线路扎实、晚高峰跑得快、客服处理问题干脆利落。它在后台直接提供适配 Mihomo 内核的标准化订阅链接，开启自动更新后节点维护很及时。套餐设计把长周期和大流量照顾得很到位：首推 **96 元/年（每月 60G）限时年付**，折算下来每月几块钱就能稳跑全年；月付档位从 18 元/100G、32 元/200G、60 元/500G 一直铺到 122 元/1T，家里挂着 Clash Verge Rev 开 TUN 跑下载或者团队协作完全够用；如果不想被月重置周期绑死，还有 **399 元/600G 不限时** 套餐可以当长期大水池备着。
+
+### 第 3 名：快狸 —— 低门槛月付起步、命名清晰的多档位选择
+如果你刚完成旧版 Clash 迁移，想先花十几块钱找一家顺手的月付订阅实测一下新客户端的表现，[**快狸**](https://aolaiyun01.kuailiaff.com/#/?code=AFR8PsiY)（优惠码 `kl888`）的入场门槛非常友好。它的套餐梯度切分得很细，从入门的 **15 元/50G** 起步，往上依次是小狸 22 元/100G、灵狸 35 元/250G、夜狸 95 元/500G 以及面向大流量玩家的天狸 180 元/1T。订阅格式对 Clash Verge Rev 和 FlClash 兼容性良好，适合按自己每月的真实消耗量精准卡档位，不花冤枉钱。
+
+### 第 4 名：速界 —— 阶梯均衡、适合轻中度与大流量灵活切换
+[**速界**](https://pygllc.speedworldaff.cc/#/?code=7s0EsI7w)（优惠码 `sujie888`）同样以 **15 元/50G** 作为低门槛起步价，中段档位给得相当实在：极速版 25 元/130G 和超速版 50 元/260G 刚好卡在大多数上班族和学生党的月均流量区间里，高阶还有光速版 99 元/550G 和跃迁版 200 元/1T。把它的 Mihomo 订阅导进桌面客户端后，配合自动测速分组日常刷网页、查文档体验很轻快，拿来做第二条备用订阅也非常合适。
+
+### 第 5 名：边缘节点 —— 聚焦百 G 实用档位的清爽方案
+不喜欢面对十几种眼花缭乱的套餐做选择题、就想买个踏实的百 G 套餐日常办公，可以留意 [**边缘节点**](https://wep.edgenovaaff.com/#/?code=4wmwcLDL)（优惠码 `xk808`），它的 **基础套餐 25 元/100G** 定位非常直白，结构清爽，导入 Clash 生态客户端后开箱即用，适合需求明确、追求极简选型的用户。
+
+### 第 6 名：可信云 —— 60G 入门到 1.2T 超大流量全覆盖
+对于经常拉取海外开源镜像、同步云盘或者全屋多设备共享流量的重度玩家，[**可信云**](https://everett7623.kosingaff.com//#/?code=4PQnpXx6)（优惠码 `kxy80`）的流量天花板给得很足：从 **15 元/60G** 起步，往上依次是基础版 25 元/150G、标准版 50 元/300G、专业版 100 元/600G，直到顶配的 **旗舰版 200 元/1.2T**。在 Clash Verge Rev 里导入订阅并做好国内直连分流后，用来消化高带宽海外下载任务非常从容。
+
+---
+
+## 八、迁移后高频报错与实战急救手册
+
+就算每一步都按流程走，不同电脑的系统环境千差万别，偶尔还是会撞上几个典型报错。遇到问题先别急着重装系统，对照下面的场景逐项排查，九成以上的故障两分钟就能自己修好：
+
+| 报错信息或异常现象 | 背后病根 | 一招解决 |
 | :--- | :--- | :--- |
-| 启动提示端口 `7897` 或 `7890` 被占用 | 旧版 CFW 后台服务未卸载，或同时运行了 v2rayN / sing-box | 在任务管理器结束残留进程，卸载旧版 Service Mode，或在设置中修改混合端口（Mixed Port） |
-| 导入订阅提示 `unsupported proxy type` | 订阅链接本身未切换为 Clash Meta / Mihomo 格式，或客户端内核未切换 | 在服务商面板复制标注为“Clash Meta / Mihomo”的订阅链接；确认 Clash Verge Rev 已启用 Mihomo 内核 |
-| 规则模式下部分海外网站仍直连打不开 | 本地浏览器开启了加密 DNS（DoH）绕过客户端嗅探，或规则集过期 | 暂时关闭浏览器自带 DoH，在客户端开启 Fake-IP 或域名嗅探（Sniffer），并手动更新一次订阅 |
-| 旧版 Parsers 自定义脚本无法直接生效 | Clash Verge Rev 使用独立的全局扩展配置（Merge）与扩展脚本（Script）机制 | 右键订阅卡片使用“编辑扩展覆写”或新建全局 Merge 文件粘贴规则片段，无需改写原订阅 |
+| 启动提示端口 `7897` 或 `7890` 被占用 | 旧版 CFW 后台服务没卸干净，或电脑里同时开着 v2rayN / sing-box | 打开任务管理器杀掉残留的 `clash-win64` 进程，卸载旧 Service Mode，或在设置里更换混合端口 |
+| 导入订阅报 `unsupported proxy type` | 订阅链接还在用停更前的旧格式，或者客户端没切到 Mihomo 内核 | 登录机场后台改复制“Clash Meta / Mihomo”专属订阅地址；核对 Clash Verge Rev 内核处于 Mihomo |
+| 导入订阅报 `Failed to fetch` 或超时 | 机场主订阅域名被本地运营商 DNS 污染或临时阻断 | 把订阅链接贴到浏览器看能否下载文本；切手机 5G 热点导入一次；回机场官网换备用订阅域名 → [订阅失效排查](/knowledge/subscription-expired) |
+| 所有节点测速全红或显示 `Timeout` | 电脑系统时间偏差超 1 分钟、套餐到期流量耗尽或本地防火墙拦截 | 打开操作系统“自动设置时间”并点立即同步；核对订阅卡片流量；排查步骤见 [节点连接失败排查](/knowledge/connection-failed) |
+| 开了规则模式，海外网站依然直连打不开 | 浏览器自己开了安全 DNS（DoH）绕过了客户端嗅探，或者规则库太老 | 关掉 Chrome/Edge 里的“使用安全 DNS”，在客户端开启域名嗅探并手动刷新一次订阅 |
+| 开了代理后公司内网、本地打印机或 NAS 失联 | 私有内网域名落入了 `fake-ip` 虚拟地址池，导致本地寻址失败 | 在全局扩展配置（Merge）的 `dns.fake-ip-filter` 里加入内网后缀并给内网网段加上 `DIRECT,no-resolve` |
+| 旧版 Parsers 规则贴进去没生效甚至报错 | 新老版本的覆写语法结构不同，或 YAML 混入了 Tab 制表符 | 删掉旧 Parsers 外壳，仅把核心规则放进 Merge 的 `prepend-rules` 下，全改用半角空格缩进 |
+
+### 两个最容易被忽略的隐藏排错点
+除了上面这张表，实战中还有两个极其隐蔽的坑，经常把有经验的老手都折腾半天：
+
+一个是**系统时间漂移**。双系统用户（比如 Windows 和 Linux 双启动）或者主板电池快没电的老电脑，系统时间很容易和真实北京时间差出几分钟。VMess、Trojan 以及绝大多数基于 TLS 的现代协议，对客户端和服务器之间的时间同步要求极为严格，只要误差超过 60 到 90 秒，服务器就会把你的握手包当成重放攻击直接丢弃，表现出来就是客户端里所有节点测速全是 `Timeout`，哪怕换十家机场都没用。遇到全红超时，第一眼先看桌面右下角的时间对不对，立刻去系统时间设置里点一次“立即同步”。
+
+另一个是**浏览器扩展抢占代理控制权**。很多人以前为了配合旧版 Clash，在 Chrome 或 Edge 里装过 Proxy SwitchyOmega、ZeroOmega 或者某些一键翻墙插件。迁移到 Clash Verge Rev 之后，系统代理明明已经打开了，但浏览器死活连不上网。点开浏览器的扩展管理页面，把所有代理类扩展全部关掉或者删掉，把网络控制权还给系统代理或 TUN 虚拟网卡，网页立刻就能恢复正常。
 
 ---
 
-## 六、常见问题（FAQ）
+## 九、常见问题（FAQ）
 
-### 为什么现在不建议继续使用 Clash for Windows、原版 Clash 或 ClashX？
-原版 Clash 内核、Clash for Windows 与 ClashX 均已在 2023 年底正式停止维护并归档。它们不再修复安全漏洞，无法解析 Hysteria2、TUIC、VLESS Reality 等主流新协议，且非官方渠道流传的安装包存在较高的被篡改风险。
+### 为什么必须马上卸载 Clash for Windows、原版 Clash 或 ClashX？
+原版 Clash 内核、Clash for Windows 和 ClashX 均已停止维护并删库归档。它们不再修复远程代码执行等高危安全漏洞，也完全无法解析 Hysteria2、TUIC、VLESS Reality 等现代协议，继续使用轻则节点全空，重则误装第三方魔改木马包。
 
-### 从 Clash for Windows 迁移到 Clash Verge Rev 需要重新购买订阅吗？
-不需要。Clash Verge Rev 底层采用完全向下兼容原版 YAML 语法的 Mihomo（原 Clash.Meta）内核，你只需把原有的服务商订阅链接复制到 Clash Verge Rev 中导入，即可直接继承节点与分流策略。
+### 从 Clash for Windows 换到 Clash Verge Rev，原来的机场订阅还能直接用吗？
+完全可以，不用重新花钱买套餐。Clash Verge Rev 底层跑的是 Mihomo（原 Clash.Meta）内核，对传统 Clash YAML 语法向下兼容。你只需把旧软件里的订阅链接复制出来贴进新软件，就能直接继承节点和分流策略。
 
-### 各平台分别应该用哪款软件替代停更的 Clash 客户端？
-Windows、macOS 与 Linux 桌面端首选 Clash Verge Rev；Android 端首选 FlClash；iOS 与 macOS 苹果生态商业用户首选 Stash；Linux 命令行与软路由用户首选 Mihomo 核心配合 Web 面板。
+### 旧版 CFW 里自己写过的 Parsers 分流规则，迁移后怎么保留？
+Clash Verge Rev 弃用了旧版 Parsers 写法，改用更安全的全局扩展配置（Merge）和扩展脚本（Script）。把旧规则里的 prepend-rules 片段抽出来粘贴到新客户端的 Merge 覆写文件中，既能生效又不会被订阅更新冲掉。
 
 ---
 
-## 七、相关推荐与兼容品牌查询
+## 十、相关推荐与站内延伸阅读
 
-- **兼容 Clash / Mihomo 订阅的品牌**：[查看全站品牌数据库](/brands/) · [2026—2027 梯子综合排行榜](/ranking/)
-- **继任客户端详细教程**：[Clash Verge Rev 教程](/clients/clash-verge-rev) · [FlClash 安卓教程](/clients/android/flclash) · [Stash 苹果生态教程](/clients/stash) · [Mihomo Linux 教程](/clients/linux/mihomo)
-- **内核对比与排错**：[Mihomo vs sing-box 对比](/comparison/mihomo-vs-singbox) · [订阅失效处理](/knowledge/subscription-expired)
+- **兼容 Clash / Mihomo 订阅的品牌**：[查看全站品牌档案库](/brands/) · [2026—2027 梯子综合排行榜](/ranking/)
+- **各平台继任客户端实操**：[Clash Verge Rev 完整教程](/clients/clash-verge-rev) · [FlClash 安卓教程](/clients/android/flclash) · [Stash 苹果生态教程](/clients/stash) · [Mihomo Linux 教程](/clients/linux/mihomo)
+- **底层内核与排错指南**：[Mihomo vs sing-box 深度对比](/comparison/mihomo-vs-singbox) · [Clash vs v2rayN 怎么选](/comparison/clash-vs-v2rayn) · [订阅失效急救指南](/knowledge/subscription-expired)
 
 ## 资料来源与更新时间
 
-- **参考来源**：MetaCubeX（Mihomo）官方文档与架构变更日志、Clash Verge Rev 迁移说明、tizir.blog 客户端实测记录。
+- **参考来源**：MetaCubeX（Mihomo）官方文档与架构变更日志、Clash Verge Rev 官方迁移说明、tizir.blog 桌面与移动端实测记录。
 - **最后更新时间**：`2026-12-20`。
