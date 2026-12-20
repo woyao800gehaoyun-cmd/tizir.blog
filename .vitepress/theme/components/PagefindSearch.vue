@@ -27,7 +27,7 @@ function inferCategory(url: string): string {
   if (url.startsWith('/guides')) return '使用指南'
   if (url.startsWith('/knowledge')) return '技术知识'
   if (url.startsWith('/faq')) return '高频问题'
-  return '全站档案'
+  return '全站内容'
 }
 
 async function ensurePagefind() {
@@ -92,9 +92,7 @@ async function runSearch(term: string) {
   }
 }
 
-watch(query, (val) => {
-  runSearch(val)
-})
+watch(query, (val) => runSearch(val))
 
 function openModal() {
   isOpen.value = true
@@ -121,10 +119,10 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
 </script>
 
 <template>
-  <div class="sa-search-wrap">
+  <div class="mp-search-wrap">
     <button
       type="button"
-      class="sa-search-trigger"
+      class="mp-search-btn"
       aria-label="打开全站中文搜索"
       @click="openModal"
     >
@@ -132,34 +130,37 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
         <circle cx="11" cy="11" r="7" />
         <line x1="16.65" y1="16.65" x2="21" y2="21" />
       </svg>
-      <span class="st-text">搜索档案…</span>
-      <kbd class="st-kbd">⌘K</kbd>
+      <span class="ms-text">搜索全文…</span>
+      <kbd class="ms-kbd">⌘K</kbd>
     </button>
 
     <Teleport to="body">
-      <div v-if="isOpen" class="sa-modal-mask" role="dialog" aria-modal="true" aria-label="全站中文搜索" @click.self="closeModal">
-        <div class="sa-modal-box">
-          <div class="sm-input-row">
-            <span class="sm-prompt">&gt;_</span>
+      <div v-if="isOpen" class="mp-modal-mask" role="dialog" aria-modal="true" aria-label="全站中文搜索" @click.self="closeModal">
+        <div class="mp-modal-box">
+          <div class="mm-top">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#c8432b" stroke-width="2.4" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <line x1="16.65" y1="16.65" x2="21" y2="21" />
+            </svg>
             <input
               ref="inputEl"
               v-model="query"
               type="search"
-              class="sm-input"
-              placeholder="输入关键词：光年梯、极连云、IEPL、Clash Verge Rev、Hysteria2…"
+              class="mm-input"
+              placeholder="输入关键词：光年梯、极连云、Clash Verge Rev、IEPL、小火箭…"
             />
-            <button type="button" class="sm-close" @click="closeModal">ESC</button>
+            <button type="button" class="mm-close" @click="closeModal">关闭</button>
           </div>
 
-          <div class="sm-body">
-            <div v-if="!query.trim()" class="sm-empty">
-              <p class="sm-hint">QUICK INDEX // 点击高频词检索</p>
-              <div class="sm-chips">
+          <div class="mm-body">
+            <div v-if="!query.trim()" class="mm-empty">
+              <p class="mm-hint">常用检索词（点击快速检索）：</p>
+              <div class="mm-chips">
                 <button
-                  v-for="tag in ['梯子推荐', '光年梯', '极连云', 'Clash Verge Rev', 'IEPL', 'Hysteria2', '小火箭', '原生IP']"
+                  v-for="tag in ['光年梯', '极连云', '梯子推荐', 'Clash Verge Rev', 'IEPL', 'Hysteria2', '小火箭', '原生IP']"
                   :key="tag"
                   type="button"
-                  class="sm-chip"
+                  class="mm-chip"
                   @click="query = tag"
                 >
                   {{ tag }}
@@ -167,28 +168,28 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
               </div>
             </div>
 
-            <div v-else-if="loading" class="sm-state">QUERYING ZH-CN INDEX…</div>
-            <div v-else-if="results.length === 0" class="sm-state">
-              NO MATCH FOR「{{ query }}」— 请尝试更简短的品牌名、线路名或协议名。
+            <div v-else-if="loading" class="mm-state">正在检索中文索引…</div>
+            <div v-else-if="results.length === 0" class="mm-state">
+              未找到与「{{ query }}」匹配的文章，请尝试更简短的品牌名、线路名或客户端名。
             </div>
 
-            <ul v-else class="sm-list">
+            <ul v-else class="mm-list">
               <li v-for="hit in results" :key="hit.url">
-                <a :href="hit.url" class="sm-hit" @click="closeModal">
-                  <div class="sm-hit-top">
+                <a :href="hit.url" class="mm-hit" @click="closeModal">
+                  <div class="mm-hit-top">
                     <strong>{{ hit.title }}</strong>
-                    <span class="sa-tag sa-tag-lime">{{ hit.category }}</span>
+                    <span class="mp-badge mp-badge-teal">{{ hit.category }}</span>
                   </div>
-                  <p class="sm-excerpt" v-html="hit.excerpt"></p>
-                  <span class="sm-url">{{ hit.url }}</span>
+                  <p class="mm-excerpt" v-html="hit.excerpt"></p>
+                  <span class="mm-url">{{ hit.url }}</span>
                 </a>
               </li>
             </ul>
           </div>
 
-          <div class="sm-foot">
-            <span>SIGNAL ARCHIVE · PAGEFIND ZH-CN</span>
-            <span>ESC CLOSE</span>
+          <div class="mm-foot">
+            <span>tizir.blog · Pagefind 中文全文检索</span>
+            <span>ESC 关闭</span>
           </div>
         </div>
       </div>
@@ -197,61 +198,64 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
 </template>
 
 <style scoped>
-.sa-search-wrap {
+.mp-search-wrap {
   display: inline-flex;
   align-items: center;
   margin-left: 12px;
 }
 
-.sa-search-trigger {
+.mp-search-btn {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  height: 32px;
-  padding: 0 10px;
-  background-color: var(--bg-panel);
+  height: 34px;
+  padding: 0 11px;
+  background-color: var(--bg-surface);
   border: 1px solid var(--border-strong);
-  border-radius: 2px;
+  border-radius: 4px;
   color: var(--text-secondary);
-  font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 12.5px;
+  font-weight: 600;
   cursor: pointer;
 }
 
-.sa-search-trigger:hover {
-  border-color: var(--accent-primary);
-  color: var(--accent-primary);
+.mp-search-btn:hover {
+  border-color: var(--accent-vermilion);
+  color: var(--accent-vermilion);
 }
 
-.st-kbd {
+.ms-kbd {
+  font-family: var(--font-mono);
   font-size: 10.5px;
   padding: 1px 5px;
-  background-color: var(--bg-main);
-  border: 1px solid var(--border);
-  color: var(--text-muted);
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-strong);
+  border-radius: 3px;
 }
 
-.sa-modal-mask {
+.mp-modal-mask {
   position: fixed;
   inset: 0;
   z-index: 9998;
-  background: rgba(8, 10, 8, 0.78);
-  backdrop-filter: blur(6px);
+  background: rgba(24, 23, 21, 0.56);
+  backdrop-filter: blur(5px);
   display: flex;
   align-items: flex-start;
   justify-content: center;
   padding: clamp(24px, 9vh, 84px) 16px 24px;
 }
 
-.sa-modal-box {
+.mp-modal-box {
   width: 100%;
-  max-width: 700px;
-  background-color: var(--bg-secondary);
-  border: 1px solid var(--border-strong);
-  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.7);
+  max-width: 680px;
+  background-color: var(--bg-surface);
+  border: 2px solid var(--border-ink);
+  border-radius: 4px;
+  box-shadow: 0 24px 60px rgba(24, 23, 21, 0.28);
+  overflow: hidden;
 }
 
-.sm-input-row {
+.mm-top {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -260,74 +264,69 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
   border-bottom: 1px solid var(--border-strong);
 }
 
-.sm-prompt {
-  font-family: var(--font-mono);
-  font-weight: 800;
-  color: var(--accent-primary);
-}
-
-.sm-input {
+.mm-input {
   flex: 1;
   min-width: 0;
   border: none;
   outline: none;
   background: transparent;
   color: var(--text-main);
-  font-size: 14.5px;
+  font-size: 15px;
 }
 
-.sm-close {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  padding: 4px 8px;
-  background-color: var(--bg-panel);
+.mm-close {
   border: 1px solid var(--border-strong);
+  background-color: var(--bg-surface);
   color: var(--text-secondary);
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 3px;
   cursor: pointer;
 }
 
-.sm-body {
+.mm-body {
   max-height: 60vh;
   overflow-y: auto;
   padding: 16px;
 }
 
-.sm-hint {
+.mm-hint {
   margin: 0 0 10px;
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  color: var(--text-muted);
+  font-size: 13px;
+  color: var(--text-secondary);
 }
 
-.sm-chips {
+.mm-chips {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
 }
 
-.sm-chip {
-  padding: 5px 11px;
-  background-color: var(--bg-panel);
+.mm-chip {
+  padding: 6px 12px;
+  background-color: var(--bg-main);
   border: 1px solid var(--border-strong);
+  border-radius: 3px;
   color: var(--text-main);
-  font-size: 12.5px;
+  font-size: 13px;
+  font-weight: 600;
   cursor: pointer;
 }
 
-.sm-chip:hover {
-  border-color: var(--accent-primary);
-  color: var(--accent-primary);
+.mm-chip:hover {
+  border-color: var(--accent-vermilion);
+  color: var(--accent-vermilion);
 }
 
-.sm-state {
+.mm-state {
   text-align: center;
   padding: 28px 12px;
-  font-family: var(--font-mono);
-  font-size: 12.5px;
-  color: var(--text-muted);
+  font-size: 14px;
+  color: var(--text-secondary);
 }
 
-.sm-list {
+.mm-list {
   list-style: none;
   margin: 0;
   padding: 0;
@@ -336,7 +335,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
   gap: 8px;
 }
 
-.sm-hit {
+.mm-hit {
   display: block;
   padding: 12px 14px;
   background-color: var(--bg-main);
@@ -344,59 +343,58 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
   text-decoration: none;
 }
 
-.sm-hit:hover {
-  border-color: var(--accent-primary);
-  background-color: var(--bg-panel);
+.mm-hit:hover {
+  border-color: var(--accent-vermilion);
+  background-color: var(--bg-surface);
 }
 
-.sm-hit-top {
+.mm-hit-top {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 10px;
 }
 
-.sm-hit-top strong {
-  font-size: 14px;
+.mm-hit-top strong {
+  font-size: 14.5px;
   color: var(--text-main);
 }
 
-.sm-excerpt {
+.mm-excerpt {
   margin: 6px 0 4px;
   font-size: 13px;
   line-height: 1.55;
   color: var(--text-secondary);
 }
 
-.sm-excerpt :deep(mark) {
-  background-color: rgba(199, 243, 107, 0.22);
-  color: var(--accent-primary);
+.mm-excerpt :deep(mark) {
+  background-color: rgba(200, 67, 43, 0.16);
+  color: var(--accent-vermilion);
   padding: 0 2px;
 }
 
-.sm-url {
+.mm-url {
   font-family: var(--font-mono);
   font-size: 11px;
-  color: var(--text-muted);
+  color: var(--accent-teal);
 }
 
-.sm-foot {
+.mm-foot {
   display: flex;
   justify-content: space-between;
   padding: 9px 16px;
-  background-color: var(--bg-main);
-  border-top: 1px solid var(--border);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--text-muted);
+  background-color: var(--bg-subtle);
+  border-top: 1px solid var(--border-strong);
+  font-size: 12px;
+  color: var(--text-secondary);
 }
 
 @media (max-width: 1180px) {
-  .st-text,
-  .st-kbd {
+  .ms-text,
+  .ms-kbd {
     display: none;
   }
-  .sa-search-trigger {
+  .mp-search-btn {
     width: 34px;
     padding: 0;
     justify-content: center;

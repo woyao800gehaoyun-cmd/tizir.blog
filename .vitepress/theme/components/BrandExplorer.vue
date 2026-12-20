@@ -28,40 +28,34 @@ const routeOptions = ['全部', '中转', 'BGP', 'IEPL', 'IPLC', '直连']
 const protocolOptions = ['全部', 'Shadowsocks', 'Trojan', 'VLESS', 'Hysteria2']
 const clientOptions = ['全部', 'Clash Verge Rev', 'V2RayN', 'Shadowrocket', 'Stash', 'v2rayNG', 'sing-box']
 
-function getPackageLine(brandId: string): string {
+function pkgSummary(brandId: string): string {
   const pkgs = allPackages.filter((p) => p.brandId === brandId && p.status !== 'archived')
   if (!pkgs.length) return '待核实'
   return pkgs
     .slice(0, 3)
     .map((p) => `${p.name.replace(/（.*?）/g, '')} ¥${p.priceCny ?? '?'}`)
-    .join(' / ')
+    .join(' · ')
 }
 
 const filteredBrands = computed(() => {
   return visibleBrands.filter((brand) => {
     if (searchQuery.value.trim()) {
       const q = searchQuery.value.trim().toLowerCase()
-      const hay = `${brand.id} ${brand.name} ${brand.promotionCode} ${brand.slotLabel || ''} ${brand.description} ${brand.routeTypes.join(' ')} ${brand.protocols.join(' ')}`.toLowerCase()
+      const hay = `${brand.id} ${brand.name} ${brand.promotionCode} ${brand.description} ${brand.routeTypes.join(' ')} ${brand.protocols.join(' ')}`.toLowerCase()
       if (!hay.includes(q)) return false
     }
-    if (selectedRoute.value !== '全部' && !brand.routeTypes.includes(selectedRoute.value)) {
-      return false
-    }
-    if (selectedProtocol.value !== '全部' && !brand.protocols.includes(selectedProtocol.value)) {
-      return false
-    }
-    if (selectedClient.value !== '全部' && !brand.clients.includes(selectedClient.value)) {
-      return false
-    }
+    if (selectedRoute.value !== '全部' && !brand.routeTypes.includes(selectedRoute.value)) return false
+    if (selectedProtocol.value !== '全部' && !brand.protocols.includes(selectedProtocol.value)) return false
+    if (selectedClient.value !== '全部' && !brand.clients.includes(selectedClient.value)) return false
     if (maxPrice.value !== null || minTraffic.value !== null) {
-      const brandPkgs = allPackages.filter((p) => p.brandId === brand.id && p.status === 'active')
-      if (!brandPkgs.length) return false
-      const ok = brandPkgs.some((p) => {
-        const okPrice = maxPrice.value === null || (p.priceCny !== null && p.priceCny <= maxPrice.value)
-        const okTraffic = minTraffic.value === null || (p.trafficGb !== null && p.trafficGb >= minTraffic.value)
-        return okPrice && okTraffic
+      const pkgs = allPackages.filter((p) => p.brandId === brand.id && p.status === 'active')
+      if (!pkgs.length) return false
+      const matched = pkgs.some((p) => {
+        const okP = maxPrice.value === null || (p.priceCny !== null && p.priceCny <= maxPrice.value)
+        const okT = minTraffic.value === null || (p.trafficGb !== null && p.trafficGb >= minTraffic.value)
+        return okP && okT
       })
-      if (!ok) return false
+      if (!matched) return false
     }
     return true
   })
@@ -78,30 +72,29 @@ function resetFilters() {
 </script>
 
 <template>
-  <div class="sa-explorer">
-    <!-- 工业筛选控制台 -->
-    <div class="exp-controls">
-      <div class="exp-search-row">
-        <label for="brand-quick-search" class="sr-only">搜索梯子品牌档案</label>
+  <div class="mp-explorer">
+    <div class="ex-panel">
+      <div class="ex-top">
+        <label for="brand-quick-search" class="sr-only">搜索梯子品牌</label>
         <input
           id="brand-quick-search"
           v-model="searchQuery"
           type="search"
-          class="exp-input"
-          placeholder="输入品牌名、优惠码（如 GNT80 / JLY888）、线路或关键词…"
+          class="ex-input"
+          placeholder="搜索品牌名、优惠码（如 GNT80 / JLY888）、线路或关键词…"
         />
-        <button type="button" class="exp-reset" @click="resetFilters">重置筛选</button>
+        <button type="button" class="ex-reset" @click="resetFilters">重置条件</button>
       </div>
 
-      <div class="exp-filter-rows">
-        <div class="ef-row">
-          <span class="ef-label">ROUTE</span>
-          <div class="ef-chips">
+      <div class="ex-filters">
+        <div class="ex-row">
+          <span class="ex-lbl">线路类型</span>
+          <div class="ex-chips">
             <button
               v-for="r in routeOptions"
               :key="r"
               type="button"
-              class="ef-chip"
+              class="ex-chip"
               :class="{ active: selectedRoute === r }"
               @click="selectedRoute = r"
             >
@@ -110,14 +103,14 @@ function resetFilters() {
           </div>
         </div>
 
-        <div class="ef-row">
-          <span class="ef-label">PROTOCOL</span>
-          <div class="ef-chips">
+        <div class="ex-row">
+          <span class="ex-lbl">传输协议</span>
+          <div class="ex-chips">
             <button
               v-for="p in protocolOptions"
               :key="p"
               type="button"
-              class="ef-chip"
+              class="ex-chip"
               :class="{ active: selectedProtocol === p }"
               @click="selectedProtocol = p"
             >
@@ -126,14 +119,14 @@ function resetFilters() {
           </div>
         </div>
 
-        <div v-if="!compact" class="ef-row">
-          <span class="ef-label">CLIENT</span>
-          <div class="ef-chips">
+        <div v-if="!compact" class="ex-row">
+          <span class="ex-lbl">客户端</span>
+          <div class="ex-chips">
             <button
               v-for="c in clientOptions"
               :key="c"
               type="button"
-              class="ef-chip"
+              class="ex-chip"
               :class="{ active: selectedClient === c }"
               @click="selectedClient = c"
             >
@@ -142,19 +135,19 @@ function resetFilters() {
           </div>
         </div>
 
-        <div v-if="!compact" class="ef-row ef-selects">
-          <label class="ef-sel-label">
+        <div v-if="!compact" class="ex-row ex-selects">
+          <label class="ex-sel">
             <span>月预算上限</span>
-            <select v-model="maxPrice" class="ef-select">
+            <select v-model="maxPrice">
               <option :value="null">不限</option>
               <option :value="20">20 元以内</option>
               <option :value="35">35 元以内</option>
               <option :value="60">60 元以内</option>
             </select>
           </label>
-          <label class="ef-sel-label">
-            <span>最低流量</span>
-            <select v-model="minTraffic" class="ef-select">
+          <label class="ex-sel">
+            <span>最低月流量</span>
+            <select v-model="minTraffic">
               <option :value="null">不限</option>
               <option :value="100">100G+</option>
               <option :value="200">200G+</option>
@@ -165,65 +158,55 @@ function resetFilters() {
       </div>
     </div>
 
-    <div class="exp-bar">
-      <span>共匹配 <strong>{{ filteredBrands.length }}</strong> 家品牌档案（动态读取 <code>data/brands/</code>，无数量上限）</span>
-      <a href="/brands/packages">查看 28 档完整套餐矩阵 →</a>
+    <div class="ex-summary">
+      <span>共匹配 <strong>{{ filteredBrands.length }}</strong> 家核实档案（动态加载，支持无限扩展）</span>
+      <a href="/brands/packages">查看完整 28 档折前套餐表 →</a>
     </div>
 
-    <div v-if="filteredBrands.length === 0" class="exp-empty">
-      当前条件下未找到匹配档案，请点击「重置筛选」恢复全部品牌。
+    <div v-if="filteredBrands.length === 0" class="ex-empty">
+      未找到符合当前筛选条件的品牌档案，可点击「重置条件」恢复全部品牌。
     </div>
 
-    <!-- 瑞士网格研究档案清单（非白色圆角卡片） -->
-    <div v-else class="dossier-grid">
-      <article v-for="brand in filteredBrands" :key="brand.id" class="dossier-cell">
-        <div class="cell-top">
-          <span class="cell-code">SA-{{ String(brand.ranking ?? 99).padStart(2, '0') }} · {{ brand.id.toUpperCase() }}</span>
-          <span class="sa-tag" :class="brand.verificationStatus === 'verified' ? 'sa-tag-lime' : 'sa-tag-orange'">
-            {{ brand.verificationStatus === 'verified' ? '已核实' : '待核实' }}
-          </span>
+    <div v-else class="ex-cards">
+      <article
+        v-for="brand in filteredBrands"
+        :key="brand.id"
+        class="ex-card"
+        :class="{ 'spine-vermilion': brand.ranking === 1, 'spine-teal': brand.ranking === 2 }"
+      >
+        <div class="ec-top">
+          <span class="ec-num">NO.{{ String(brand.ranking ?? 99).padStart(2, '0') }}</span>
+          <span v-if="brand.promotionCode" class="ec-promo">优惠码 {{ brand.promotionCode }}</span>
         </div>
 
-        <div class="cell-head">
-          <h3>
-            <a :href="`/brands/${brand.slug}`">{{ brand.name }}</a>
-          </h3>
-          <span v-if="brand.promotionCode" class="cell-promo">优惠码 {{ brand.promotionCode }}</span>
-        </div>
+        <h3 class="ec-name">
+          <a :href="`/brands/${brand.slug}`">{{ brand.name }}</a>
+        </h3>
+        <p class="ec-desc">{{ brand.description }}</p>
 
-        <p class="cell-desc">{{ brand.description }}</p>
-
-        <dl class="cell-meta">
+        <dl class="ec-specs">
           <div>
-            <dt>线路资料</dt>
-            <dd>{{ brand.routeTypes.length ? brand.routeTypes.join(' / ') : '待核实' }}</dd>
+            <dt>线路架构</dt>
+            <dd>{{ brand.routeTypes.join(' / ') || '待核实' }}</dd>
           </div>
           <div>
-            <dt>支持协议</dt>
-            <dd>{{ brand.protocols.length ? brand.protocols.join(' / ') : '待核实' }}</dd>
+            <dt>核心套餐</dt>
+            <dd>{{ pkgSummary(brand.id) }}</dd>
           </div>
           <div>
-            <dt>套餐概览</dt>
-            <dd>{{ getPackageLine(brand.id) }}</dd>
-          </div>
-          <div>
-            <dt>客户端兼容</dt>
-            <dd>{{ brand.clients.length ? brand.clients.slice(0, 4).join('、') : '待核实' }}</dd>
-          </div>
-          <div>
-            <dt>最后核实</dt>
+            <dt>核实日期</dt>
             <dd>{{ brand.lastVerified || '待核实' }}</dd>
           </div>
         </dl>
 
-        <div class="cell-actions">
-          <a :href="`/brands/${brand.slug}`" class="sa-btn sa-btn-ghost cell-btn">研究档案 →</a>
+        <div class="ec-actions">
+          <a :href="`/brands/${brand.slug}`" class="mp-btn mp-btn-outline ec-btn">阅读档案</a>
           <a
             v-if="brand.status === 'active' && brand.registerUrl"
             :href="brand.registerUrl"
             target="_blank"
             rel="noopener noreferrer nofollow"
-            class="sa-btn sa-btn-primary cell-btn"
+            class="mp-btn mp-btn-ink ec-btn"
           >
             官网入口 ↗
           </a>
@@ -242,264 +225,247 @@ function resetFilters() {
   clip: rect(0 0 0 0);
 }
 
-.exp-controls {
+.ex-panel {
+  background-color: var(--bg-surface);
   border: 1px solid var(--border-strong);
-  background-color: var(--bg-secondary);
-  padding: 18px;
+  padding: 20px;
+  margin-bottom: 16px;
 }
 
-.exp-search-row {
+.ex-top {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
   margin-bottom: 14px;
 }
 
-.exp-input {
+.ex-input {
   flex: 1;
   min-width: 220px;
   height: 40px;
   padding: 0 14px;
   background-color: var(--bg-main);
   border: 1px solid var(--border-strong);
+  border-radius: 3px;
   color: var(--text-main);
-  font-size: 13.5px;
+  font-size: 14px;
   box-sizing: border-box;
 }
 
-.exp-input:focus {
+.ex-input:focus {
   outline: none;
-  border-color: var(--accent-primary);
+  border-color: var(--accent-vermilion);
 }
 
-.exp-reset {
+.ex-reset {
   height: 40px;
   padding: 0 16px;
-  background-color: var(--bg-panel);
-  border: 1px solid var(--border-strong);
-  color: var(--text-secondary);
+  border-radius: 3px;
+  border: 1px solid var(--border-ink);
+  background-color: transparent;
+  color: var(--text-main);
   font-size: 13px;
   font-weight: 700;
   cursor: pointer;
 }
 
-.exp-reset:hover {
-  border-color: var(--accent-primary);
-  color: var(--accent-primary);
-}
-
-.exp-filter-rows {
+.ex-filters {
   display: flex;
   flex-direction: column;
   gap: 10px;
 }
 
-.ef-row {
+.ex-row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 10px;
 }
 
-.ef-label {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--text-muted);
-  min-width: 74px;
+.ex-lbl {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--text-secondary);
+  min-width: 68px;
 }
 
-.ef-chips {
+.ex-chips {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
 }
 
-.ef-chip {
-  padding: 4px 10px;
-  font-size: 12px;
+.ex-chip {
+  padding: 4px 11px;
+  border-radius: 3px;
+  border: 1px solid var(--border-strong);
   background-color: var(--bg-main);
-  border: 1px solid var(--border);
   color: var(--text-secondary);
+  font-size: 12.5px;
+  font-weight: 600;
   cursor: pointer;
 }
 
-.ef-chip.active {
-  background-color: var(--accent-primary);
-  color: #101210;
-  border-color: var(--accent-primary);
-  font-weight: 700;
+.ex-chip.active {
+  background-color: var(--accent-vermilion);
+  border-color: var(--accent-vermilion);
+  color: #fffdf9;
 }
 
-.ef-selects {
+.ex-selects {
   padding-top: 10px;
   border-top: 1px solid var(--border);
   gap: 18px;
 }
 
-.ef-sel-label {
+.ex-sel {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--text-secondary);
 }
 
-.ef-select {
+.ex-sel select {
   height: 32px;
   padding: 0 8px;
-  background-color: var(--bg-main);
   border: 1px solid var(--border-strong);
+  background-color: var(--bg-main);
   color: var(--text-main);
-  font-size: 12.5px;
 }
 
-.exp-bar {
+.ex-summary {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
   gap: 10px;
-  padding: 10px 14px;
-  border-left: 1px solid var(--border-strong);
-  border-right: 1px solid var(--border-strong);
-  background-color: var(--bg-panel);
-  font-family: var(--font-mono);
-  font-size: 12px;
+  margin-bottom: 16px;
+  font-size: 13px;
   color: var(--text-secondary);
 }
 
-.exp-bar strong {
-  color: var(--accent-primary);
+.ex-summary strong {
+  color: var(--accent-vermilion);
 }
 
-.exp-bar a {
-  color: var(--accent-primary);
+.ex-summary a {
+  color: var(--accent-teal);
+  font-weight: 700;
   text-decoration: none;
 }
 
-.exp-empty {
-  border: 1px solid var(--border-strong);
-  padding: 30px;
+.ex-empty {
+  padding: 32px;
   text-align: center;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-strong);
   color: var(--text-secondary);
 }
 
-.dossier-grid {
+.ex-cards {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  border-top: 1px solid var(--border-strong);
-  border-left: 1px solid var(--border-strong);
+  grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr));
+  gap: 20px;
 }
 
-.dossier-cell {
-  border-right: 1px solid var(--border-strong);
-  border-bottom: 1px solid var(--border-strong);
-  background-color: var(--bg-secondary);
+.ex-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-top: 4px solid var(--border-ink);
   padding: 22px;
   display: flex;
   flex-direction: column;
-  transition: background-color 0.18s ease;
 }
 
-.dossier-cell:hover {
-  background-color: var(--bg-panel);
+.ex-card.spine-vermilion {
+  border-top-color: var(--accent-vermilion);
 }
 
-.cell-top {
+.ex-card.spine-teal {
+  border-top-color: var(--accent-teal);
+}
+
+.ec-top {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 8px;
-  margin-bottom: 12px;
-}
-
-.cell-code {
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  color: var(--text-muted);
-}
-
-.cell-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px;
   margin-bottom: 10px;
 }
 
-.cell-head h3 {
-  margin: 0 !important;
-  font-size: 1.25rem;
+.ec-num {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--text-muted);
+}
+
+.ec-promo {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent-vermilion);
+}
+
+.ec-name {
+  font-family: var(--font-serif);
+  margin: 0 0 8px !important;
+  font-size: 1.3rem;
   font-weight: 900;
 }
 
-.cell-head a {
+.ec-name a {
   color: var(--text-main);
   text-decoration: none;
 }
 
-.cell-head a:hover {
-  color: var(--accent-primary);
+.ec-name a:hover {
+  color: var(--accent-vermilion);
 }
 
-.cell-promo {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--accent-primary);
-}
-
-.cell-desc {
+.ec-desc {
   margin: 0 0 16px !important;
   font-size: 13.5px;
-  line-height: 1.65;
+  line-height: 1.66;
   color: var(--text-secondary);
+  flex: 1;
 }
 
-.cell-meta {
+.ec-specs {
   margin: 0 0 18px;
   padding: 12px 0;
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
   display: flex;
   flex-direction: column;
-  gap: 7px;
-  flex: 1;
+  gap: 6px;
 }
 
-.cell-meta > div {
+.ec-specs > div {
   display: grid;
-  grid-template-columns: 84px minmax(0, 1fr);
-  gap: 10px;
+  grid-template-columns: 70px minmax(0, 1fr);
+  gap: 8px;
   font-size: 12.5px;
 }
 
-.cell-meta dt {
-  font-family: var(--font-mono);
+.ec-specs dt {
   color: var(--text-muted);
+  font-weight: 700;
 }
 
-.cell-meta dd {
+.ec-specs dd {
   margin: 0;
   color: var(--text-main);
 }
 
-.cell-actions {
+.ec-actions {
   display: flex;
   gap: 10px;
 }
 
-.cell-btn {
+.ec-btn {
   flex: 1;
   padding: 9px 12px;
   font-size: 13px;
-}
-
-@media (max-width: 820px) {
-  .dossier-grid {
-    grid-template-columns: 1fr;
-  }
 }
 </style>

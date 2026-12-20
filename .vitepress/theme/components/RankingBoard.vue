@@ -3,15 +3,7 @@ import { ref, computed } from 'vue'
 import { visibleBrands, allPackages } from '@data/index'
 import type { BrandProfile, PackageRecord } from '@data/types'
 
-type FilterKey =
-  | 'all'
-  | 'monthly-low'
-  | 'high-traffic'
-  | 'annual'
-  | 'onetime'
-  | 'windows'
-  | 'ios'
-  | 'android'
+type FilterKey = 'all' | 'annual' | 'onetime' | 'low-monthly' | 'big-traffic' | 'desktop' | 'mobile'
 
 const props = withDefaults(
   defineProps<{
@@ -25,78 +17,58 @@ const props = withDefaults(
 const activeFilter = ref<FilterKey>('all')
 const sortAsc = ref(true)
 
-const filterButtons: Array<{ key: FilterKey; label: string }> = [
-  { key: 'all', label: '综合推荐' },
-  { key: 'monthly-low', label: '起步月付' },
-  { key: 'high-traffic', label: '单月大流量' },
-  { key: 'annual', label: '年付套餐' },
-  { key: 'onetime', label: '不限时套餐' },
-  { key: 'windows', label: 'Windows兼容' },
-  { key: 'ios', label: 'iOS兼容' },
-  { key: 'android', label: 'Android兼容' }
+const filterTabs: Array<{ key: FilterKey; label: string }> = [
+  { key: 'all', label: '全部综合榜' },
+  { key: 'annual', label: '百元年付' },
+  { key: 'onetime', label: '不限时流量包' },
+  { key: 'low-monthly', label: '15–18元起步' },
+  { key: 'big-traffic', label: '500G–1.2T 大流量' },
+  { key: 'desktop', label: 'Win / Mac / Linux' },
+  { key: 'mobile', label: 'iOS / Android' }
 ]
 
-function getBrandPackages(brandId: string): PackageRecord[] {
+function brandPkgs(brandId: string): PackageRecord[] {
   return allPackages.filter((p) => p.brandId === brandId && p.status !== 'archived')
 }
 
-function summarizePackage(brand: BrandProfile): string {
-  const pkgs = getBrandPackages(brand.id)
+function keyPackageHighlight(brand: BrandProfile): string {
+  const pkgs = brandPkgs(brand.id)
   if (!pkgs.length) return '待核实'
-  const monthly = pkgs
-    .filter((p) => p.billingCycle === 'monthly' && p.priceCny !== null)
-    .sort((a, b) => (a.priceCny ?? 9999) - (b.priceCny ?? 9999))
   const annual = pkgs.find((p) => p.billingCycle === 'annual')
   const onetime = pkgs.find((p) => p.billingCycle === 'onetime')
-  const parts: string[] = []
-  if (monthly[0]) {
-    parts.push(`月付 ¥${monthly[0].priceCny}/${monthly[0].trafficGb ?? '?'}G 起`)
-  }
-  if (annual) {
-    parts.push(`年付 ¥${annual.priceCny}（月${annual.trafficGb}G）`)
-  }
-  if (onetime) {
-    parts.push(`不限时 ¥${onetime.priceCny}/${onetime.trafficGb}G`)
-  }
-  return parts.join(' · ')
+  const entry = pkgs
+    .filter((p) => p.billingCycle === 'monthly' && p.priceCny !== null)
+    .sort((a, b) => (a.priceCny ?? 9999) - (b.priceCny ?? 9999))[0]
+
+  const items: string[] = []
+  if (annual) items.push(`年付 ¥${annual.priceCny}（月${annual.trafficGb}G）`)
+  if (onetime) items.push(`不限时 ¥${onetime.priceCny}/${onetime.trafficGb}G`)
+  if (entry) items.push(`月付 ¥${entry.priceCny}/${entry.trafficGb}G 起`)
+  return items.join(' ｜ ')
 }
 
-function summarizeClients(brand: BrandProfile): string {
-  if (!brand.clients.length) return '待核实'
-  const hasWin = brand.clients.some((c) => /Clash|V2RayN|sing-box/i.test(c))
-  const hasIos = brand.clients.some((c) => /Shadowrocket|Stash|Quantumult/i.test(c))
-  const hasAnd = brand.clients.some((c) => /v2rayNG|FlClash|sing-box/i.test(c))
-  const list: string[] = []
-  if (hasWin) list.push('Win/Mac')
-  if (hasIos) list.push('iOS')
-  if (hasAnd) list.push('Android')
-  return list.join(' / ') || brand.clients.slice(0, 3).join(' / ')
-}
-
-const filteredRows = computed(() => {
-  const base = visibleBrands.filter((brand) => {
-    const pkgs = getBrandPackages(brand.id)
+const rows = computed(() => {
+  const list = visibleBrands.filter((b) => {
+    const pkgs = brandPkgs(b.id)
     switch (activeFilter.value) {
-      case 'monthly-low':
-        return pkgs.some((p) => p.billingCycle === 'monthly' && p.priceCny !== null && p.priceCny <= 20)
-      case 'high-traffic':
-        return pkgs.some((p) => p.billingCycle === 'monthly' && p.trafficGb !== null && p.trafficGb >= 500)
       case 'annual':
         return pkgs.some((p) => p.billingCycle === 'annual')
       case 'onetime':
         return pkgs.some((p) => p.billingCycle === 'onetime')
-      case 'windows':
-        return brand.clients.some((c) => /Clash|V2RayN|sing-box/i.test(c))
-      case 'ios':
-        return brand.clients.some((c) => /Shadowrocket|Stash|Quantumult/i.test(c))
-      case 'android':
-        return brand.clients.some((c) => /v2rayNG|FlClash|sing-box/i.test(c))
+      case 'low-monthly':
+        return pkgs.some((p) => p.billingCycle === 'monthly' && p.priceCny !== null && p.priceCny <= 18)
+      case 'big-traffic':
+        return pkgs.some((p) => p.billingCycle === 'monthly' && p.trafficGb !== null && p.trafficGb >= 500)
+      case 'desktop':
+        return b.clients.some((c) => /Clash|V2RayN|sing-box/i.test(c))
+      case 'mobile':
+        return b.clients.some((c) => /Shadowrocket|Stash|v2rayNG|FlClash/i.test(c))
       default:
         return true
     }
   })
 
-  return [...base].sort((a, b) => {
+  return [...list].sort((a, b) => {
     const ra = a.ranking ?? 999
     const rb = b.ranking ?? 999
     return sortAsc.value ? ra - rb : rb - ra
@@ -105,315 +77,302 @@ const filteredRows = computed(() => {
 </script>
 
 <template>
-  <div class="sa-ranking-dossier" :data-list-id="props.initialListId">
-    <div class="dossier-toolbar">
-      <div class="dossier-filters" role="tablist" aria-label="排行榜多维筛选">
+  <div class="mp-ranking" :data-list-id="props.initialListId">
+    <div class="rk-bar">
+      <div class="rk-tabs" role="tablist" aria-label="排行榜条件筛选">
         <button
-          v-for="btn in filterButtons"
-          :key="btn.key"
+          v-for="tab in filterTabs"
+          :key="tab.key"
           type="button"
           role="tab"
-          class="df-btn"
-          :aria-selected="activeFilter === btn.key"
-          :class="{ active: activeFilter === btn.key }"
-          @click="activeFilter = btn.key"
+          class="rk-tab"
+          :aria-selected="activeFilter === tab.key"
+          :class="{ active: activeFilter === tab.key }"
+          @click="activeFilter = tab.key"
         >
-          {{ btn.label }}
+          {{ tab.label }}
         </button>
       </div>
 
-      <button type="button" class="df-sort" @click="sortAsc = !sortAsc">
-        {{ sortAsc ? 'RANK ASC ↑' : 'RANK DESC ↓' }}
+      <button type="button" class="rk-sort" @click="sortAsc = !sortAsc">
+        {{ sortAsc ? '按排名 1→6' : '按排名 6→1' }}
       </button>
     </div>
 
-    <div class="dossier-status-line">
-      <span>MATCHED RECORDS: <strong>{{ filteredRows.length }}</strong> / {{ visibleBrands.length }}</span>
-      <span>价格均标注折前原价 · 结算输入优惠码享实时折扣</span>
+    <div class="rk-meta">
+      <span>当前展示 <strong>{{ rows.length }}</strong> / {{ visibleBrands.length }} 家已核实品牌</span>
+      <span>站内报价均为打折前原价，结账页填写优惠码核验折扣</span>
     </div>
 
-    <div v-if="filteredRows.length === 0" class="dossier-empty">
-      当前筛选条件下暂无匹配品牌，可切换「综合推荐」查看全部核实档案。
+    <div v-if="rows.length === 0" class="rk-empty">
+      当前筛选下暂无匹配品牌，可点击「全部综合榜」恢复展示。
     </div>
 
-    <!-- 桌面端专业数据档案表 -->
-    <div v-else class="dossier-table-scroll">
-      <table class="dossier-table">
-        <thead>
-          <tr>
-            <th>排名</th>
-            <th>品牌</th>
-            <th>线路类型</th>
-            <th>套餐结构（折前）</th>
-            <th>客户端</th>
-            <th>资料状态</th>
-            <th>详情</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr
-            v-for="brand in filteredRows"
-            :key="brand.id"
-            :class="{ 'is-top-rank': brand.ranking === 1 }"
+    <ol v-else class="rk-ledger">
+      <li
+        v-for="brand in rows"
+        :key="brand.id"
+        class="rk-row"
+        :class="{ 'is-first': brand.ranking === 1, 'is-second': brand.ranking === 2 }"
+      >
+        <div class="rk-rank-col">
+          <span class="rk-medal">{{ String(brand.ranking ?? 99).padStart(2, '0') }}</span>
+          <span class="rk-rank-tag">
+            {{ brand.ranking === 1 ? '年度首选' : brand.ranking === 2 ? '年度次选' : `第 ${brand.ranking} 名` }}
+          </span>
+        </div>
+
+        <div class="rk-main-col">
+          <div class="rk-title-line">
+            <h3>
+              <a :href="`/brands/${brand.slug}`">{{ brand.name }}</a>
+            </h3>
+            <span v-if="brand.promotionCode" class="mp-badge mp-badge-vermilion">
+              优惠码：{{ brand.promotionCode }}
+            </span>
+            <span class="mp-badge mp-badge-teal">
+              {{ brand.routeTypes.join(' / ') || '待核实' }}
+            </span>
+          </div>
+          <p class="rk-desc">{{ brand.description }}</p>
+          <div class="rk-pkg-line">
+            <strong>核心套餐（折前）：</strong>{{ keyPackageHighlight(brand) }}
+          </div>
+        </div>
+
+        <div class="rk-cta-col">
+          <a
+            v-if="brand.status === 'active' && brand.registerUrl"
+            :href="brand.registerUrl"
+            target="_blank"
+            rel="noopener noreferrer nofollow"
+            class="mp-btn mp-btn-vermilion rk-btn"
           >
-            <td class="col-rank">
-              <span class="rank-code" :class="{ 'rank-first': brand.ranking === 1 }">
-                {{ String(brand.ranking ?? 99).padStart(2, '0') }}
-              </span>
-            </td>
-            <td class="col-brand">
-              <a :href="`/brands/${brand.slug}`" class="brand-title-link">{{ brand.name }}</a>
-              <span v-if="brand.promotionCode" class="promo-mono">CODE: {{ brand.promotionCode }}</span>
-            </td>
-            <td class="col-routes">
-              <span class="mono-text">{{ brand.routeTypes.length ? brand.routeTypes.join(' / ') : '待核实' }}</span>
-            </td>
-            <td class="col-pkg">
-              <span class="pkg-text">{{ summarizePackage(brand) }}</span>
-            </td>
-            <td class="col-clients">
-              <span class="mono-text">{{ summarizeClients(brand) }}</span>
-            </td>
-            <td class="col-status">
-              <span class="sa-tag" :class="brand.verificationStatus === 'verified' ? 'sa-tag-lime' : 'sa-tag-orange'">
-                {{ brand.verificationStatus === 'verified' ? 'VERIFIED' : 'PENDING' }}
-              </span>
-              <span class="date-mini">{{ brand.lastVerified || '待核实' }}</span>
-            </td>
-            <td class="col-actions">
-              <a :href="`/brands/${brand.slug}`" class="act-link">档案</a>
-              <a
-                v-if="brand.status === 'active' && brand.registerUrl"
-                :href="brand.registerUrl"
-                target="_blank"
-                rel="noopener noreferrer nofollow"
-                class="act-link act-official"
-              >
-                官网 ↗
-              </a>
-            </td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
+            前往官网 ↗
+          </a>
+          <a :href="`/brands/${brand.slug}`" class="mp-btn mp-btn-outline rk-btn">
+            深度档案
+          </a>
+        </div>
+      </li>
+    </ol>
   </div>
 </template>
 
 <style scoped>
-.sa-ranking-dossier {
-  border: 1px solid var(--border-strong);
-  background-color: var(--bg-secondary);
+.mp-ranking {
+  background-color: var(--bg-surface);
+  border-top: 2px solid var(--border-ink);
+  border-bottom: 2px solid var(--border-ink);
 }
 
-.dossier-toolbar {
+.rk-bar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding: 12px 16px;
-  background-color: var(--bg-main);
+  padding: 14px 18px;
+  background-color: var(--bg-subtle);
   border-bottom: 1px solid var(--border-strong);
 }
 
-.dossier-filters {
+.rk-tabs {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
 }
 
-.df-btn {
-  padding: 6px 12px;
-  background-color: transparent;
-  border: 1px solid var(--border);
-  border-radius: 2px;
+.rk-tab {
+  padding: 6px 13px;
+  border-radius: 3px;
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-surface);
   color: var(--text-secondary);
-  font-size: 12.5px;
-  font-weight: 600;
+  font-size: 13px;
+  font-weight: 700;
   cursor: pointer;
   transition: all 0.16s ease;
 }
 
-.df-btn:hover {
-  border-color: var(--border-strong);
+.rk-tab:hover {
+  border-color: var(--border-ink);
   color: var(--text-main);
 }
 
-.df-btn.active {
-  background-color: var(--accent-primary);
-  color: #101210;
-  border-color: var(--accent-primary);
+.rk-tab.active {
+  background-color: var(--bg-ink);
+  border-color: var(--bg-ink);
+  color: #fffdf9;
 }
 
-.df-sort {
-  font-family: var(--font-mono);
-  font-size: 11.5px;
+.rk-sort {
+  padding: 6px 12px;
+  border-radius: 3px;
+  border: 1px solid var(--border-ink);
+  background-color: transparent;
+  color: var(--text-main);
+  font-size: 12.5px;
   font-weight: 700;
-  padding: 6px 11px;
-  background-color: var(--bg-panel);
-  border: 1px solid var(--border-strong);
-  color: var(--text-main);
   cursor: pointer;
 }
 
-.df-sort:hover {
-  border-color: var(--accent-primary);
-  color: var(--accent-primary);
-}
-
-.dossier-status-line {
+.rk-meta {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 8px;
-  padding: 8px 16px;
-  font-family: var(--font-mono);
-  font-size: 11.5px;
+  padding: 9px 18px;
+  font-size: 12.5px;
   color: var(--text-muted);
   border-bottom: 1px solid var(--border);
-  background-color: var(--bg-panel);
 }
 
-.dossier-status-line strong {
-  color: var(--accent-primary);
+.rk-meta strong {
+  color: var(--accent-vermilion);
 }
 
-.dossier-empty {
-  padding: 32px 16px;
+.rk-empty {
+  padding: 36px 20px;
   text-align: center;
   color: var(--text-secondary);
-  font-size: 14px;
 }
 
-.dossier-table-scroll {
-  width: 100%;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
+.rk-ledger {
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
 
-.dossier-table {
-  width: 100%;
-  border-collapse: collapse;
-  min-width: 780px;
-  margin: 0 !important;
-  display: table !important;
-  background: transparent !important;
-  border: none !important;
-}
-
-.dossier-table th {
-  text-align: left;
-  padding: 12px 14px;
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  font-weight: 700;
-  color: var(--text-muted);
-  background-color: var(--bg-secondary);
-  border-bottom: 1px solid var(--border-strong);
-  white-space: nowrap;
-}
-
-.dossier-table td {
-  padding: 15px 14px;
+.rk-row {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr) 156px;
+  gap: 20px;
+  align-items: center;
+  padding: 22px 20px;
   border-bottom: 1px solid var(--border);
-  vertical-align: middle;
-  font-size: 13.5px;
-  color: var(--text-main);
-}
-
-.dossier-table tbody tr {
   transition: background-color 0.16s ease;
 }
 
-.dossier-table tbody tr:hover {
-  background-color: var(--bg-elevated) !important;
+.rk-row:last-child {
+  border-bottom: none;
 }
 
-.dossier-table tbody tr.is-top-rank td:first-child {
-  box-shadow: inset 3px 0 0 var(--accent-primary);
+.rk-row:hover {
+  background-color: rgba(236, 231, 220, 0.42);
 }
 
-.rank-code {
-  font-family: var(--font-mono);
-  font-size: 16px;
-  font-weight: 800;
-  color: var(--text-secondary);
+.rk-rank-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
 }
 
-.rank-first {
-  color: var(--accent-primary);
-}
-
-.brand-title-link {
-  display: block;
-  font-weight: 800;
-  font-size: 15px;
+.rk-medal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 900;
+  border: 2px solid var(--border-ink);
   color: var(--text-main);
-  text-decoration: none;
+  border-radius: 4px;
 }
 
-.brand-title-link:hover {
-  color: var(--accent-primary);
+.rk-row.is-first .rk-medal {
+  background-color: var(--accent-vermilion);
+  border-color: var(--accent-vermilion);
+  color: #fffdf9;
 }
 
-.promo-mono {
-  display: inline-block;
-  margin-top: 3px;
-  font-family: var(--font-mono);
+.rk-row.is-second .rk-medal {
+  background-color: var(--accent-teal);
+  border-color: var(--accent-teal);
+  color: #fffdf9;
+}
+
+.rk-rank-tag {
   font-size: 11px;
-  color: var(--accent-primary);
-}
-
-.mono-text {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--text-secondary);
-  white-space: nowrap;
-}
-
-.pkg-text {
-  font-size: 13px;
-  color: #d6dad0;
-  line-height: 1.5;
-}
-
-.date-mini {
-  display: block;
-  margin-top: 4px;
-  font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-weight: 800;
   color: var(--text-muted);
 }
 
-.col-actions {
-  white-space: nowrap;
+.rk-row.is-first .rk-rank-tag {
+  color: var(--accent-vermilion);
 }
 
-.act-link {
-  display: inline-block;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 700;
-  padding: 5px 10px;
-  border: 1px solid var(--border-strong);
+.rk-row.is-second .rk-rank-tag {
+  color: var(--accent-teal);
+}
+
+.rk-title-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.rk-title-line h3 {
+  font-family: var(--font-serif);
+  margin: 0 !important;
+  font-size: 1.32rem;
+  font-weight: 900;
+}
+
+.rk-title-line a {
   color: var(--text-main);
   text-decoration: none;
-  margin-right: 6px;
 }
 
-.act-link:hover {
-  border-color: var(--accent-primary);
-  color: var(--accent-primary);
+.rk-title-line a:hover {
+  color: var(--accent-vermilion);
 }
 
-.act-official {
-  background-color: rgba(199, 243, 107, 0.12);
-  border-color: rgba(199, 243, 107, 0.45);
-  color: var(--accent-primary);
+.rk-desc {
+  margin: 0 0 10px !important;
+  font-size: 14px;
+  line-height: 1.68;
+  color: var(--text-secondary);
 }
 
-.act-official:hover {
-  background-color: var(--accent-primary);
-  color: #101210;
+.rk-pkg-line {
+  font-size: 13px;
+  color: var(--text-main);
+  padding: 7px 11px;
+  background-color: var(--bg-main);
+  border-left: 3px solid var(--accent-teal);
+}
+
+.rk-cta-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rk-btn {
+  padding: 9px 14px;
+  font-size: 13px;
+}
+
+@media (max-width: 820px) {
+  .rk-row {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .rk-rank-col {
+    flex-direction: row;
+    justify-content: flex-start;
+  }
+  .rk-cta-col {
+    flex-direction: row;
+  }
+  .rk-btn {
+    flex: 1;
+  }
 }
 </style>

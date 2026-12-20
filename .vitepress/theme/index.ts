@@ -6,7 +6,7 @@ import BrandExplorer from './components/BrandExplorer.vue'
 import BrandProfileView from './components/BrandProfileView.vue'
 import RankingBoard from './components/RankingBoard.vue'
 import RouteDiagram from './components/RouteDiagram.vue'
-import './styles/signal-archive.css'
+import './styles/monolith-press.css'
 
 export default {
   extends: DefaultTheme,

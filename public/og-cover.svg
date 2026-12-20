@@ -1,19 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="SIGNAL ARCHIVE tizir.blog 2026—2027 梯子研究与推荐编辑部">
-  <rect width="1200" height="630" fill="#101210"/>
-  <g stroke="rgba(230,240,220,0.08)" stroke-width="1">
-    <line x1="0" y1="90" x2="1200" y2="90"/>
-    <line x1="0" y1="540" x2="1200" y2="540"/>
-    <line x1="80" y1="0" x2="80" y2="630"/>
-    <line x1="1120" y1="0" x2="1120" y2="630"/>
-    <line x1="840" y1="0" x2="840" y2="630"/>
-  </g>
-  <path d="M840 160 L920 160 L960 280 L1010 190 L1060 350 L1120 350" fill="none" stroke="#c7f36b" stroke-width="2.5"/>
-  <rect x="836" y="156" width="8" height="8" fill="#c7f36b"/>
-  <rect x="1116" y="346" width="8" height="8" fill="#ff8859"/>
-  <text x="110" y="135" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" fill="#c7f36b" letter-spacing="2">FIELD NOTES / 2026—2027 / SIGNAL ARCHIVE</text>
-  <text x="110" y="255" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="78" font-weight="900" fill="#f0f1e9">2026—2027</text>
-  <text x="110" y="352" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="88" font-weight="900" fill="#c7f36b">梯子推荐。</text>
-  <text x="110" y="430" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="24" fill="#a4aa9f">SIGNAL ARCHIVE｜暗色信号档案室 · 品牌档案 · 线路研究 · 客户端指南</text>
-  <line x1="110" y1="490" x2="780" y2="490" stroke="#c7f36b" stroke-opacity="0.5" stroke-width="1.5"/>
-  <text x="110" y="525" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" fill="#737b70">HTTPS://TIZIR.BLOG/ · VERIFIED RESEARCH INDEX</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="tizir.blog 2026—2027 梯子推荐排行榜">
+  <rect width="1200" height="630" fill="#F6F3EC"/>
+  <line x1="72" y1="88" x2="1128" y2="88" stroke="#181715" stroke-width="3"/>
+  <line x1="72" y1="96" x2="1128" y2="96" stroke="#181715" stroke-width="1"/>
+  <text x="72" y="70" font-family="Georgia, 'Noto Serif SC', serif" font-size="22" font-weight="700" fill="#181715" letter-spacing="3">TIZIR.BLOG · MONOLITH PRESS</text>
+  <text x="1128" y="70" font-family="system-ui, sans-serif" font-size="16" fill="#5B574F" text-anchor="end">2026—2027 年度网络技术与梯子评鉴专刊</text>
+  <rect x="72" y="148" width="12" height="190" fill="#C8432B"/>
+  <text x="108" y="218" font-family="Georgia, 'Noto Serif SC', 'Songti SC', serif" font-size="68" font-weight="900" fill="#181715">2026—2027</text>
+  <text x="108" y="310" font-family="Georgia, 'Noto Serif SC', 'Songti SC', serif" font-size="76" font-weight="900" fill="#C8432B">梯子推荐排行榜</text>
+  <text x="108" y="382" font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="25" fill="#5B574F">光年梯第1 · 极连云第2 · 快狸第3 · 速界第4 · 边缘节点第5 · 可信云第6</text>
+  <line x1="72" y1="450" x2="1128" y2="450" stroke="#C5BDB0" stroke-width="1"/>
+  <text x="72" y="500" font-family="system-ui, sans-serif" font-size="20" font-weight="600" fill="#1D5C57">独立核实品牌档案 · 28 档折前套餐比价 · 线路与协议图解 · 全平台客户端指南</text>
+  <text x="72" y="544" font-family="Georgia, serif" font-size="18" fill="#8A8479">https://tizir.blog/</text>
 </svg>

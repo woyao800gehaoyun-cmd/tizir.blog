@@ -29,10 +29,6 @@ function scrollToTop() {
   window.scrollTo({ top: 0, behavior: 'smooth' })
 }
 
-function toggleFaq(idx: number) {
-  openFaq.value = openFaq.value === idx ? null : idx
-}
-
 onMounted(() => {
   window.addEventListener('scroll', updateScroll, { passive: true })
   updateScroll()
@@ -44,42 +40,40 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div class="sa-progress" :style="{ width: `${progress}%` }" aria-hidden="true"></div>
+  <div class="mp-progress" :style="{ width: `${progress}%` }" aria-hidden="true"></div>
 
-  <div v-if="frontmatter.layout !== 'home'" class="sa-doc-meta-footer">
-    <div class="dm-left">
-      <span class="sa-tag">SIGNAL ARCHIVE EDITORIAL</span>
-      <span v-if="frontmatter.category" class="sa-tag sa-tag-lime">{{ frontmatter.category }}</span>
-      <span v-if="frontmatter.dateUpdated" class="dm-date">UPDATED: {{ frontmatter.dateUpdated }}</span>
+  <div v-if="frontmatter.layout !== 'home'" class="mp-doc-bar">
+    <div class="db-tags">
+      <span v-if="frontmatter.category" class="mp-badge mp-badge-vermilion">{{ frontmatter.category }}</span>
+      <span v-if="frontmatter.dateUpdated" class="db-date">最近修订：{{ frontmatter.dateUpdated }}</span>
     </div>
-    <button type="button" class="dm-copy" @click="copyPageLink">
-      {{ copied ? 'LINK COPIED ✓' : '复制本文链接' }}
+    <button type="button" class="db-copy" @click="copyPageLink">
+      {{ copied ? '已复制本文链接 ✓' : '复制本文链接' }}
     </button>
   </div>
 
-  <!-- 暗色编辑部可折叠 FAQ（与 JSON-LD FAQPage 保持一致） -->
   <section
     v-if="frontmatter.layout !== 'home' && Array.isArray(frontmatter.faq) && frontmatter.faq.length > 0"
-    class="sa-article-faq"
+    class="mp-doc-faq"
     aria-label="本文常见问题解答"
   >
-    <div class="faq-head">
-      <span class="sa-kicker">FAQ LEDGER</span>
+    <div class="df-head">
+      <span class="mp-eyebrow">读者答疑</span>
       <h2>本文常见问题速查</h2>
     </div>
-    <div class="faq-list">
-      <div v-for="(item, idx) in frontmatter.faq" :key="idx" class="faq-row">
+    <div class="df-list">
+      <div v-for="(item, idx) in frontmatter.faq" :key="idx" class="df-row">
         <button
           type="button"
-          class="faq-q"
+          class="df-q"
           :aria-expanded="openFaq === idx"
-          @click="toggleFaq(idx)"
+          @click="openFaq = openFaq === idx ? null : idx"
         >
-          <span class="faq-idx">Q{{ String(idx + 1).padStart(2, '0') }}</span>
-          <span class="faq-text">{{ item.q }}</span>
-          <span class="faq-sign">{{ openFaq === idx ? '−' : '+' }}</span>
+          <span class="df-num">0{{ idx + 1 }}</span>
+          <span class="df-text">{{ item.q }}</span>
+          <span class="df-sign">{{ openFaq === idx ? '−' : '+' }}</span>
         </button>
-        <div v-show="openFaq === idx" class="faq-a">
+        <div v-show="openFaq === idx" class="df-a">
           <p>{{ item.a }}</p>
         </div>
       </div>
@@ -89,148 +83,142 @@ onUnmounted(() => {
   <button
     v-show="showTop"
     type="button"
-    class="sa-top-btn"
+    class="mp-top-btn"
     aria-label="返回页面顶部"
     @click="scrollToTop"
   >
-    ↑ TOP
+    ↑ 顶部
   </button>
 </template>
 
 <style scoped>
-.sa-doc-meta-footer {
+.mp-doc-bar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
   padding: 12px 16px;
   margin: 28px 0 20px;
-  background-color: var(--bg-secondary);
+  background-color: var(--bg-surface);
   border: 1px solid var(--border-strong);
 }
 
-.dm-left {
+.db-tags {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
 }
 
-.dm-date {
-  font-family: var(--font-mono);
-  font-size: 11.5px;
+.db-date {
+  font-size: 12.5px;
   color: var(--text-muted);
 }
 
-.dm-copy {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 700;
-  padding: 6px 12px;
-  background-color: var(--bg-panel);
-  border: 1px solid var(--border-strong);
+.db-copy {
+  padding: 6px 13px;
+  border-radius: 3px;
+  border: 1px solid var(--border-ink);
+  background-color: transparent;
   color: var(--text-main);
+  font-size: 12.5px;
+  font-weight: 700;
   cursor: pointer;
 }
 
-.dm-copy:hover {
-  border-color: var(--accent-primary);
-  color: var(--accent-primary);
+.db-copy:hover {
+  background-color: var(--bg-ink);
+  color: #fffdf9;
 }
 
-.sa-article-faq {
+.mp-doc-faq {
   margin-top: 32px;
+  background-color: var(--bg-surface);
   border: 1px solid var(--border-strong);
-  background-color: var(--bg-secondary);
+  border-top: 3px solid var(--border-ink);
 }
 
-.faq-head {
+.df-head {
   padding: 18px 20px 14px;
-  border-bottom: 1px solid var(--border-strong);
-}
-
-.faq-head h2 {
-  margin: 0 !important;
-  padding: 0 !important;
-  border: none !important;
-  font-size: 1.2rem !important;
-}
-
-.faq-row {
   border-bottom: 1px solid var(--border);
 }
 
-.faq-row:last-child {
+.df-head h2 {
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  font-size: 1.25rem !important;
+}
+
+.df-row {
+  border-bottom: 1px solid var(--border);
+}
+
+.df-row:last-child {
   border-bottom: none;
 }
 
-.faq-q {
+.df-q {
   width: 100%;
   display: grid;
-  grid-template-columns: 40px minmax(0, 1fr) 24px;
+  grid-template-columns: 34px minmax(0, 1fr) 24px;
   align-items: center;
   gap: 10px;
   text-align: left;
   padding: 15px 18px;
   background: transparent;
   border: none;
-  color: var(--text-main);
-  font-size: 14.5px;
+  font-size: 15px;
   font-weight: 700;
+  color: var(--text-main);
   cursor: pointer;
 }
 
-.faq-q:hover {
-  background-color: var(--bg-panel);
+.df-num,
+.df-sign {
+  font-family: var(--font-mono);
+  color: var(--accent-vermilion);
+  font-weight: 800;
 }
 
-.faq-idx {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--accent-primary);
-}
-
-.faq-sign {
-  font-family: var(--font-mono);
-  font-size: 18px;
-  color: var(--accent-primary);
+.df-sign {
   text-align: right;
+  font-size: 18px;
 }
 
-.faq-a {
-  padding: 0 18px 16px 68px;
+.df-a {
+  padding: 0 20px 16px 62px;
 }
 
-.faq-a p {
+.df-a p {
   margin: 0 !important;
   font-size: 14px;
   line-height: 1.75;
   color: var(--text-secondary);
 }
 
-.sa-top-btn {
+.mp-top-btn {
   position: fixed;
   right: 20px;
   bottom: 22px;
   z-index: 90;
-  padding: 8px 13px;
-  background-color: var(--bg-panel);
-  border: 1px solid var(--accent-primary);
-  color: var(--accent-primary);
-  font-family: var(--font-mono);
-  font-size: 11.5px;
+  padding: 8px 14px;
+  background-color: var(--bg-ink);
+  color: #fffdf9;
+  border: none;
+  border-radius: 3px;
+  font-size: 12.5px;
   font-weight: 700;
   cursor: pointer;
 }
 
-.sa-top-btn:hover {
-  background-color: var(--accent-primary);
-  color: #101210;
+.mp-top-btn:hover {
+  background-color: var(--accent-vermilion);
 }
 
 @media (max-width: 600px) {
-  .faq-a {
+  .df-a {
     padding: 0 16px 14px 16px;
   }
 }

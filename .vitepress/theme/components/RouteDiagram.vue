@@ -14,63 +14,63 @@ const active = ref<'transit' | 'bgp' | 'direct' | 'iepl' | 'iplc'>(props.initial
 
 const specs = {
   transit: {
-    code: 'ARCH-01',
+    code: '图解 01',
     name: '中转线路（Transit）',
-    hop1: '用户终端',
-    hop2: '国内合规入口',
-    hop3: '优化跨境链路',
+    hop1: '本地设备',
+    hop2: '国内中转入口',
+    hop3: '优化跨境传输',
     hop4: '海外落地节点',
-    stability: '高（晚高峰抗丢包稳）',
+    stability: '高（晚高峰抗抖动强）',
     cost: '中等（日常主力首选）',
-    summary: '流量先接入国内低延迟中转机，再由服务商统一调度跨境带宽至海外落地，避开普通家宽直连国际出口拥塞。',
+    summary: '先接入国内低延迟中转机，再统一调度跨境带宽至海外落地，避开普通家宽直连国际出口拥塞。',
     url: '/routes/transit'
   },
   bgp: {
-    code: 'ARCH-02',
+    code: '图解 02',
     name: 'BGP 多线融合',
     hop1: '电信/联通/移动',
     hop2: '多线 BGP 入口',
     hop3: '动态路由选路',
-    hop4: '目标落地集群',
-    stability: '高（跨运营商抖动低）',
-    cost: '中高（多线冗余）',
-    summary: '通过 BGP 协议聚合三网及教育网接入，单条运营商链路波动时自动收敛切换，显著改善跨网绕路问题。',
+    hop4: '海外落地集群',
+    stability: '高（跨网绕路极少）',
+    cost: '中高（三网冗余）',
+    summary: '聚合三大运营商接入，单条链路拥塞时自动动态选路，显著改善跨运营商延迟波动。',
     url: '/routes/bgp'
   },
   direct: {
-    code: 'ARCH-03',
+    code: '图解 03',
     name: '公网直连（Direct）',
-    hop1: '用户终端',
+    hop1: '本地设备',
     hop2: '本地运营商',
     hop3: '公网国际出口',
     hop4: '海外服务器',
-    stability: '中低（易受晚高峰拥塞）',
-    cost: '较低（结构简单）',
-    summary: '不经过国内中转服务器，直接走运营商公网出境。成本低但 20:00–23:00 易出现丢包与延迟抖动。',
+    stability: '中低（晚高峰易丢包）',
+    cost: '较低（架构简单）',
+    summary: '不经国内中转服务器直接走运营商公网出境，成本低但晚高峰 20:00–23:00 易拥堵。',
     url: '/routes/direct'
   },
   iepl: {
-    code: 'ARCH-04',
+    code: '图解 04',
     name: 'IEPL 以太网专线',
-    hop1: '用户终端',
+    hop1: '本地设备',
     hop2: '国内专线入口',
     hop3: 'L2 点对点专线',
     hop4: '海外低延迟落地',
-    stability: '极高（绕开公网拥塞）',
-    cost: '较高（企业级电路）',
-    summary: '二层点对点国际以太网专线，独立通道不与普通公网抢占出口，晚高峰低延迟、低抖动，适合高频办公。',
+    stability: '极高（绕开公网拥堵）',
+    cost: '较高（企业级专线）',
+    summary: '二层点对点国际以太网专线，独立通道不与普通公网争抢出口，适合对低延迟敏感的办公场景。',
     url: '/routes/iepl'
   },
   iplc: {
-    code: 'ARCH-05',
+    code: '图解 05',
     name: 'IPLC 国际私有电路',
-    hop1: '用户终端',
+    hop1: '本地设备',
     hop2: '国内核心口岸',
     hop3: '独享物理专线',
     hop4: '海外端到端机房',
-    stability: '极高（独享硬管道）',
-    cost: '高（带宽单价昂贵）',
-    summary: '端到端国际私有租用电路，物理级隔离带宽资源，稳定性顶级但成本高昂，需警惕市场“伪 IPLC”噱头。',
+    stability: '极高（物理级隔离）',
+    cost: '高（带宽成本昂贵）',
+    summary: '端到端国际私有租用电路，独立硬管道传输，稳定性顶级但单价高，需辨别市场伪专线宣传。',
     url: '/routes/iplc'
   }
 }
@@ -79,103 +79,97 @@ const current = computed(() => specs[active.value])
 </script>
 
 <template>
-  <div class="route-schematic">
-    <div class="schematic-tabs" role="tablist" aria-label="线路架构图解切换">
+  <div class="mp-blueprint">
+    <div class="bp-tabs" role="tablist" aria-label="线路结构图解切换">
       <button
         v-for="(item, key) in specs"
         :key="key"
         type="button"
         role="tab"
-        class="sch-tab"
+        class="bp-tab"
         :aria-selected="active === key"
         :class="{ active: active === key }"
         @click="active = key"
       >
-        <span class="sch-code">{{ item.code }}</span>
-        <span>{{ item.name.split('（')[0] }}</span>
+        {{ item.name.split('（')[0] }}
       </button>
     </div>
 
-    <div class="schematic-stage">
-      <div class="schematic-meta">
-        <span class="sa-tag sa-tag-lime">{{ current.code }}</span>
+    <div class="bp-body">
+      <div class="bp-head">
+        <span class="mp-badge mp-badge-teal">{{ current.code }}</span>
         <h3>{{ current.name }}</h3>
-        <a :href="current.url" class="sch-doc-link">阅读完整技术档案 →</a>
+        <a :href="current.url" class="bp-link">阅读完整技术解读 →</a>
       </div>
 
-      <!-- 技术线路结构示意图 SVG -->
-      <div class="svg-frame">
-        <svg viewBox="0 0 920 150" fill="none" role="img" :aria-label="`${current.name} 传输拓扑结构示意图`">
+      <div class="bp-svg-wrap">
+        <svg viewBox="0 0 920 140" fill="none" role="img" :aria-label="`${current.name} 架构示意图`">
           <defs>
-            <marker id="saArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#c7f36b" />
+            <marker id="mpArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1D5C57" />
             </marker>
           </defs>
-          <!-- 背景辅助刻度线 -->
-          <line x1="20" y1="130" x2="900" y2="130" stroke="rgba(230,240,220,0.12)" stroke-width="1" />
-
-          <!-- 连线 -->
-          <line x1="185" y1="64" x2="255" y2="64" stroke="rgba(230,240,220,0.4)" stroke-width="1.5" marker-end="url(#saArrow)" />
+          <line x1="185" y1="62" x2="255" y2="62" stroke="#181715" stroke-width="1.5" marker-end="url(#mpArrow)" />
           <line
             x1="425"
-            y1="64"
+            y1="62"
             x2="495"
-            y2="64"
-            :stroke="active === 'direct' ? '#ff8859' : '#c7f36b'"
-            stroke-width="2"
+            y2="62"
+            :stroke="active === 'direct' ? '#C8432B' : '#1D5C57'"
+            stroke-width="2.2"
             :stroke-dasharray="active === 'direct' ? '5 4' : 'none'"
-            marker-end="url(#saArrow)"
+            marker-end="url(#mpArrow)"
           />
-          <line x1="665" y1="64" x2="735" y2="64" stroke="rgba(230,240,220,0.4)" stroke-width="1.5" marker-end="url(#saArrow)" />
+          <line x1="665" y1="62" x2="735" y2="62" stroke="#181715" stroke-width="1.5" marker-end="url(#mpArrow)" />
 
-          <!-- 4 个节点框 -->
           <g>
-            <rect x="20" y="34" width="165" height="60" fill="#171a17" stroke="rgba(230,240,220,0.28)" />
-            <text x="32" y="56" fill="#737b70" font-family="monospace" font-size="10">HOP 01 // CLIENT</text>
-            <text x="32" y="79" fill="#f0f1e9" font-size="13" font-weight="700">{{ current.hop1 }}</text>
+            <rect x="20" y="30" width="165" height="64" fill="#F6F3EC" stroke="#181715" stroke-width="1.5" />
+            <text x="32" y="53" fill="#8A8479" font-family="monospace" font-size="10">01 / CLIENT</text>
+            <text x="32" y="77" fill="#181715" font-size="13.5" font-weight="800">{{ current.hop1 }}</text>
           </g>
 
           <g>
-            <rect x="260" y="34" width="165" height="60" fill="#1d211d" stroke="rgba(199,243,107,0.5)" />
-            <text x="272" y="56" fill="#c7f36b" font-family="monospace" font-size="10">HOP 02 // INGRESS</text>
-            <text x="272" y="79" fill="#f0f1e9" font-size="13" font-weight="700">{{ current.hop2 }}</text>
+            <rect x="260" y="30" width="165" height="64" fill="#FFFDF9" stroke="#1D5C57" stroke-width="1.8" />
+            <text x="272" y="53" fill="#1D5C57" font-family="monospace" font-size="10">02 / INGRESS</text>
+            <text x="272" y="77" fill="#181715" font-size="13.5" font-weight="800">{{ current.hop2 }}</text>
           </g>
 
           <g>
             <rect
               x="500"
-              y="34"
+              y="30"
               width="165"
-              height="60"
-              fill="#1d211d"
-              :stroke="active === 'direct' ? '#ff8859' : '#c7f36b'"
+              height="64"
+              fill="#FFFDF9"
+              :stroke="active === 'direct' ? '#C8432B' : '#1D5C57'"
+              stroke-width="1.8"
             />
-            <text x="512" y="56" :fill="active === 'direct' ? '#ff8859' : '#c7f36b'" font-family="monospace" font-size="10">HOP 03 // LINK</text>
-            <text x="512" y="79" fill="#f0f1e9" font-size="13" font-weight="700">{{ current.hop3 }}</text>
+            <text x="512" y="53" :fill="active === 'direct' ? '#C8432B' : '#1D5C57'" font-family="monospace" font-size="10">03 / TRANSIT</text>
+            <text x="512" y="77" fill="#181715" font-size="13.5" font-weight="800">{{ current.hop3 }}</text>
           </g>
 
           <g>
-            <rect x="740" y="34" width="160" height="60" fill="#171a17" stroke="rgba(230,240,220,0.28)" />
-            <text x="752" y="56" fill="#737b70" font-family="monospace" font-size="10">HOP 04 // EGRESS</text>
-            <text x="752" y="79" fill="#f0f1e9" font-size="13" font-weight="700">{{ current.hop4 }}</text>
+            <rect x="740" y="30" width="160" height="64" fill="#F6F3EC" stroke="#181715" stroke-width="1.5" />
+            <text x="752" y="53" fill="#8A8479" font-family="monospace" font-size="10">04 / EGRESS</text>
+            <text x="752" y="77" fill="#181715" font-size="13.5" font-weight="800">{{ current.hop4 }}</text>
           </g>
 
-          <text x="20" y="145" fill="#737b70" font-family="monospace" font-size="10">
-            SIGNAL ARCHIVE TOPOLOGY SCHEMATIC // {{ current.code }}
+          <text x="20" y="124" fill="#8A8479" font-family="monospace" font-size="10.5">
+            TIZIR.BLOG NETWORK BLUEPRINT · {{ current.name }}
           </text>
         </svg>
       </div>
 
-      <div class="schematic-foot">
-        <p class="sch-summary">{{ current.summary }}</p>
-        <div class="sch-metrics">
+      <div class="bp-foot">
+        <p>{{ current.summary }}</p>
+        <div class="bp-kv">
           <div>
-            <span class="m-k">晚高峰稳定性</span>
-            <strong class="m-v">{{ current.stability }}</strong>
+            <span>晚高峰稳定性</span>
+            <strong>{{ current.stability }}</strong>
           </div>
           <div>
-            <span class="m-k">线路成本层级</span>
-            <strong class="m-v">{{ current.cost }}</strong>
+            <span>线路成本层级</span>
+            <strong>{{ current.cost }}</strong>
           </div>
         </div>
       </div>
@@ -184,58 +178,41 @@ const current = computed(() => specs[active.value])
 </template>
 
 <style scoped>
-.route-schematic {
+.mp-blueprint {
+  background-color: var(--bg-surface);
   border: 1px solid var(--border-strong);
-  background-color: var(--bg-secondary);
+  border-top: 2px solid var(--border-ink);
 }
 
-.schematic-tabs {
+.bp-tabs {
   display: flex;
   flex-wrap: wrap;
+  background-color: var(--bg-subtle);
   border-bottom: 1px solid var(--border-strong);
-  background-color: var(--bg-main);
 }
 
-.sch-tab {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 12px 16px;
-  background: transparent;
+.bp-tab {
+  padding: 11px 18px;
   border: none;
-  border-right: 1px solid var(--border);
+  border-right: 1px solid var(--border-strong);
+  background: transparent;
   color: var(--text-secondary);
-  font-size: 13px;
-  font-weight: 600;
+  font-size: 13.5px;
+  font-weight: 700;
   cursor: pointer;
 }
 
-.sch-tab:hover {
-  color: var(--text-main);
-  background-color: var(--bg-secondary);
+.bp-tab.active {
+  background-color: var(--bg-surface);
+  color: var(--accent-vermilion);
+  box-shadow: inset 0 -2px 0 var(--accent-vermilion);
 }
 
-.sch-tab.active {
-  background-color: var(--bg-panel);
-  color: var(--accent-primary);
-  box-shadow: inset 0 -2px 0 var(--accent-primary);
-}
-
-.sch-code {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--text-muted);
-}
-
-.sch-tab.active .sch-code {
-  color: var(--accent-primary);
-}
-
-.schematic-stage {
+.bp-body {
   padding: 22px;
 }
 
-.schematic-meta {
+.bp-head {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -243,81 +220,79 @@ const current = computed(() => specs[active.value])
   margin-bottom: 16px;
 }
 
-.schematic-meta h3 {
+.bp-head h3 {
+  font-family: var(--font-serif);
   margin: 0 !important;
-  font-size: 1.12rem;
-  color: var(--text-main);
+  font-size: 1.2rem;
+  font-weight: 900;
 }
 
-.sch-doc-link {
+.bp-link {
   margin-left: auto;
-  font-family: var(--font-mono);
-  font-size: 12.5px;
-  color: var(--accent-primary);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent-teal);
   text-decoration: none;
 }
 
-.sch-doc-link:hover {
-  text-decoration: underline;
+.bp-link:hover {
+  color: var(--accent-vermilion);
 }
 
-.svg-frame {
-  width: 100%;
+.bp-svg-wrap {
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
   background-color: var(--bg-main);
   border: 1px solid var(--border);
   padding: 12px;
-  box-sizing: border-box;
 }
 
-.svg-frame svg {
+.bp-svg-wrap svg {
   display: block;
   width: 100%;
   min-width: 640px;
   height: auto;
 }
 
-.schematic-foot {
+.bp-foot {
   display: grid;
   grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
   gap: 20px;
   margin-top: 16px;
-  padding-top: 16px;
+  padding-top: 14px;
   border-top: 1px solid var(--border);
 }
 
-.sch-summary {
+.bp-foot p {
   margin: 0 !important;
   font-size: 14px;
   line-height: 1.7;
   color: var(--text-secondary);
 }
 
-.sch-metrics {
+.bp-kv {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
 }
 
-.m-k {
+.bp-kv span {
   display: block;
-  font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 11.5px;
   color: var(--text-muted);
-  margin-bottom: 4px;
+  margin-bottom: 3px;
 }
 
-.m-v {
+.bp-kv strong {
   font-size: 13px;
   color: var(--text-main);
 }
 
 @media (max-width: 768px) {
-  .schematic-foot {
+  .bp-foot {
     grid-template-columns: 1fr;
   }
-  .sch-doc-link {
+  .bp-link {
     margin-left: 0;
   }
 }

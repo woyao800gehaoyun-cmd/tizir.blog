@@ -7,22 +7,22 @@ import ArticleTools from './components/ArticleTools.vue'
 import RouteDiagram from './components/RouteDiagram.vue'
 
 const { Layout } = DefaultTheme
-const { frontmatter, page } = useData()
+const { frontmatter } = useData()
 const route = useRoute()
 
-const sectionInfo = computed(() => {
+const sectionLabel = computed(() => {
   const p = route.path
-  if (p.startsWith('/ranking')) return { code: 'SEC-01', name: '梯子排行榜' }
-  if (p.startsWith('/brands')) return { code: 'SEC-02', name: '品牌研究档案' }
-  if (p.startsWith('/reviews')) return { code: 'SEC-03', name: '深度测评' }
-  if (p.startsWith('/comparison')) return { code: 'SEC-04', name: '方案横向对比' }
-  if (p.startsWith('/routes')) return { code: 'SEC-05', name: '线路与 IP 研究' }
-  if (p.startsWith('/protocols')) return { code: 'SEC-06', name: '代理协议档案' }
-  if (p.startsWith('/clients')) return { code: 'SEC-07', name: '客户端研究' }
-  if (p.startsWith('/guides')) return { code: 'SEC-08', name: '选购与使用指南' }
-  if (p.startsWith('/knowledge')) return { code: 'SEC-09', name: '网络技术知识' }
-  if (p.startsWith('/faq')) return { code: 'SEC-10', name: '高频问题与编辑部' }
-  return { code: 'SEC-00', name: 'SIGNAL ARCHIVE' }
+  if (p.startsWith('/ranking')) return '梯子排行榜'
+  if (p.startsWith('/brands')) return '品牌档案'
+  if (p.startsWith('/reviews')) return '深度测评'
+  if (p.startsWith('/comparison')) return '横向对比'
+  if (p.startsWith('/routes')) return '线路与 IP 研究'
+  if (p.startsWith('/protocols')) return '代理协议档案'
+  if (p.startsWith('/clients')) return '客户端中心'
+  if (p.startsWith('/guides')) return '使用指南'
+  if (p.startsWith('/knowledge')) return '技术知识库'
+  if (p.startsWith('/faq')) return '常见问题与编辑部'
+  return 'TIZIR.BLOG'
 })
 
 const routeDiagramTab = computed<'transit' | 'bgp' | 'direct' | 'iepl' | 'iplc' | null>(() => {
@@ -34,11 +34,6 @@ const routeDiagramTab = computed<'transit' | 'bgp' | 'direct' | 'iepl' | 'iplc' 
   if (p.includes('iepl')) return 'iepl'
   return 'transit'
 })
-
-const docCode = computed(() => {
-  const clean = (page.value.relativePath || '').replace(/\.md$/, '').replace(/[^a-zA-Z0-9]+/g, '-').toUpperCase()
-  return clean ? `SA-${clean.slice(0, 22)}` : 'SA-DOC'
-})
 </script>
 
 <template>
@@ -47,15 +42,13 @@ const docCode = computed(() => {
       <PagefindSearch />
     </template>
 
-    <!-- 全站文章页顶部档案编号条 + 线路页自动附带拓扑示意图 -->
     <template #doc-before>
-      <div v-if="frontmatter.layout !== 'home'" class="sa-doc-banner">
-        <div class="db-row">
-          <span class="db-code">{{ sectionInfo.code }} // {{ docCode }}</span>
-          <span class="db-cat">{{ frontmatter.category || sectionInfo.name }}</span>
-          <span v-if="frontmatter.dateUpdated" class="db-date">VERIFIED {{ frontmatter.dateUpdated }}</span>
+      <div v-if="frontmatter.layout !== 'home'" class="mp-article-top">
+        <div class="at-strip">
+          <span class="at-sec">{{ frontmatter.category || sectionLabel }}</span>
+          <span v-if="frontmatter.dateUpdated" class="at-date">编辑部核实更新：{{ frontmatter.dateUpdated }}</span>
         </div>
-        <div v-if="routeDiagramTab" class="db-diagram-wrap">
+        <div v-if="routeDiagramTab" class="at-diagram">
           <RouteDiagram :initialTab="routeDiagramTab" />
         </div>
       </div>
@@ -66,17 +59,14 @@ const docCode = computed(() => {
     </template>
 
     <template #not-found>
-      <div class="sa-wrap sa-404">
-        <div class="sa-404-box">
-          <span class="sa-kicker">HTTP 404 // SIGNAL LOST</span>
-          <h1>未检索到对应研究档案</h1>
-          <p>
-            你请求的页面路径可能已调整或不存在。请使用顶部 <code>⌘K</code> 搜索检索品牌、线路、协议或客户端教程，或返回首页继续浏览。
-          </p>
-          <div class="nf-actions">
-            <a href="/" class="sa-btn sa-btn-primary">返回 SIGNAL ARCHIVE 首页</a>
-            <a href="/ranking/" class="sa-btn sa-btn-ghost">查看 2026—2027 推荐总榜</a>
-            <a href="/brands/" class="sa-btn sa-btn-ghost">浏览品牌数据库</a>
+      <div class="mp-wrap mp-404">
+        <div class="mp-404-card">
+          <span class="mp-eyebrow">404 · 页面未找到</span>
+          <h1>你访问的栏目或文章可能已迁移</h1>
+          <p>请使用顶部搜索检索品牌名、线路或客户端教程，或返回刊物首页继续阅读。</p>
+          <div class="nf-btns">
+            <a href="/" class="mp-btn mp-btn-vermilion">返回首页</a>
+            <a href="/ranking/" class="mp-btn mp-btn-outline">查看 2026—2027 总榜</a>
           </div>
         </div>
       </div>
@@ -85,67 +75,60 @@ const docCode = computed(() => {
 </template>
 
 <style scoped>
-.sa-doc-banner {
-  margin-bottom: 22px;
+.mp-article-top {
+  margin-bottom: 20px;
 }
 
-.db-row {
+.at-strip {
   display: flex;
   flex-wrap: wrap;
+  justify-content: space-between;
   align-items: center;
-  gap: 12px;
-  padding: 10px 14px;
-  background-color: var(--bg-secondary);
-  border: 1px solid var(--border-strong);
-  border-left: 2px solid var(--accent-primary);
-  font-family: var(--font-mono);
-  font-size: 11.5px;
+  gap: 8px;
+  padding: 9px 0;
+  border-top: 2px solid var(--border-ink);
+  border-bottom: 1px solid var(--border-strong);
+  font-size: 12.5px;
 }
 
-.db-code {
-  color: var(--accent-primary);
-  font-weight: 700;
+.at-sec {
+  font-weight: 800;
+  color: var(--accent-vermilion);
+  letter-spacing: 0.04em;
 }
 
-.db-cat {
-  color: var(--text-main);
-}
-
-.db-date {
-  margin-left: auto;
+.at-date {
   color: var(--text-muted);
 }
 
-.db-diagram-wrap {
+.at-diagram {
   margin-top: 16px;
 }
 
-.sa-404 {
-  padding: 84px 16px;
+.mp-404 {
+  padding: 80px 16px;
 }
 
-.sa-404-box {
-  max-width: 680px;
+.mp-404-card {
+  max-width: 640px;
   margin: 0 auto;
   padding: 36px 28px;
-  background-color: var(--bg-secondary);
-  border: 1px solid var(--border-strong);
+  background-color: var(--bg-surface);
+  border: 2px solid var(--border-ink);
 }
 
-.sa-404-box h1 {
+.mp-404-card h1 {
+  font-family: var(--font-serif);
   margin: 0 0 12px;
   font-size: 1.75rem;
-  font-weight: 900;
-  color: var(--text-main);
 }
 
-.sa-404-box p {
-  margin: 0 0 24px;
+.mp-404-card p {
+  margin: 0 0 22px;
   color: var(--text-secondary);
-  line-height: 1.75;
 }
 
-.nf-actions {
+.nf-btns {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;

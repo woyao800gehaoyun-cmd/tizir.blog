@@ -29,31 +29,27 @@ function cycleLabel(c: string): string {
 </script>
 
 <template>
-  <div v-if="brand" class="sa-brand-dossier">
-    <div class="dossier-header">
-      <div class="dh-top">
-        <span class="dh-id">DOSSIER // SA-{{ String(brand.ranking ?? 99).padStart(2, '0') }} · {{ brand.id.toUpperCase() }}</span>
-        <span class="sa-tag" :class="brand.verificationStatus === 'verified' ? 'sa-tag-lime' : 'sa-tag-orange'">
-          {{ brand.verificationStatus === 'verified' ? '已核实档案 · VERIFIED' : '待核实 · PENDING' }}
-        </span>
+  <div v-if="brand" class="mp-profile">
+    <div class="pf-head">
+      <div class="pf-top">
+        <span class="mp-badge mp-badge-vermilion">综合榜单第 {{ brand.ranking }} 名</span>
+        <span class="mp-badge mp-badge-teal">最近核实：{{ brand.lastVerified || '待核实' }}</span>
       </div>
-
-      <p class="dh-summary">{{ brand.description }}</p>
-
-      <div class="dh-actions">
+      <p class="pf-summary">{{ brand.description }}</p>
+      <div class="pf-cta">
         <a
           v-if="brand.status === 'active' && brand.registerUrl"
           :href="brand.registerUrl"
           target="_blank"
           rel="noopener noreferrer nofollow"
-          class="sa-btn sa-btn-primary"
+          class="mp-btn mp-btn-vermilion"
         >
           前往 {{ brand.name }} 官方入口 ↗
         </a>
         <button
           v-if="brand.promotionCode"
           type="button"
-          class="sa-btn sa-btn-ghost"
+          class="mp-btn mp-btn-outline"
           @click="copyPromo(brand.promotionCode)"
         >
           {{ copiedCode ? `已复制优惠码 ${brand.promotionCode} ✓` : `复制专属优惠码：${brand.promotionCode}` }}
@@ -61,52 +57,39 @@ function cycleLabel(c: string): string {
       </div>
     </div>
 
-    <!-- 瑞士网格参数矩阵 -->
-    <dl class="spec-matrix">
-      <div>
-        <dt>综合排名</dt>
-        <dd class="accent-val">#{{ String(brand.ranking ?? 99).padStart(2, '0') }}</dd>
-      </div>
+    <dl class="pf-grid">
       <div>
         <dt>线路架构</dt>
-        <dd>{{ brand.routeTypes.length ? brand.routeTypes.join(' / ') : '待核实' }}</dd>
+        <dd>{{ brand.routeTypes.join(' / ') || '待核实' }}</dd>
       </div>
       <div>
-        <dt>协议支持</dt>
-        <dd>{{ brand.protocols.length ? brand.protocols.join(' / ') : '待核实' }}</dd>
+        <dt>支持协议</dt>
+        <dd>{{ brand.protocols.join(' / ') || '待核实' }}</dd>
       </div>
       <div>
         <dt>节点地区</dt>
-        <dd>{{ brand.regions.length ? brand.regions.join('、') : '待核实' }}</dd>
+        <dd>{{ brand.regions.join('、') || '待核实' }}</dd>
       </div>
       <div>
         <dt>客户端兼容</dt>
-        <dd>{{ brand.clients.length ? brand.clients.join('、') : '待核实' }}</dd>
+        <dd>{{ brand.clients.join('、') || '待核实' }}</dd>
       </div>
       <div>
-        <dt>设备限制</dt>
-        <dd>{{ brand.deviceLimit || '待核实' }}</dd>
+        <dt>同时在线设备</dt>
+        <dd>{{ brand.deviceLimit || '以官网说明为准' }}</dd>
       </div>
       <div>
         <dt>退款说明</dt>
-        <dd>{{ brand.refundPolicy || '待核实' }}</dd>
-      </div>
-      <div>
-        <dt>最后核实</dt>
-        <dd class="mono-val">{{ brand.lastVerified || '待核实' }}</dd>
+        <dd>{{ brand.refundPolicy || '以官网条款为准' }}</dd>
       </div>
     </dl>
 
-    <!-- 独立套餐库同步表 -->
-    <div class="pkg-ledger">
-      <div class="pkg-head">
-        <span>PACKAGE LEDGER // 折前原价套餐明细</span>
-        <span v-if="brand.promotionCode">结算输入 <code>{{ brand.promotionCode }}</code> 核验实时折扣</span>
+    <div class="pf-pkgs">
+      <div class="pkg-bar">
+        <strong>官方折前原价套餐明细</strong>
+        <span v-if="brand.promotionCode">结算输入优惠码 <code>{{ brand.promotionCode }}</code> 享实时折扣</span>
       </div>
-      <div v-if="packages.length === 0" class="pkg-empty">
-        当前暂无已核实套餐条目（待补充）。
-      </div>
-      <div v-else class="pkg-scroll">
+      <div class="pkg-wrap">
         <table>
           <thead>
             <tr>
@@ -115,15 +98,14 @@ function cycleLabel(c: string): string {
               <th>折前原价</th>
               <th>流量额度</th>
               <th>倍率与说明</th>
-              <th>核实日期</th>
             </tr>
           </thead>
           <tbody>
             <tr v-for="pkg in packages" :key="pkg.id">
               <td><strong>{{ pkg.name }}</strong></td>
               <td>{{ cycleLabel(pkg.billingCycle) }}</td>
-              <td class="mono-val accent-val">{{ pkg.priceCny !== null ? `¥${pkg.priceCny}` : '待核实' }}</td>
-              <td class="mono-val">
+              <td class="price-cell">{{ pkg.priceCny !== null ? `¥${pkg.priceCny}` : '待核实' }}</td>
+              <td>
                 {{
                   pkg.trafficGb !== null
                     ? pkg.trafficGb >= 1024
@@ -133,7 +115,6 @@ function cycleLabel(c: string): string {
                 }}
               </td>
               <td>{{ pkg.multiplier }}</td>
-              <td class="mono-val">{{ pkg.lastVerified || '待核实' }}</td>
             </tr>
           </tbody>
         </table>
@@ -143,114 +124,90 @@ function cycleLabel(c: string): string {
 </template>
 
 <style scoped>
-.sa-brand-dossier {
+.mp-profile {
   margin: 22px 0 32px;
+  background-color: var(--bg-surface);
   border: 1px solid var(--border-strong);
-  background-color: var(--bg-secondary);
+  border-top: 4px solid var(--accent-vermilion);
 }
 
-.dossier-header {
+.pf-head {
   padding: 22px;
-  border-bottom: 1px solid var(--border-strong);
+  border-bottom: 1px solid var(--border);
 }
 
-.dh-top {
+.pf-top {
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 14px;
+  gap: 8px;
+  margin-bottom: 12px;
 }
 
-.dh-id {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--accent-primary);
-  font-weight: 700;
-}
-
-.dh-summary {
+.pf-summary {
   margin: 0 0 18px !important;
   font-size: 14.5px;
-  line-height: 1.72;
-  color: #d6dad0;
+  line-height: 1.75;
+  color: var(--text-secondary);
 }
 
-.dh-actions {
+.pf-cta {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
 }
 
-.spec-matrix {
+.pf-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr));
   margin: 0;
   border-bottom: 1px solid var(--border-strong);
 }
 
-.spec-matrix > div {
+.pf-grid > div {
   padding: 14px 16px;
   border-right: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
   background-color: var(--bg-main);
 }
 
-.spec-matrix dt {
-  font-family: var(--font-mono);
-  font-size: 11px;
+.pf-grid dt {
+  font-size: 11.5px;
+  font-weight: 800;
   color: var(--text-muted);
   margin-bottom: 4px;
 }
 
-.spec-matrix dd {
+.pf-grid dd {
   margin: 0;
   font-size: 13.5px;
   font-weight: 600;
   color: var(--text-main);
-  line-height: 1.5;
 }
 
-.accent-val {
-  color: var(--accent-primary) !important;
-}
-
-.mono-val {
-  font-family: var(--font-mono);
-}
-
-.pkg-ledger {
-  background-color: var(--bg-secondary);
-}
-
-.pkg-head {
+.pkg-bar {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 10px;
-  padding: 12px 16px;
-  background-color: var(--bg-panel);
+  gap: 8px;
+  padding: 12px 18px;
+  background-color: var(--bg-subtle);
   border-bottom: 1px solid var(--border-strong);
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--text-secondary);
+  font-size: 13px;
 }
 
-.pkg-empty {
-  padding: 20px;
-  font-size: 13.5px;
-  color: var(--text-muted);
-}
-
-.pkg-scroll {
+.pkg-wrap {
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
 }
 
-.pkg-scroll table {
+.pkg-wrap table {
   margin: 0 !important;
   border: none !important;
+}
+
+.price-cell {
+  font-weight: 800;
+  color: var(--accent-vermilion) !important;
 }
 </style>
