@@ -6,7 +6,7 @@
   "description": "tizir.blog — 2026—2027梯子推荐排行榜与网络技术指南",
   "scripts": {
     "dev": "vitepress dev",
-    "build": "vitepress build && node scripts/generate-sitemap.mjs && pagefind --site .vitepress/dist --force-language zh-cn",
+    "build": "vitepress build && node scripts/generate-sitemap.mjs && node scripts/prepare-indexnow.mjs && pagefind --site .vitepress/dist --force-language zh-cn",
     "preview": "vitepress preview",
     "typecheck": "tsc --noEmit",
     "audit": "node scripts/audit-seo.mjs",

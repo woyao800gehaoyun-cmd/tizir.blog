@@ -31,7 +31,9 @@ jobs:
       - name: TypeScript typecheck
         run: npm run typecheck
 
-      - name: Build VitePress + Sitemap + Pagefind
+      - name: Build VitePress + Sitemap + IndexNow Key + Pagefind
+        env:
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
         run: npm run build
 
       - name: Run automated SEO, Content, Link, and Data audits
@@ -47,3 +49,10 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: pages deploy .vitepress/dist --project-name=tizir-blog
+
+      - name: Notify IndexNow after deployment
+        if: github.ref == 'refs/heads/main' && env.INDEXNOW_KEY != ''
+        env:
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+          INDEXNOW_HOST: tizir.blog
+        run: npm run indexnow || true
