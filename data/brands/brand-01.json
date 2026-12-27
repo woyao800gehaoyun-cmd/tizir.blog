@@ -12,8 +12,8 @@
     "主推两大高实用度方案：89元/年（每月50G）限时年付小包 & 89元 200G 不限时套餐（用完为止）",
     "常规月付梯度清晰：18元/120G 起步，覆盖 220G、450G 及 130元至尊版，输入优惠码 GNT80 可享折扣"
   ],
-  "officialUrl": "https://gnt001.gntvipaff.cc/#/?code=3Nq3FpHu",
-  "registerUrl": "https://gnt001.gntvipaff.cc/#/?code=3Nq3FpHu",
+  "officialUrl": "https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu",
+  "registerUrl": "https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu",
   "promotionCode": "GNT80",
   "routeTypes": ["中转", "BGP", "IEPL"],
   "protocols": ["Shadowsocks", "Trojan", "VLESS", "Hysteria2"],
@@ -56,7 +56,7 @@
   "sources": [
     {
       "label": "光年梯官方入口与套餐价格核对",
-      "url": "https://gnt001.gntvipaff.cc/#/?code=3Nq3FpHu",
+      "url": "https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu",
       "note": "核实优惠码 GNT80 及打折前套餐原价",
       "checkedAt": "2026-12-20"
     }

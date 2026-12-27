@@ -55,7 +55,7 @@ Clash Verge Rev 是目前 Windows 和 macOS 上综合口碑最好、界面最清
 
 操作步骤如下：
 1. **下载安装**：前往 Clash Verge Rev 官方 GitHub Releases 页面，下载对应你系统架构的安装包（绝大多数家用 Windows 电脑选 `x64-setup.exe`），安装完成后打开软件。
-2. **获取订阅链接**：登录你购买的服务商后台（例如第 1 名光年梯 [官网](https://gnt001.gntvipaff.cc/#/?code=3Nq3FpHu "光年梯官网") 或第 2 名极连云 [官网](https://haozevpn02.jlyvipaff.com/#/?code=6aTAi9bW "极连云官网")），在仪表盘找到“一键订阅”区域，点击“复制订阅地址”。如果面板支持“一键导入到 Clash”，也可以直接点按钮让浏览器唤起 Clash Verge Rev，但我更建议新手学会手动复制粘贴，万一浏览器拦截协议唤起也不抓瞎。
+2. **获取订阅链接**：登录你购买的服务商后台（例如第 1 名光年梯 [官网](https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu "光年梯官网") 或第 2 名极连云 [官网](https://haozevpn02.jlyvipaff.com/#/?code=6aTAi9bW "极连云官网")），在仪表盘找到“一键订阅”区域，点击“复制订阅地址”。如果面板支持“一键导入到 Clash”，也可以直接点按钮让浏览器唤起 Clash Verge Rev，但我更建议新手学会手动复制粘贴，万一浏览器拦截协议唤起也不抓瞎。
 3. **粘贴导入**：在 Clash Verge Rev 左侧菜单点击**“订阅（Profiles）”**，把刚才复制的链接粘进顶部输入框，点击右侧的**“导入（Import）”**按钮。
 4. **选中配置文件**：等待两三秒，下方列表会出现一张带有品牌名、已用流量和剩余有效期的配置卡片。**一定要用鼠标左键点一下这张卡片，让它高亮变成选中状态**！很多新手导完没点选中，结果一直在用空白默认配置，自然连不上网。
 5. **选节点与开开关**：切到左侧“代理（Proxies）”页面，把顶部的模式确认在**“规则（Rule）”**，点击测速按钮（小闪电图标），挑一个延迟低、显示绿字的香港、日本或新加坡节点。最后切回左侧“设置（Settings）”，把**“系统代理（System Proxy）”**开关拨成蓝色开启状态，打开浏览器测试外网即可。如果你需要让命令行终端、游戏客户端或者不走系统代理的桌面软件也顺畅连外网，再把“虚拟网卡模式（TUN 模式）”对应的服务安装并打开即可。
@@ -110,7 +110,7 @@ Clash Verge Rev 是目前 Windows 和 macOS 上综合口碑最好、界面最清
 
 ## 五、六家主流品牌后台怎么找订阅链接？通用规律一次摸透
 
-虽然六家核实品牌的界面配色和菜单叫法略有不同，但底层都遵循清晰的现代面板设计逻辑。不管是第 1 名**光年梯**（[官网](https://gnt001.gntvipaff.cc/#/?code=3Nq3FpHu "光年梯官网")，优惠码 `GNT80`）、第 2 名**极连云**（[官网](https://haozevpn02.jlyvipaff.com/#/?code=6aTAi9bW "极连云官网")，优惠码 `JLY888`），还是第 3 名**快狸**（[官网](https://aolaiyun01.kuailiaff.com/#/?code=AFR8PsiY "快狸官网")，优惠码 `kl888`）、第 4 名**速界**（[官网](https://pygllc.speedworldaff.cc/#/?code=7s0EsI7w "速界官网")，优惠码 `sujie888`）、第 5 名**边缘节点**（[官网](https://wep.edgenovaaff.com/#/?code=4wmwcLDL "边缘节点官网")，优惠码 `xk808`）、第 6 名**可信云**（[官网](https://everett7623.kosingaff.com//#/?code=4PQnpXx6 "可信云官网")，优惠码 `kxy80`），登录后找订阅链接都逃不出下面三个步骤：
+虽然六家核实品牌的界面配色和菜单叫法略有不同，但底层都遵循清晰的现代面板设计逻辑。不管是第 1 名**光年梯**（[官网](https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu "光年梯官网")，优惠码 `GNT80`）、第 2 名**极连云**（[官网](https://haozevpn02.jlyvipaff.com/#/?code=6aTAi9bW "极连云官网")，优惠码 `JLY888`），还是第 3 名**快狸**（[官网](https://aolaiyun01.kuailiaff.com/#/?code=AFR8PsiY "快狸官网")，优惠码 `kl888`）、第 4 名**速界**（[官网](https://pygllc.speedworldaff.cc/#/?code=7s0EsI7w "速界官网")，优惠码 `sujie888`）、第 5 名**边缘节点**（[官网](https://wep.edgenovaaff.com/#/?code=4wmwcLDL "边缘节点官网")，优惠码 `xk808`）、第 6 名**可信云**（[官网](https://everett7623.kosingaff.com//#/?code=4PQnpXx6 "可信云官网")，优惠码 `kxy80`），登录后找订阅链接都逃不出下面三个步骤：
 
 1. **进“仪表盘 / 首页”找“一键订阅”模块**：买完套餐生效后，首页最显眼的位置通常就会出现一个“一键订阅”按钮。点开它会弹出下拉菜单，里面一般包含“复制订阅地址”“导入到 Clash”“导入到 Shadowrocket”“扫描二维码订阅”等选项。
 2. **手机端优先用“扫码”或“手机浏览器一键导入”**：电脑上登录官网，在“一键订阅”里点出二维码，直接拿手机上的小火箭、FlClash 或 v2rayNG 扫一扫，既不用在微信/QQ 里来回传链接（避免敏感链接经过聊天软件中转），又不会手动复制漏掉末尾一两个字符。

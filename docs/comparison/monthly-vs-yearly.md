@@ -60,7 +60,7 @@ faq:
 
 ### 推演一：轻度用户（每月实耗 30G—55G，查资料 + AI + 偶尔看视频）
 这类用户占了普通消费者的最大头。如果你按常规月付买：
-- 选综合第一的**光年梯**（[官方入口](https://gnt001.gntvipaff.cc/#/?code=3Nq3FpHu)，优惠码 `GNT80`），常规入门月付是折前 18元/120G，一年 12 个月折前是 216 元；
+- 选综合第一的**光年梯**（[官方入口](https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu)，优惠码 `GNT80`），常规入门月付是折前 18元/120G，一年 12 个月折前是 216 元；
 - 选综合第二的**极连云**（[官方入口](https://haozevpn02.jlyvipaff.com/#/?code=6aTAi9bW)，优惠码 `JLY888`），常规入门月付是折前 18元/100G，一年 12 个月折前同样是 216 元；
 - 选第三到第六名的低门槛月付：比如**快狸**（[官方入口](https://aolaiyun01.kuailiaff.com/#/?code=AFR8PsiY)，优惠码 `kl888`）15元/50G、**速界**（[官方入口](https://pygllc.speedworldaff.cc/#/?code=7s0EsI7w)，优惠码 `sujie888`）15元/50G、**可信云**（[官方入口](https://everett7623.kosingaff.com//#/?code=4PQnpXx6)，优惠码 `kxy80`）15元/60G，一年 12 个月折前是 180 元；**边缘节点**（[官方入口](https://wep.edgenovaaff.com/#/?code=4wmwcLDL)，优惠码 `xk808`）基础档 25元/100G，一年折前是 300 元。
 
